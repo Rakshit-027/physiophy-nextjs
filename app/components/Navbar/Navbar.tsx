@@ -6,6 +6,7 @@ import {
   X,
   Home,
   Info,
+  Activity,
   Stethoscope,
   Calendar,
   Phone,
@@ -82,25 +83,25 @@ const Navbar = () => {
             </li>
             <li>
               {isHomePage ? (
-                <a href="#About" className="nav-link" onClick={closeMenu}>
-                  <Info className="nav-icon" size={18} />
-                  Why Choose Us
+                <a href="#specialities" className="nav-link" onClick={closeMenu}>
+                  <Activity className="nav-icon" size={18} />
+                  Specialities
                 </a>
               ) : (
-                <Link href="/pages/About" className="nav-link" onClick={closeMenu}>
-                  <Info className="nav-icon" size={18} />
-                  Why Choose Us
+                <Link href="/specialities" className="nav-link" onClick={closeMenu}>
+                  <Activity className="nav-icon" size={18} />
+                  Specialities
                 </Link>
               )}
             </li>
             <li>
               {isHomePage ? (
-                <a href="#services" className="nav-link" onClick={closeMenu}>
+                <a href="#core-services" className="nav-link" onClick={closeMenu}>
                   <Stethoscope className="nav-icon" size={18} />
                   Services
                 </a>
               ) : (
-                <Link href="/pages/Services" className="nav-link" onClick={closeMenu}>
+                <Link href="/#core-services" className="nav-link" onClick={closeMenu}>
                   <Stethoscope className="nav-icon" size={18} />
                   Services
                 </Link>
@@ -133,17 +134,10 @@ const Navbar = () => {
               )}
             </li>
             <li>
-              {isHomePage ? (
-                <a href="#faq" className="nav-link" onClick={closeMenu}>
-                  <HelpCircle className="nav-icon" size={18} />
-                  FAQs
-                </a>
-              ) : (
-                <Link href="/pages/FAQ" className="nav-link" onClick={closeMenu}>
-                  <HelpCircle className="nav-icon" size={18} />
-                  FAQs
-                </Link>
-              )}
+              <Link href="/pages/FAQ" className="nav-link" onClick={closeMenu}>
+                <HelpCircle className="nav-icon" size={18} />
+                FAQs
+              </Link>
             </li>
             <li>
               <Link href="/media" className="nav-link" onClick={closeMenu}>

@@ -11,8 +11,8 @@ import "./page.css";
 import ArrowLeft from "@/app/components/Mini/ArrowLeft/ArrowLeft";
 import ArrowRightt from "@/app/components/Mini/ArrowRightt/ArrowRightt";
 import Founder from "@/app/components/Founder/Founder";
-import ServicesInfo from "@/app/components/ServicesInfo/ServicesInfo";
 import Docinfo from "@/app/components/Docinfo/Docinfo";
+import SolutionsShowcase from "@/app/components/SolutionsShowcase/SolutionsShowcase";
 
 // Define interface for review data
 interface Review {
@@ -253,11 +253,12 @@ const Home = () => {
           <ChevronRight size={24} />
         </button>
       </div>
+      {/* Showcase Section: Care Modes & Specialized Verticals */}
+      <SolutionsShowcase />
       <Founder />
       <Docinfo />
       <div className="physio-cont">
         <div className="physio-container">
-          <ServicesInfo />
           <div className="recovery-stories-hero">
             <h1>Real People, Real Recoveries</h1>
           </div>

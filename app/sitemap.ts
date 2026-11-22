@@ -1,132 +1,198 @@
-import { MetadataRoute } from 'next'
+import { MetadataRoute } from 'next';
+import { clinicalSpecialitiesData } from './components/SolutionsShowcase/careData';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return [
+  const baseUrl = 'https://www.physiophy.com';
+  const now = new Date();
+
+  // 1. Core Pages
+  const corePages: MetadataRoute.Sitemap = [
     {
-      url: 'https://www.physiophy.com',
-      lastModified: new Date(),
+      url: `${baseUrl}`,
+      lastModified: now,
       changeFrequency: 'weekly',
-      priority: 1,
+      priority: 1.0,
     },
     {
-      url: 'https://www.physiophy.com/pages/About',
-      lastModified: new Date(),
+      url: `${baseUrl}/pages/About`,
+      lastModified: now,
       changeFrequency: 'monthly',
       priority: 0.8,
     },
     {
-      url: 'https://www.physiophy.com/pages/Services',
-      lastModified: new Date(),
+      url: `${baseUrl}/pages/Services`,
+      lastModified: now,
       changeFrequency: 'weekly',
       priority: 0.9,
     },
     {
-      url: 'https://www.physiophy.com/pages/Contact',
-      lastModified: new Date(),
+      url: `${baseUrl}/pages/Contact`,
+      lastModified: now,
       changeFrequency: 'monthly',
       priority: 0.8,
     },
     {
-      url: 'https://www.physiophy.com/pages/Bookappoitment',
-      lastModified: new Date(),
+      url: `${baseUrl}/pages/Bookappoitment`,
+      lastModified: now,
       changeFrequency: 'daily',
-      priority: 0.9,
+      priority: 0.95,
     },
     {
-      url: 'https://www.physiophy.com/blog',
-      lastModified: new Date(),
-      changeFrequency: 'weekly',
-      priority: 0.7,
-    },
-    {
-      url: 'https://www.physiophy.com/services/back-neck-pain-physiotherapy-nagpur',
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.8,
-    },
-    {
-      url: 'https://www.physiophy.com/Doctors/DrTanvi',
-      lastModified: new Date(),
+      url: `${baseUrl}/pages/FAQ`,
+      lastModified: now,
       changeFrequency: 'monthly',
       priority: 0.7,
     },
     {
-      url: 'https://www.physiophy.com/Doctors/DrGeet',
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.7,
-    },
-    {
-      url: 'https://www.physiophy.com/Doctors/DrAnkit',
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.7,
-    },
-    {
-      url: 'https://www.physiophy.com/Doctors/DrSagar',
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.7,
-    },
-    {
-      url: 'https://www.physiophy.com/Doctors/DrUrvashi',
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.7,
-    },
-    {
-      url: 'https://www.physiophy.com/Doctors/DrVagesh',
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.7,
-    },
-    {
-      url: 'https://www.physiophy.com/media',
-      lastModified: new Date(),
+      url: `${baseUrl}/media`,
+      lastModified: now,
       changeFrequency: 'monthly',
       priority: 0.6,
     },
     {
-      url: 'https://www.physiophy.com/pages/FAQ',
-      lastModified: new Date(),
+      url: `${baseUrl}/physiophy-app`,
+      lastModified: now,
       changeFrequency: 'monthly',
-      priority: 0.6,
+      priority: 0.85,
     },
     {
-      url: 'https://www.physiophy.com/tanvi-shah-best-physiotherapist-nagpur',
-      lastModified: new Date(),
+      url: `${baseUrl}/blog`,
+      lastModified: now,
+      changeFrequency: 'weekly',
+      priority: 0.75,
+    },
+    {
+      url: `${baseUrl}/blog/10-signs-you-need-physiotherapy-nagpur`,
+      lastModified: now,
+      changeFrequency: 'monthly',
+      priority: 0.75,
+    },
+  ];
+
+  // 2. High-Intent SEO Landing Pages
+  const landingPages: MetadataRoute.Sitemap = [
+    {
+      url: `${baseUrl}/best-physiotherapy-clinic-nagpur`,
+      lastModified: now,
+      changeFrequency: 'weekly',
+      priority: 0.95,
+    },
+    {
+      url: `${baseUrl}/best-physiotherapy-center-nagpur`,
+      lastModified: now,
+      changeFrequency: 'weekly',
+      priority: 0.95,
+    },
+    {
+      url: `${baseUrl}/home-visit-physiotherapy-nagpur`,
+      lastModified: now,
       changeFrequency: 'weekly',
       priority: 0.9,
     },
     {
-      url: 'https://www.physiophy.com/best-physiotherapy-center-nagpur',
-      lastModified: new Date(),
+      url: `${baseUrl}/physiotherapy-clinic-near-me`,
+      lastModified: now,
       changeFrequency: 'weekly',
       priority: 0.9,
     },
     {
-      url: 'https://www.physiophy.com/top-physiotherapist-nagpur',
-      lastModified: new Date(),
+      url: `${baseUrl}/top-physiotherapist-nagpur`,
+      lastModified: now,
       changeFrequency: 'weekly',
-      priority: 0.8,
+      priority: 0.85,
     },
     {
-      url: 'https://www.physiophy.com/sports-physiotherapy-nagpur',
-      lastModified: new Date(),
+      url: `${baseUrl}/sports-physiotherapy-nagpur`,
+      lastModified: now,
       changeFrequency: 'weekly',
-      priority: 0.8,
+      priority: 0.85,
     },
     {
-      url: 'https://www.physiophy.com/back-pain-physiotherapy-nagpur',
-      lastModified: new Date(),
+      url: `${baseUrl}/back-pain-physiotherapy-nagpur`,
+      lastModified: now,
       changeFrequency: 'weekly',
-      priority: 0.8,
+      priority: 0.85,
     },
     {
-      url: 'https://www.physiophy.com/home-visit-physiotherapy-nagpur',
-      lastModified: new Date(),
+      url: `${baseUrl}/services/back-neck-pain-physiotherapy-nagpur`,
+      lastModified: now,
       changeFrequency: 'weekly',
-      priority: 0.8,
+      priority: 0.85,
     },
-  ]
+    {
+      url: `${baseUrl}/tanvi-shah-best-physiotherapist-nagpur`,
+      lastModified: now,
+      changeFrequency: 'weekly',
+      priority: 0.9,
+    },
+    {
+      url: `${baseUrl}/specialities`,
+      lastModified: now,
+      changeFrequency: 'weekly',
+      priority: 0.9,
+    },
+  ];
+
+  // 3. Clinical Speciality Pillar Pages (/specialities/[slug])
+  const specialityPages: MetadataRoute.Sitemap = clinicalSpecialitiesData.map((spec) => ({
+    url: `${baseUrl}/specialities/${spec.id}`,
+    lastModified: now,
+    changeFrequency: 'weekly',
+    priority: 0.85,
+  }));
+
+  // 4. Clinical Condition Pages (/specialities/[slug]/[conditionSlug])
+  const conditionPages: MetadataRoute.Sitemap = [];
+  clinicalSpecialitiesData.forEach((spec) => {
+    spec.conditions.forEach((cond) => {
+      conditionPages.push({
+        url: `${baseUrl}/specialities/${spec.id}/${cond.slug}`,
+        lastModified: now,
+        changeFrequency: 'weekly',
+        priority: 0.8,
+      });
+    });
+  });
+
+  // 5. Doctor Profile Pages
+  const doctorPages: MetadataRoute.Sitemap = [
+    'DrTanvi',
+    'DrAnkit',
+    'DrApurva',
+    'DrGeet',
+    'DrHarshada',
+    'DrSagar',
+    'DrSwejal',
+    'DrTejas',
+    'DrUrvashi',
+    'DrVagesh',
+  ].map((doc) => ({
+    url: `${baseUrl}/Doctors/${doc}`,
+    lastModified: now,
+    changeFrequency: 'monthly',
+    priority: 0.75,
+  }));
+
+  // 6. Policies & Legal Pages
+  const policyPages: MetadataRoute.Sitemap = [
+    '/cancellation-refund',
+    '/privacy-policy',
+    '/terms-conditions',
+    '/shipping-policy',
+    '/account-deletion',
+  ].map((path) => ({
+    url: `${baseUrl}${path}`,
+    lastModified: now,
+    changeFrequency: 'yearly',
+    priority: 0.5,
+  }));
+
+  return [
+    ...corePages,
+    ...landingPages,
+    ...specialityPages,
+    ...conditionPages,
+    ...doctorPages,
+    ...policyPages,
+  ];
 }

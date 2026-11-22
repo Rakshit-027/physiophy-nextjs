@@ -1,0 +1,19 @@
+import React from 'react';
+import DrSwejalViewMore from './DrSwejalViewMore';
+
+export const metadata = {
+  title: "Dr. Swejal Wankhade | Physiotherapist | PhysioPhy",
+  description: "Dr. Swejal Wankhade is a dedicated physiotherapist graduated from Rashtrasant Janardhan Swami College of Physiotherapy, MUHS, specializing in musculoskeletal, neurological, paediatric and post-operative rehab.",
+  openGraph: {
+    images: ["/doctors/dr-swejal-wankhade.png"],
+  },
+  icons: {
+    icon: '/doctors/dr-swejal-wankhade.png',
+  },
+};
+
+const page = () => {
+  return <DrSwejalViewMore />;
+};
+
+export default page;

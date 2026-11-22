@@ -5,7 +5,8 @@ const nextConfig = {
       { protocol: 'https', hostname: 'zlmsmdibvnnhxthvdhhf.supabase.co' },
       { protocol: 'https', hostname: 'lh3.googleusercontent.com' },
       { protocol: 'https', hostname: 'via.placeholder.com' },
-      { protocol: 'https', hostname: 'ui-avatars.com' }
+      { protocol: 'https', hostname: 'ui-avatars.com' },
+      { protocol: 'https', hostname: 'images.unsplash.com' }
     ],
     formats: ['image/webp', 'image/avif'],
     dangerouslyAllowLocalIP: true,
