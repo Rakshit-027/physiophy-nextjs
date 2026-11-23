@@ -3,6 +3,8 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import Navbar from "./components/Navbar/Navbar";
 import Whatsaap from "./components/Mini/Whatsapp/Whatsaap";
+import MotionProvider from "./components/Animations/MotionProvider";
+import ScrollFX from "./components/Animations/ScrollFX";
 
 // SEO Metadata
 export const metadata: Metadata = {
@@ -89,7 +91,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <head>
         {/* Additional SEO elements */}
         <link rel="canonical" href="https://www.physiophy.com" />
@@ -98,6 +100,16 @@ export default function RootLayout({
         <meta name="geo.position" content="21.1458;79.0882" />
         <meta name="ICBM" content="21.1458, 79.0882" />
         <meta name="facebook-domain-verification" content="vfmr7627y5foskjwhpnra4ap21ek7m" />
+
+        {/* Starts the scroll-reveal system before paint, but only when it can
+            work. A timer/safety net removes the class if the app never hydrates,
+            so content can never be permanently hidden. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "(function(){try{var d=document.documentElement;var m=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)');if(m&&m.matches)return;if(!('IntersectionObserver' in window))return;d.classList.add('anim-prime');window.__physiophyAnimFallback=window.setTimeout(function(){d.classList.remove('anim-prime');},5000);}catch(e){}})();",
+          }}
+        />
 
         {/* Enhanced Local Business Schema */}
         <script
@@ -190,12 +202,15 @@ export default function RootLayout({
         />
       </head>
       <body className="relative">
-        <Navbar />
-        {children}
-        {/* WhatsApp Floating Button */}
-        <div className="fixed right-4 bottom-4 z-2000 hover:scale-110 transition-transform duration-200">
-          <Whatsaap />
-        </div>
+        <MotionProvider>
+          <Navbar />
+          {children}
+          {/* WhatsApp Floating Button */}
+          <div className="fixed right-4 bottom-4 z-2000 hover:scale-110 transition-transform duration-200">
+            <Whatsaap />
+          </div>
+          <ScrollFX />
+        </MotionProvider>
       </body>
     </html>
   );

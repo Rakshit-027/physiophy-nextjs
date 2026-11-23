@@ -1,7 +1,8 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import Image from "next/image"; // Use next/image for optimized images
+import { useReducedMotion } from "framer-motion";
 import "./InfiniteCardSlider.css";
 
 // Define interface for card data
@@ -23,20 +24,46 @@ const sampleCards: Card[] = [
 
 const InfiniteCardSlider = () => {
   const [translate, setTranslate] = useState(0);
+  const [isVisible, setIsVisible] = useState(true);
+  const [isPaused, setIsPaused] = useState(false);
+  const containerRef = useRef<HTMLDivElement>(null);
+  const prefersReduced = useReducedMotion();
   const cardWidth = 220; // Card width + margin (200px + 20px)
   const totalWidth = cardWidth * sampleCards.length;
   const extendedCards = [...sampleCards, ...sampleCards];
 
+  // Do not run the marquee while it is off-screen (or when motion is reduced).
   useEffect(() => {
-    const interval = setInterval(() => {
+    const el = containerRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => setIsVisible(entry.isIntersecting),
+      { threshold: 0.05 }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!isVisible || isPaused || prefersReduced) return;
+
+    const interval = window.setInterval(() => {
       setTranslate((prev) => (prev - cardWidth) % totalWidth);
     }, 1500);
 
-    return () => clearInterval(interval);
-  }, [cardWidth, totalWidth]);
+    return () => window.clearInterval(interval);
+  }, [cardWidth, isPaused, isVisible, prefersReduced, totalWidth]);
 
   return (
-    <div className="infinite-slider-container">
+    <div
+      ref={containerRef}
+      className="infinite-slider-container"
+      data-reveal="fade"
+      aria-label="PhysioPhy clinic and recovery gallery"
+      onMouseEnter={() => setIsPaused(true)}
+      onMouseLeave={() => setIsPaused(false)}
+    >
       <div
         className="infinite-slider-track"
         style={{ transform: `translateX(${translate}px)` }}

@@ -23,7 +23,7 @@
   background: linear-gradient(to right, #2a2a72, #009ffd);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
-  animation: fadeIn 1s ease-in-out;
+  /* Entrance is handled by the shared scroll-reveal system. */
 }
 
 .reels-title {

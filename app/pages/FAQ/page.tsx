@@ -73,7 +73,7 @@ const FAQ = () => {
 
   return (
     <div className="faq-container">
-      <div className="faq-header">
+      <div className="faq-header" data-reveal="text">
         <h1>Frequently Asked Questions</h1>
         <p>Find answers to common questions about our physiotherapy services</p>
       </div>
@@ -81,27 +81,55 @@ const FAQ = () => {
       <div className="faq-list">
         {faqData.map((category, categoryIndex) => (
           <div key={categoryIndex} className="faq-category">
-            <h2>{category.category}</h2>
+            <h2 data-reveal="up">{category.category}</h2>
             {category.items.map((item) => {
               const currentIndex = globalIndex++;
+              const isOpen = activeIndex === currentIndex;
+              const panelId = `faq-panel-${currentIndex}`;
+              const buttonId = `faq-question-${currentIndex}`;
               return (
                 <div
                   key={currentIndex}
-                  className={`faq-item ${activeIndex === currentIndex ? "active" : ""}`}
+                  className={`faq-item ${isOpen ? "active" : ""}`}
+                  data-reveal="up"
+                  style={
+                    {
+                      "--reveal-delay": `${Math.min(currentIndex, 5) * 60}ms`,
+                    } as React.CSSProperties
+                  }
                 >
                   <div
                     className="faq-question"
+                    id={buttonId}
+                    role="button"
+                    tabIndex={0}
+                    aria-expanded={isOpen}
+                    aria-controls={panelId}
                     onClick={() => toggleAccordion(currentIndex)}
+                    onKeyDown={(event) => {
+                      if (event.key === "Enter" || event.key === " ") {
+                        event.preventDefault();
+                        toggleAccordion(currentIndex);
+                      }
+                    }}
                   >
                     <h3>{item.question}</h3>
-                    {activeIndex === currentIndex ? (
+                    {isOpen ? (
                       <ChevronUp size={24} />
                     ) : (
                       <ChevronDown size={24} />
                     )}
                   </div>
-                  <div className="faq-answer">
-                    <p>{item.answer}</p>
+                  <div
+                    className="faq-answer"
+                    id={panelId}
+                    role="region"
+                    aria-labelledby={buttonId}
+                    aria-hidden={!isOpen}
+                  >
+                    <div className="faq-answer-inner">
+                      <p>{item.answer}</p>
+                    </div>
                   </div>
                 </div>
               );
@@ -110,7 +138,7 @@ const FAQ = () => {
         ))}
       </div>
 
-      <div className="faq-footer">
+      <div className="faq-footer" data-reveal="up">
         <p>
           Still have questions? Contact us at{" "}
           <a href="tel:+919970127614">(+91) 9970127614</a> or email{" "}

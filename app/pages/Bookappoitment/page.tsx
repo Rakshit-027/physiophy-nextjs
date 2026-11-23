@@ -7,7 +7,7 @@ const bookappoitment = () => {
   return (
     <div>
       <div className="rehab-cta-section" id="bookappoitment">
-          <div className="rehab-cta-content rehab-bounce-in">
+          <div className="rehab-cta-content" data-reveal="scale">
             <h3>Begin Your Recovery Journey Today</h3>
             <p>Let our experienced team guide you through your rehabilitation process.</p>
             <button  className="rehab-cta-button">

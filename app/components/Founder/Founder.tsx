@@ -20,6 +20,10 @@ const css = `
   from { transform: scale(1.1); }
   to   { transform: scale(1); }
 }
+@keyframes fp-img-in {
+  from { clip-path: inset(0 100% 0 0); opacity: .55; }
+  to   { clip-path: inset(0 0 0 0); opacity: 1; }
+}
 @keyframes fp-ring {
   0%   { box-shadow: 0 0 0 0 rgba(108,104,221,.45); }
   100% { box-shadow: 0 0 0 14px rgba(108,104,221,0); }
@@ -31,7 +35,12 @@ const css = `
 
 .fp-reveal { opacity: 0; }
 .fp-reveal.fp-on { animation: fp-up .7s cubic-bezier(.2,.8,.2,1) var(--fp-delay, 0ms) both; }
-.fp-zoom   { animation: fp-zoom 1.4s cubic-bezier(.2,.8,.2,1) both; }
+
+/* Founder photo: horizontal curtain reveal + gentle settle */
+.fp-media { clip-path: inset(0 100% 0 0); }
+.fp-media.fp-on { animation: fp-img-in 1.05s cubic-bezier(.22,1,.36,1) both; }
+.fp-zoom { transform: scale(1.06); }
+.fp-media.fp-on .fp-zoom { animation: fp-zoom 1.5s cubic-bezier(.22,1,.36,1) .05s both; }
 
 /* Path fill: vertical on mobile, horizontal on desktop */
 .fp-fill {
@@ -51,7 +60,9 @@ const css = `
 
 @media (prefers-reduced-motion: reduce) {
   .fp-reveal { opacity: 1; }
-  .fp-reveal.fp-on, .fp-zoom, .fp-node-live, .fp-cta-ring { animation: none !important; }
+  .fp-media { clip-path: none; }
+  .fp-reveal.fp-on, .fp-zoom, .fp-media.fp-on, .fp-media.fp-on .fp-zoom, .fp-node-live, .fp-cta-ring { animation: none !important; }
+  .fp-media .fp-zoom { transform: none !important; }
   .fp-fill { transition: none !important; }
 }
 `;
@@ -179,7 +190,7 @@ export default function Founder() {
       >
         <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-12 lg:gap-10">
           {/* Photo */}
-          <div className={`fp-reveal ${on} lg:col-span-4`} style={delay(0)}>
+          <div className={`fp-media ${on} lg:col-span-4`}>
             <div className="relative mx-auto w-full max-w-sm lg:max-w-none overflow-hidden rounded-2xl border border-[#dcdaff] shadow-[0_20px_40px_-16px_rgba(108,104,221,0.4)]">
               <div className="relative aspect-[16/11] sm:aspect-[16/9] lg:aspect-[4/4.6] w-full bg-[#f0f0ff]">
                 <Image

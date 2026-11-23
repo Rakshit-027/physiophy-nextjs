@@ -1,10 +1,12 @@
 "use client";
 
-import React, { useEffect, useState, useRef } from "react";
+import React, { useEffect, useState } from "react";
 import { ChevronLeft, ChevronRight, Star } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import Image from "next/image";
+import { useReducedMotion } from "framer-motion";
+import { useInView } from "react-intersection-observer";
 // In Next.js 13+ App Router, use metadata instead of Head
 // import Head from "next/head"; // Commented out
 import "./page.css";
@@ -158,24 +160,41 @@ const Home = () => {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [currentSlide, setCurrentSlide] = useState(0);
   const [isAutoScrollPaused, setIsAutoScrollPaused] = useState(false);
-  // Type intervalRef correctly
-  const intervalRef = useRef<NodeJS.Timeout | null>(null);
   const pathname = usePathname();
+  const prefersReducedMotion = useReducedMotion();
 
-  // Auto-scroll for reviews & slider
+  // Pause the two carousels when they are off-screen and never auto-advance
+  // for visitors who asked for reduced motion.
+  const { ref: heroSliderRef, inView: heroSliderInView } = useInView({
+    threshold: 0.15,
+    triggerOnce: false,
+  });
+  const { ref: storiesRef, inView: storiesInView } = useInView({
+    threshold: 0.08,
+    triggerOnce: false,
+  });
+
+  // Auto-scroll for the hero slides (only while visible)
   useEffect(() => {
-    if (!isAutoScrollPaused) {
-      intervalRef.current = setInterval(() => {
-        setCurrentIndex((prev) => (prev + 1) % reviewsData.length);
-        setCurrentSlide((prev) => (prev + 1) % sliderImages.length);
-      }, 5000);
-    }
-    return () => {
-      if (intervalRef.current) {
-        clearInterval(intervalRef.current);
-      }
-    };
-  }, [isAutoScrollPaused]);
+    if (prefersReducedMotion || !heroSliderInView || isAutoScrollPaused) return;
+
+    const interval = window.setInterval(() => {
+      setCurrentSlide((prev) => (prev + 1) % sliderImages.length);
+    }, 5500);
+
+    return () => window.clearInterval(interval);
+  }, [prefersReducedMotion, heroSliderInView, isAutoScrollPaused]);
+
+  // Auto-scroll for patient reviews (only while visible)
+  useEffect(() => {
+    if (prefersReducedMotion || !storiesInView || isAutoScrollPaused) return;
+
+    const interval = window.setInterval(() => {
+      setCurrentIndex((prev) => (prev + 1) % reviewsData.length);
+    }, 5000);
+
+    return () => window.clearInterval(interval);
+  }, [prefersReducedMotion, storiesInView, isAutoScrollPaused]);
 
   const nextReview = () => setCurrentIndex((prev) => (prev + 1) % reviewsData.length);
   const prevReview = () => setCurrentIndex((prev) => (prev === 0 ? reviewsData.length - 1 : prev - 1));
@@ -221,10 +240,10 @@ const Home = () => {
         `}</script>
       </Head> */}
       {/* Move metadata to app/layout.tsx or use next/head with children if needed */}
-      <div className="slider-container">
+      <div className="slider-container" ref={heroSliderRef}>
         <div className="slider" style={{ transform: `translateX(-${currentSlide * 100}%)` }}>
           {sliderImages.map((image, index) => (
-            <div key={index} className="slide">
+            <div key={index} className={`slide ${index === currentSlide ? "is-active" : ""}`}>
               <Image
                 src={image.url}
                 alt={`Slide ${index + 1}`}
@@ -257,12 +276,12 @@ const Home = () => {
       <SolutionsShowcase />
       <Founder />
       <Docinfo />
-      <div className="physio-cont">
+      <div className="physio-cont" ref={storiesRef}>
         <div className="physio-container">
-          <div className="recovery-stories-hero">
+          <div className="recovery-stories-hero" data-reveal="text">
             <h1>Real People, Real Recoveries</h1>
           </div>
-          <section className="physio-testimonials">
+          <section className="physio-testimonials" data-reveal="up">
             <div
               className="physio-testimonials-wrapper"
               onMouseEnter={handleMouseEnter}
@@ -329,7 +348,7 @@ const Home = () => {
               </div>
             </div>
           </section>
-          <div className="pain-to-power-hero">
+          <div className="pain-to-power-hero" data-reveal="text">
             <h1 className="head">From Pain to Power: Watch How Physiotherapy Changes Lives</h1>
           </div>
         </div>

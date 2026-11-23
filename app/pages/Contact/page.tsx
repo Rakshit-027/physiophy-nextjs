@@ -22,6 +22,11 @@ const Buttonnn = () => {
   return <button type="submit" className="xai-form-button">Send Message</button>;
 };
 
+const reveal = (variant: "up" | "fade" | "left" | "right" | "scale" | "text", delay = 0) => ({
+  "data-reveal": variant,
+  style: { "--reveal-delay": `${delay}ms` } as React.CSSProperties,
+});
+
 const Contact = () => {
   const [formData, setFormData] = useState<FormData>({
     name: "",
@@ -42,26 +47,26 @@ const Contact = () => {
 
   return (
     <div className="contact-main">
-      <div className="xai-contact-headerr">
+      <div className="xai-contact-headerr" {...reveal("text")}>
         <h1>Your First Step to a Healthier, Pain-Free Life</h1>
       </div>
       <section className="xai-contact-section">
         <div className="xai-contact-card">
           <div className="xai-contact-content">
-            <h1 className="xai-contact-header">Get in Touch</h1>
-            <p className="xai-contact-text">
+            <h1 className="xai-contact-header" {...reveal("text", 80)}>Get in Touch</h1>
+            <p className="xai-contact-text" {...reveal("up", 150)}>
               Reach out for inquiries, appointments, or more info. Your journey to wellness starts here!
             </p>
             <div className="xai-contact-info">
-              <p className="xai-contact-location">
+              <p className="xai-contact-location" {...reveal("up", 180)}>
                 <span className="xai-icon">📍</span>
                 Ground Floor, Hyatt Medicare, Besides Get Well Hospital, Dhantoli, Nagpur - 440012
               </p>
-              <p className="xai-contact-location">
+              <p className="xai-contact-location" {...reveal("up", 230)}>
                 <span className="xai-icon">📍</span>
                 Pl no 83, beside Bhavan’s School Gate no 1, Shrikrishna Nagar, Kharbi, Nagpur, Maharashtra 440024
               </p>
-              <p className="xai-contact-email">
+              <p className="xai-contact-email" {...reveal("up", 280)}>
                 <span className="xai-icon">📧</span>
                 <a
                   href="mailto:contact@physiophy.com"
@@ -70,7 +75,7 @@ const Contact = () => {
                   contact@physiophy.com
                 </a>
               </p>
-              <p className="xai-contact-phone">
+              <p className="xai-contact-phone" {...reveal("up", 330)}>
                 <span className="xai-icon">📞</span>
                 <a
                   href="tel:+919970127614"
@@ -79,7 +84,7 @@ const Contact = () => {
                   +91 9970127614
                 </a>
               </p>
-              <p className="xai-contact-phone">
+              <p className="xai-contact-phone" {...reveal("up", 380)}>
                 <span className="xai-icon">📞</span>
                 <a
                   href="tel:+917020427614"
@@ -89,7 +94,7 @@ const Contact = () => {
                 </a>
               </p>
             </div>
-            <div className="xai-social-links">
+            <div className="xai-social-links" {...reveal("up", 430)}>
               <p className="xai-social-text">Connect with us:</p>
               <div className="social-linkssss">
                 <a
@@ -129,7 +134,7 @@ const Contact = () => {
           </div>
 
           <div className="xai-contact-form-wrapper">
-            <h2 className="xai-form-header">Let’s Talk</h2>
+            <h2 className="xai-form-header" {...reveal("text", 160)}>Let’s Talk</h2>
             <form onSubmit={handleSubmit} className="xai-contact-form">
               <input
                 type="text"
@@ -139,6 +144,7 @@ const Contact = () => {
                 className="xai-form-input"
                 placeholder="Your Name"
                 required
+                {...reveal("up", 200)}
               />
               <input
                 type="email"
@@ -148,6 +154,7 @@ const Contact = () => {
                 className="xai-form-input"
                 placeholder="Your Email"
                 required
+                {...reveal("up", 250)}
               />
               <input
                 type="tel"
@@ -157,6 +164,7 @@ const Contact = () => {
                 className="xai-form-input"
                 placeholder="Your Phone"
                 required
+                {...reveal("up", 300)}
               />
               <textarea
                 name="message"
@@ -165,8 +173,9 @@ const Contact = () => {
                 className="xai-form-textarea"
                 placeholder="Tell us how we can assist you..."
                 required
+                {...reveal("up", 350)}
               />
-              <div className="Buttonnn">
+              <div className="Buttonnn" {...reveal("up", 400)}>
                 <Buttonnn/>
               </div>
             </form>

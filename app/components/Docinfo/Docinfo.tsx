@@ -16,6 +16,9 @@ interface Doctor {
 }
 
 const Docinfo = () => {
+  const revealDelay = (ms: number) =>
+    ({ "--reveal-delay": `${ms}ms` }) as React.CSSProperties;
+
   const doctors: Doctor[] = [
     {
       id: 1,
@@ -112,7 +115,7 @@ const Docinfo = () => {
   return (
     <>
       <div className="docinfo-container">
-        <div className="docinfo-header">
+        <div className="docinfo-header" data-reveal="up">
           <span className="docinfo-subtitle-accent">Our Team</span>
           <h2 className="docinfo-title">MEET OUR EXPERTS</h2>
           <div className="docinfo-decorative-line">
@@ -123,8 +126,13 @@ const Docinfo = () => {
         </div>
 
         <div className="docinfo-cards-container">
-          {doctors.map((doctor) => (
-            <div key={doctor.id} className="docinfo-card card">
+          {doctors.map((doctor, index) => (
+            <div
+              key={doctor.id}
+              className="docinfo-card card"
+              data-reveal="up"
+              style={revealDelay(Math.min(index, 5) * 70)}
+            >
               <div className="blob" />
               <div className="bg" />
               <div className="card-content">

@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useRef, useEffect } from "react";
-import { motion, useAnimation } from "framer-motion";
+import { motion, useAnimation, useReducedMotion } from "framer-motion";
 import Image from "next/image";
 import "./HomeCard.css";
 
@@ -13,8 +13,11 @@ interface SlideImage {
 
 const HomeCard = () => {
   const [isPaused, setIsPaused] = useState(false);
+  const [isInView, setIsInView] = useState(false);
   const controls = useAnimation();
   const trackRef = useRef<HTMLDivElement>(null);
+  const containerRef = useRef<HTMLDivElement>(null);
+  const prefersReduced = useReducedMotion();
   const [isMobile, setIsMobile] = useState(false);
   const [trackWidth, setTrackWidth] = useState(0);
 
@@ -38,11 +41,26 @@ const HomeCard = () => {
     return () => window.removeEventListener("resize", updateWidth);
   }, []);
 
+  // Only animate the marquee while it is actually on screen.
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") {
+      setIsInView(true);
+      return;
+    }
+    const observer = new IntersectionObserver(
+      ([entry]) => setIsInView(entry.isIntersecting),
+      { threshold: 0.05 }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
   useEffect(() => {
     const animateSlider = async () => {
       if (!trackWidth || !trackRef.current) return;
 
-      if (!isPaused) {
+      if (!isPaused && isInView && !prefersReduced) {
         await controls.start({
           x: [0, -trackWidth / 2],
           transition: {
@@ -60,7 +78,7 @@ const HomeCard = () => {
     };
 
     animateSlider();
-  }, [controls, isPaused, trackWidth]);
+  }, [controls, isPaused, isInView, prefersReduced, trackWidth]);
 
   const handleTouchStart = (e: React.TouchEvent) => {
     setIsPaused(true);
@@ -79,7 +97,7 @@ const HomeCard = () => {
   ];
 
   return (
-    <div className="home-card-slider-container">
+    <div className="home-card-slider-container" ref={containerRef}>
       <motion.div
         ref={trackRef}
         className={`home-card-slider-track ${isPaused ? "home-card-paused" : ""}`}

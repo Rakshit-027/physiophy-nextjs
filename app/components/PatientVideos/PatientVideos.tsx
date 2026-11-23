@@ -12,7 +12,7 @@ interface VideoItem {
   poster: string;
 }
 
-const VideoPlayer = ({ src, poster }: VideoItem) => {
+const VideoPlayer = ({ src, poster, index = 0 }: VideoItem & { index?: number }) => {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [isPlaying, setIsPlaying] = useState(false);
   const [isMuted, setIsMuted] = useState(true);
@@ -70,7 +70,11 @@ const VideoPlayer = ({ src, poster }: VideoItem) => {
   };
 
   return (
-    <div className="video-container">
+    <div
+      className="video-container"
+      data-reveal="up"
+      style={{ "--reveal-delay": `${index * 90}ms` } as React.CSSProperties}
+    >
       {showPoster && (
         <div className="poster-container" onClick={togglePlay}>
           <div className="poster-wrapper">
@@ -136,26 +140,28 @@ function PatientVideos() {
 
   return (
     <div className="patient-videos">
-      <h1 className="title">Success Stories</h1>
+      <h1 className="title" data-reveal="text">Success Stories</h1>
       <div className="videos-container">
-        {videos.map((video) => (
+        {videos.map((video, index) => (
           <VideoPlayer
             key={video.id}
             id={video.id}
             src={video.src}
             poster={video.poster}
+            index={index}
           />
         ))}
       </div>
 
       {/* <h1 className="title reels-title">Informative Videos</h1>
       <div className="videos-container">
-        {reels.map((video) => (
+        {reels.map((video, index) => (
           <VideoPlayer
             key={video.id}
             id={video.id}
             src={video.src}
             poster={video.poster}
+            index={index}
           />
         ))}
       </div> */}

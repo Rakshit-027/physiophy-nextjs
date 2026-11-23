@@ -34,6 +34,17 @@
     flex-shrink: 0;
     flex-grow: 0; /* Prevent flex expansion */
     position: relative;
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+  }
+
+  .infinite-slider-card:hover {
+    transform: translateY(-4px) scale(1.015);
+    box-shadow: 0 12px 26px rgba(0, 0, 0, 0.16);
+    z-index: 2;
+  }
+
+  .infinite-slider-card:hover .infinite-slider-image {
+    transform: scale(1.05);
   }
   
   .infinite-slider-image {
@@ -54,6 +65,7 @@
     -o-user-drag: none;
     user-drag: none;
     pointer-events: none;
+    transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
   }
   
   /* Safari-specific fixes */
