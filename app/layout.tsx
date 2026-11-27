@@ -5,6 +5,7 @@ import Navbar from "./components/Navbar/Navbar";
 import Whatsaap from "./components/Mini/Whatsapp/Whatsaap";
 import MotionProvider from "./components/Animations/MotionProvider";
 import ScrollFX from "./components/Animations/ScrollFX";
+import CustomCursor from "./components/Animations/CustomCursor";
 
 // SEO Metadata
 export const metadata: Metadata = {
@@ -210,6 +211,7 @@ export default function RootLayout({
             <Whatsaap />
           </div>
           <ScrollFX />
+          <CustomCursor />
         </MotionProvider>
       </body>
     </html>

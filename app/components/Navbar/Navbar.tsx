@@ -10,8 +10,6 @@ import {
   Stethoscope,
   Smartphone,
   Phone,
-  HelpCircle,
-  Image as LucideImage,
   Calendar,
   ArrowRight,
   ChevronDown,
@@ -132,19 +130,15 @@ type NavKey =
   | "specialities"
   | "services"
   | "app"
-  | "contact"
-  | "faqs"
-  | "media";
+  | "contact";
 
 export default function Navbar() {
   const pathname = usePathname();
   const isHomePage = pathname === "/";
 
-  // Scroll state: scrolled (>40px), hidden (scroll down), progress (0..1)
+  // Scroll state: scrolled (>40px), progress (0..1)
   const [scrolled, setScrolled] = useState(false);
-  const [navHidden, setNavHidden] = useState(false);
   const [scrollProgress, setScrollProgress] = useState(0);
-  const lastScrollY = useRef(0);
 
   // Active section (scroll-spy on homepage, route match on subpages)
   const [activeKey, setActiveKey] = useState<NavKey>("home");
@@ -173,8 +167,6 @@ export default function Navbar() {
     if (pathname === "/physiophy-app") setActiveKey("app");
     else if (pathname.startsWith("/specialities")) setActiveKey("specialities");
     else if (pathname === "/pages/Contact") setActiveKey("contact");
-    else if (pathname === "/pages/FAQ") setActiveKey("faqs");
-    else if (pathname === "/media") setActiveKey("media");
     else setActiveKey("home");
   }, [pathname]);
 
@@ -187,16 +179,6 @@ export default function Navbar() {
 
       setScrollProgress(progress);
       setScrolled(y > 40);
-
-      // Hide on scroll down (after 90px), show on scroll up
-      if (!mobileOpen && !openMega) {
-        if (y > 90 && y > lastScrollY.current + 6) {
-          setNavHidden(true);
-        } else if (y < lastScrollY.current - 6 || y <= 90) {
-          setNavHidden(false);
-        }
-      }
-      lastScrollY.current = y;
 
       // Scroll-spy for homepage sections (ordered bottom-to-top, using getBoundingClientRect)
       if (isHomePage) {
@@ -221,7 +203,7 @@ export default function Navbar() {
     window.addEventListener("scroll", handleScroll, { passive: true });
     handleScroll();
     return () => window.removeEventListener("scroll", handleScroll);
-  }, [isHomePage, mobileOpen, openMega]);
+  }, [isHomePage]);
 
   // Position sliding magic pill behind hovered or active link
   const updateMagicPill = useCallback((targetKey: NavKey | null) => {
@@ -300,7 +282,7 @@ export default function Navbar() {
   return (
     <>
       <header
-        className={`navbar-wrapper ${scrolled ? "scrolled" : ""} ${navHidden ? "nav-hidden" : ""}`}
+        className={`navbar-wrapper ${scrolled ? "scrolled" : ""}`}
       >
         <nav className="navbar" aria-label="Main navigation">
           <div className="nav-container">
@@ -355,76 +337,6 @@ export default function Navbar() {
                       <span>Home</span>
                     </Link>
                   )}
-                </li>
-
-                {/* Specialities (Mega Menu) */}
-                <li
-                  className="nav-item"
-                  ref={(el) => { itemRefs.current.specialities = el; }}
-                  onMouseEnter={() => {
-                    setHoveredKey("specialities");
-                    handleMegaEnter("specialities");
-                  }}
-                  onMouseLeave={handleMegaLeave}
-                >
-                  <button
-                    type="button"
-                    className={`nav-link ${activeKey === "specialities" ? "active" : ""}`}
-                    aria-expanded={openMega === "specialities"}
-                    aria-controls="mega-specialities"
-                    onClick={() =>
-                      setOpenMega((prev) => (prev === "specialities" ? null : "specialities"))
-                    }
-                  >
-                    <Activity className="nav-icon icon-pulse nav-icon-pulse" size={15} />
-                    <span>Specialities</span>
-                    <ChevronDown
-                      size={13}
-                      className={`chevron-icon ${openMega === "specialities" ? "open" : ""}`}
-                    />
-                  </button>
-
-                  <div
-                    id="mega-specialities"
-                    className={`mega-menu ${openMega === "specialities" ? "open" : ""}`}
-                    role="region"
-                    aria-label="Specialities menu"
-                  >
-                    <div className="mega-menu-header">
-                      <span className="mega-menu-eyebrow">Clinical Specialities</span>
-                      <Link href="/specialities" className="mega-menu-viewall" onClick={closeAll}>
-                        <span>View all</span>
-                        <ArrowRight size={13} />
-                      </Link>
-                    </div>
-                    <div className="mega-grid">
-                      {SPECIALITIES_MENU.map((item, idx) => {
-                        const Icon = item.icon;
-                        return (
-                          <Link
-                            key={item.title}
-                            href={item.href}
-                            className="mega-item"
-                            style={
-                              {
-                                "--item-delay": `${idx * 40}ms`,
-                                "--item-accent": item.accent,
-                              } as React.CSSProperties
-                            }
-                            onClick={closeAll}
-                          >
-                            <span className="mega-icon-box">
-                              <Icon size={18} />
-                            </span>
-                            <span>
-                              <span className="mega-title block">{item.title}</span>
-                              <span className="mega-desc block">{item.desc}</span>
-                            </span>
-                          </Link>
-                        );
-                      })}
-                    </div>
-                  </div>
                 </li>
 
                 {/* Services (Mega Menu) */}
@@ -497,6 +409,76 @@ export default function Navbar() {
                   </div>
                 </li>
 
+                {/* Specialities (Mega Menu) */}
+                <li
+                  className="nav-item"
+                  ref={(el) => { itemRefs.current.specialities = el; }}
+                  onMouseEnter={() => {
+                    setHoveredKey("specialities");
+                    handleMegaEnter("specialities");
+                  }}
+                  onMouseLeave={handleMegaLeave}
+                >
+                  <button
+                    type="button"
+                    className={`nav-link ${activeKey === "specialities" ? "active" : ""}`}
+                    aria-expanded={openMega === "specialities"}
+                    aria-controls="mega-specialities"
+                    onClick={() =>
+                      setOpenMega((prev) => (prev === "specialities" ? null : "specialities"))
+                    }
+                  >
+                    <Activity className="nav-icon icon-pulse nav-icon-pulse" size={15} />
+                    <span>Specialities</span>
+                    <ChevronDown
+                      size={13}
+                      className={`chevron-icon ${openMega === "specialities" ? "open" : ""}`}
+                    />
+                  </button>
+
+                  <div
+                    id="mega-specialities"
+                    className={`mega-menu ${openMega === "specialities" ? "open" : ""}`}
+                    role="region"
+                    aria-label="Specialities menu"
+                  >
+                    <div className="mega-menu-header">
+                      <span className="mega-menu-eyebrow">Clinical Specialities</span>
+                      <Link href="/specialities" className="mega-menu-viewall" onClick={closeAll}>
+                        <span>View all</span>
+                        <ArrowRight size={13} />
+                      </Link>
+                    </div>
+                    <div className="mega-grid">
+                      {SPECIALITIES_MENU.map((item, idx) => {
+                        const Icon = item.icon;
+                        return (
+                          <Link
+                            key={item.title}
+                            href={item.href}
+                            className="mega-item"
+                            style={
+                              {
+                                "--item-delay": `${idx * 40}ms`,
+                                "--item-accent": item.accent,
+                              } as React.CSSProperties
+                            }
+                            onClick={closeAll}
+                          >
+                            <span className="mega-icon-box">
+                              <Icon size={18} />
+                            </span>
+                            <span>
+                              <span className="mega-title block">{item.title}</span>
+                              <span className="mega-desc block">{item.desc}</span>
+                            </span>
+                          </Link>
+                        );
+                      })}
+                    </div>
+                  </div>
+                </li>
+
                 {/* App (Moved inside the pill) */}
                 <li
                   className="nav-item"
@@ -538,38 +520,6 @@ export default function Navbar() {
                       <span>Contact</span>
                     </Link>
                   )}
-                </li>
-
-                {/* FAQs */}
-                <li
-                  className="nav-item"
-                  ref={(el) => { itemRefs.current.faqs = el; }}
-                  onMouseEnter={() => setHoveredKey("faqs")}
-                >
-                  <Link
-                    href="/pages/FAQ"
-                    className={`nav-link ${activeKey === "faqs" ? "active" : ""}`}
-                    onClick={closeAll}
-                  >
-                    <HelpCircle className="nav-icon icon-faq" size={15} />
-                    <span>FAQs</span>
-                  </Link>
-                </li>
-
-                {/* Media */}
-                <li
-                  className="nav-item"
-                  ref={(el) => { itemRefs.current.media = el; }}
-                  onMouseEnter={() => setHoveredKey("media")}
-                >
-                  <Link
-                    href="/media"
-                    className={`nav-link ${activeKey === "media" ? "active" : ""}`}
-                    onClick={closeAll}
-                  >
-                    <LucideImage className="nav-icon icon-media" size={15} />
-                    <span>Media</span>
-                  </Link>
                 </li>
               </ul>
             </div>
@@ -685,47 +635,8 @@ export default function Navbar() {
             </Link>
           </li>
 
-          {/* Specialities Accordion */}
-          <li className="mobile-nav-item" style={{ "--stagger": "60ms" } as React.CSSProperties}>
-            <button
-              type="button"
-              className="mobile-accordion-btn"
-              aria-expanded={mobileAccordion === "specialities"}
-              onClick={() =>
-                setMobileAccordion((prev) => (prev === "specialities" ? null : "specialities"))
-              }
-            >
-              <span className="mobile-link-left">
-                <Activity size={18} className="text-[#6c68dd]" />
-                <span>Specialities</span>
-              </span>
-              <ChevronDown
-                size={18}
-                className={`chevron-icon ${mobileAccordion === "specialities" ? "open" : ""}`}
-              />
-            </button>
-            {mobileAccordion === "specialities" && (
-              <div className="mobile-accordion-panel">
-                {SPECIALITIES_MENU.map((item) => {
-                  const Icon = item.icon;
-                  return (
-                    <Link
-                      key={item.title}
-                      href={item.href}
-                      className="mobile-sub-link"
-                      onClick={closeAll}
-                    >
-                      <Icon size={16} />
-                      <span>{item.title}</span>
-                    </Link>
-                  );
-                })}
-              </div>
-            )}
-          </li>
-
           {/* Services Accordion */}
-          <li className="mobile-nav-item" style={{ "--stagger": "120ms" } as React.CSSProperties}>
+          <li className="mobile-nav-item" style={{ "--stagger": "60ms" } as React.CSSProperties}>
             <button
               type="button"
               className="mobile-accordion-btn"
@@ -763,6 +674,45 @@ export default function Navbar() {
             )}
           </li>
 
+          {/* Specialities Accordion */}
+          <li className="mobile-nav-item" style={{ "--stagger": "120ms" } as React.CSSProperties}>
+            <button
+              type="button"
+              className="mobile-accordion-btn"
+              aria-expanded={mobileAccordion === "specialities"}
+              onClick={() =>
+                setMobileAccordion((prev) => (prev === "specialities" ? null : "specialities"))
+              }
+            >
+              <span className="mobile-link-left">
+                <Activity size={18} className="text-[#6c68dd]" />
+                <span>Specialities</span>
+              </span>
+              <ChevronDown
+                size={18}
+                className={`chevron-icon ${mobileAccordion === "specialities" ? "open" : ""}`}
+              />
+            </button>
+            {mobileAccordion === "specialities" && (
+              <div className="mobile-accordion-panel">
+                {SPECIALITIES_MENU.map((item) => {
+                  const Icon = item.icon;
+                  return (
+                    <Link
+                      key={item.title}
+                      href={item.href}
+                      className="mobile-sub-link"
+                      onClick={closeAll}
+                    >
+                      <Icon size={16} />
+                      <span>{item.title}</span>
+                    </Link>
+                  );
+                })}
+              </div>
+            )}
+          </li>
+
           <li className="mobile-nav-item" style={{ "--stagger": "180ms" } as React.CSSProperties}>
             <Link href="/physiophy-app" className="mobile-link" onClick={closeAll}>
               <span className="mobile-link-left">
@@ -777,24 +727,6 @@ export default function Navbar() {
               <span className="mobile-link-left">
                 <Phone size={18} className="text-[#6c68dd]" />
                 <span>Contact</span>
-              </span>
-            </Link>
-          </li>
-
-          <li className="mobile-nav-item" style={{ "--stagger": "300ms" } as React.CSSProperties}>
-            <Link href="/pages/FAQ" className="mobile-link" onClick={closeAll}>
-              <span className="mobile-link-left">
-                <HelpCircle size={18} className="text-[#6c68dd]" />
-                <span>FAQs</span>
-              </span>
-            </Link>
-          </li>
-
-          <li className="mobile-nav-item" style={{ "--stagger": "360ms" } as React.CSSProperties}>
-            <Link href="/media" className="mobile-link" onClick={closeAll}>
-              <span className="mobile-link-left">
-                <LucideImage size={18} className="text-[#6c68dd]" />
-                <span>Media</span>
               </span>
             </Link>
           </li>

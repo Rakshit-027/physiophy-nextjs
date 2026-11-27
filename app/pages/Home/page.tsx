@@ -14,6 +14,7 @@ import ArrowLeft from "@/app/components/Mini/ArrowLeft/ArrowLeft";
 import ArrowRightt from "@/app/components/Mini/ArrowRightt/ArrowRightt";
 import Docinfo from "@/app/components/Docinfo/Docinfo";
 import SolutionsShowcase from "@/app/components/SolutionsShowcase/SolutionsShowcase";
+import RecoveryTestimonials from "@/app/components/RecoveryTestimonials/RecoveryTestimonials";
 import { ParallaxLayers, ParallaxLayer } from "@/components/ui/parallax-layers";
 
 // Define interface for review data
@@ -254,17 +255,19 @@ const Home = () => {
                     className="slide-image"
                   />
                 </ParallaxLayer>
-                <ParallaxLayer offset={[0, -28]} className="slide-content">
-                  <h2>{image.slogan}</h2>
-                  <div className="slider-buttons">
-                    <Link href="#bookappoitment" className="slider-btn primary">
-                      Book Appointment
-                    </Link>
-                    <Link href="#contact" className="slider-btn secondary">
-                      Contact Us
-                    </Link>
-                  </div>
-                </ParallaxLayer>
+                <div className="slide-content">
+                  <ParallaxLayer offset={[0, -28]}>
+                    <h2>{image.slogan}</h2>
+                    <div className="slider-buttons">
+                      <Link href="#bookappoitment" className="slider-btn primary">
+                        Book Appointment
+                      </Link>
+                      <Link href="#contact" className="slider-btn secondary">
+                        Contact Us
+                      </Link>
+                    </div>
+                  </ParallaxLayer>
+                </div>
               </div>
             ))}
           </div>
@@ -279,83 +282,7 @@ const Home = () => {
       {/* Showcase Section: Care Modes & Specialized Verticals */}
       <SolutionsShowcase />
       <Docinfo />
-      <div className="physio-cont" ref={storiesRef}>
-        <div className="physio-container">
-          <div className="recovery-stories-hero" data-reveal="text">
-            <h1>Real People, Real Recoveries</h1>
-          </div>
-          <section className="physio-testimonials" data-reveal="up">
-            <div
-              className="physio-testimonials-wrapper"
-              onMouseEnter={handleMouseEnter}
-              onMouseLeave={handleMouseLeave}
-            >
-              <div className="physio-nav-btn left" onClick={prevReview} aria-label="Previous Testimonial">
-                <ArrowLeft />
-              </div>
-              <div
-                className="physio-testimonials-slider"
-                style={{ transform: `translateX(-${currentIndex * 100}%)` }}
-                onTouchStart={(e: React.TouchEvent) => {
-                  const touchStartX = e.touches[0].clientX;
-                  const handleTouchMove = (moveEvent: TouchEvent) => {
-                    const touchEndX = moveEvent.touches[0].clientX;
-                    if (touchStartX - touchEndX > 50) nextReview();
-                    if (touchEndX - touchStartX > 50) prevReview();
-                    document.removeEventListener("touchmove", handleTouchMove);
-                  };
-                  document.addEventListener("touchmove", handleTouchMove);
-                  document.addEventListener("touchend", () =>
-                    document.removeEventListener("touchmove", handleTouchMove),
-                    { once: true }
-                  );
-                }}
-              >
-                {reviewsData.map((review, index) => (
-                  <div
-                    key={index}
-                    className={`physio-testimonial-card ${index === currentIndex ? "active" : ""}`}
-                  >
-                    <div className="physio-testimonial-header">
-                      <img
-                        src={review.image || `https://api.dicebear.com/7.x/initials/svg?seed=${review.name}`}
-                        alt={`${review.name}'s avatar`}
-                        className="physio-testimonial-image"
-                      />
-                      <div className="physio-testimonial-info">
-                        <h3 className="physio-testimonial-author">{review.name}</h3>
-                        <p className="physio-testimonial-time">{review.date}</p>
-                      </div>
-                    </div>
-                    <p className="physio-testimonial-text">{review.text}</p>
-                    <div className="physio-testimonial-rating">
-                      {[...Array(review.rating)].map((_, i) => (
-                        <Star key={i} className="physio-star-icon" fill="currentColor" />
-                      ))}
-                    </div>
-                  </div>
-                ))}
-              </div>
-              <div className="physio-nav-btn right" onClick={nextReview} aria-label="Next Testimonial">
-                <ArrowRightt />
-              </div>
-              <div className="physio-testimonial-dots">
-                {reviewsData.map((_, index) => (
-                  <button
-                    key={index}
-                    className={`physio-dot ${index === currentIndex ? "active" : ""}`}
-                    onClick={() => handleDotClick(index)}
-                    aria-label={`Go to testimonial ${index + 1}`}
-                  />
-                ))}
-              </div>
-            </div>
-          </section>
-          <div className="pain-to-power-hero" data-reveal="text">
-            <h1 className="head">From Pain to Power: Watch How Physiotherapy Changes Lives</h1>
-          </div>
-        </div>
-      </div>
+      <RecoveryTestimonials reviews={reviewsData} />
     </div>
   );
 };
