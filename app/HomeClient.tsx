@@ -11,6 +11,9 @@ import Contact from "@/app/pages/Contact/page";
 import Footer from "@/app/components/Footer/Footer";
 import BookAppointment from "../app/pages/Bookappoitment/page"; // Corrected 
 import HomeVisitSection from "@/app/components/HomeSections/HomeVisitSection";
+import SpecializedAdvancedTherapies from "@/app/components/SolutionsShowcase/SpecializedAdvancedTherapies";
+import Founder from "@/app/components/Founder/Founder";
+import { ParallaxLayers, ParallaxLayer } from "@/components/ui/parallax-layers";
 
 export async function generateMetadata() {
   return {
@@ -95,18 +98,34 @@ export default function HomeClient() {
           <Homee />
         </section>
     
-        <section id="patient-videos" ref={videosRef}>
-          <PatientVideos />
-        </section>
-        <section id="home-visit" ref={homeVisitRef}>
-          <HomeVisitSection />
-        </section>
-        <section id="infinite-slider" ref={sliderRef}>
-          <InfiniteCardSlider />
-        </section>
+        <ParallaxLayers>
+          <ParallaxLayer offset={[-18, 18]}>
+            <section id="patient-videos" ref={videosRef}>
+              <PatientVideos />
+            </section>
+          </ParallaxLayer>
+        </ParallaxLayers>
+        <ParallaxLayers>
+          <ParallaxLayer offset={[-14, 14]}>
+            <section id="home-visit" ref={homeVisitRef}>
+              <HomeVisitSection />
+            </section>
+          </ParallaxLayer>
+        </ParallaxLayers>
+        <ParallaxLayers>
+          <ParallaxLayer offset={[-16, 16]}>
+            <section id="infinite-slider" ref={sliderRef}>
+              <InfiniteCardSlider />
+            </section>
+          </ParallaxLayer>
+        </ParallaxLayers>
         <section id="bookappointment" ref={appointmentRef}>
           <BookAppointment />
         </section>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <SpecializedAdvancedTherapies />
+        </div>
+        <Founder />
         <section id="contact" ref={contactRef}>
           <Contact />
         </section>

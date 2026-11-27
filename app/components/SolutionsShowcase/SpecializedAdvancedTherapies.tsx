@@ -253,16 +253,10 @@ const categories: { id: CategoryFilter; label: string; count: number }[] = [
 ];
 
 export default function SpecializedAdvancedTherapies() {
-  const [activeCategory, setActiveCategory] = useState<CategoryFilter>("all");
   const [selectedTherapy, setSelectedTherapy] = useState<EnrichedTherapy | null>(null);
 
-  const filteredTherapies =
-    activeCategory === "all"
-      ? enrichedTherapies
-      : enrichedTherapies.filter((t) => t.category === activeCategory);
-
-  const featuredTherapies = filteredTherapies.filter((t) => t.featured);
-  const regularTherapies = filteredTherapies.filter((t) => !t.featured);
+  const featuredTherapies = enrichedTherapies.filter((t) => t.featured);
+  const regularTherapies = enrichedTherapies.filter((t) => !t.featured);
 
   return (
     <section
@@ -314,36 +308,6 @@ export default function SpecializedAdvancedTherapies() {
         <p className="text-base sm:text-lg text-gray-600 leading-relaxed max-w-2xl mx-auto">
           Modern treatment modalities applied by certified therapists to accelerate muscle activation, alleviate acute pain, and optimize biomechanics.
         </p>
-
-        {/* Category Filter Pills (shadcn inspired) */}
-        <div className="flex flex-wrap items-center justify-center gap-2 pt-8">
-          {categories.map((cat) => {
-            const isActive = activeCategory === cat.id;
-            return (
-              <button
-                key={cat.id}
-                onClick={() => setActiveCategory(cat.id)}
-                type="button"
-                className={cn(
-                  "px-4 py-2 rounded-2xl text-xs sm:text-sm font-bold transition-all duration-200 cursor-pointer flex items-center gap-1.5 shadow-2xs",
-                  isActive
-                    ? "bg-[#6c68dd] text-white shadow-md shadow-[#6c68dd]/20 scale-102"
-                    : "bg-white/80 backdrop-blur-xs text-gray-600 hover:text-gray-900 hover:bg-white border border-[#dcdaff]/70"
-                )}
-              >
-                <span>{cat.label}</span>
-                <span
-                  className={cn(
-                    "text-[10px] font-black px-1.5 py-0.2 rounded-full",
-                    isActive ? "bg-white/20 text-white" : "bg-gray-100 text-gray-500"
-                  )}
-                >
-                  {cat.count}
-                </span>
-              </button>
-            );
-          })}
-        </div>
       </motion.div>
 
       {/* ====================================================================
@@ -363,111 +327,52 @@ export default function SpecializedAdvancedTherapies() {
               </span>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
               {featuredTherapies.map((therapy, idx) => {
                 const IconComponent = therapy.icon;
                 return (
-                  <motion.div
+                  <motion.button
                     key={therapy.id}
-                    initial={{ opacity: 0, y: 25 }}
+                    type="button"
+                    onClick={() => setSelectedTherapy(therapy)}
+                    initial={{ opacity: 0, y: 16 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
-                    transition={{ duration: 0.5, delay: idx * 0.1 }}
-                    whileHover={{ y: -6 }}
-                    className="group relative rounded-3xl p-7 bg-white/85 backdrop-blur-md border border-[#dcdaff]/80 shadow-md hover:shadow-2xl transition-all duration-300 flex flex-col justify-between overflow-hidden"
+                    transition={{ duration: 0.35, delay: idx * 0.06 }}
+                    whileHover={{ y: -3 }}
+                    className="group relative rounded-2xl p-4 bg-white/85 backdrop-blur-md border border-[#dcdaff]/80 shadow-xs hover:shadow-lg hover:border-[#6c68dd]/50 transition-all duration-200 flex items-center justify-between gap-3 text-left overflow-hidden cursor-pointer w-full"
                   >
                     {/* Top colored accent line */}
                     <div
-                      className="absolute top-0 left-0 right-0 h-1.5 opacity-90 transition-all duration-300 group-hover:h-2"
+                      className="absolute top-0 left-0 right-0 h-1 opacity-90"
                       style={{ backgroundColor: therapy.accentColor }}
                     />
 
-                    {/* Subtle corner aura */}
-                    <div
-                      className="absolute -top-12 -right-12 w-32 h-32 rounded-full blur-2xl opacity-20 pointer-events-none transition-opacity duration-300 group-hover:opacity-40"
-                      style={{ backgroundColor: therapy.accentColor }}
-                    />
-
-                    <div>
-                      {/* Top Badges & Icon */}
-                      <div className="flex items-start justify-between gap-3 mb-5">
-                        <div
-                          className="w-14 h-14 rounded-2xl flex items-center justify-center shadow-xs transition-transform duration-300 group-hover:scale-110"
-                          style={{
-                            backgroundColor: `${therapy.accentColor}15`,
-                            color: therapy.accentColor,
-                            border: `1px solid ${therapy.accentColor}30`,
-                          }}
-                        >
-                          <IconComponent className="w-7 h-7 stroke-[2.2]" />
-                        </div>
-                        <div className="flex flex-col items-end gap-1.5">
-                          <span
-                            className="text-[10px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded-full"
-                            style={{
-                              backgroundColor: `${therapy.accentColor}15`,
-                              color: therapy.accentColor,
-                              border: `1px solid ${therapy.accentColor}30`,
-                            }}
-                          >
-                            {therapy.badge}
-                          </span>
-                          <span className="text-[10px] font-semibold text-gray-600 flex items-center gap-1">
-                            <Clock className="w-3 h-3 text-gray-500" />
-                            {therapy.sessionEstimate}
-                          </span>
-                        </div>
+                    <div className="flex items-center gap-3 min-w-0">
+                      <div
+                        className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 transition-transform duration-200 group-hover:scale-105"
+                        style={{
+                          backgroundColor: `${therapy.accentColor}15`,
+                          color: therapy.accentColor,
+                          border: `1px solid ${therapy.accentColor}30`,
+                        }}
+                      >
+                        <IconComponent className="w-5 h-5 stroke-[2.2]" />
                       </div>
-
-                      {/* Title & Description */}
-                      <h3 className="text-xl font-extrabold text-gray-900 mb-2 group-hover:text-[#6c68dd] transition-colors duration-200">
+                      <h3 className="text-sm sm:text-base font-bold text-gray-900 group-hover:text-[#6c68dd] transition-colors duration-200 truncate">
                         {therapy.name}
                       </h3>
-                      <p className="text-xs sm:text-sm text-gray-600 leading-relaxed mb-5">
-                        {therapy.desc}
-                      </p>
-
-                      {/* Key Clinical Benefits */}
-                      <div className="p-3.5 rounded-2xl bg-gray-50/80 border border-gray-100 mb-6 space-y-1.5">
-                        <span className="text-[10px] font-black uppercase tracking-wider text-gray-400 block mb-1">
-                          Clinical Advantages:
-                        </span>
-                        {therapy.keyBenefits.map((b, bIdx) => (
-                          <div key={bIdx} className="flex items-center gap-2 text-xs text-gray-700">
-                            <CheckCircle2 className="w-3.5 h-3.5 text-[#22c55e] shrink-0" />
-                            <span className="font-medium truncate">{b}</span>
-                          </div>
-                        ))}
-                      </div>
                     </div>
 
-                    {/* Bottom Action Row */}
-                    <div className="pt-2 border-t border-gray-100 flex items-center justify-between gap-3">
-                      <button
-                        type="button"
-                        onClick={() => setSelectedTherapy(therapy)}
-                        className="inline-flex items-center gap-1.5 text-xs font-bold text-[#6c68dd] hover:text-[#504bc2] transition-colors cursor-pointer group/link"
-                      >
-                        <Info className="w-3.5 h-3.5" />
-                        <span>Quick Protocol View</span>
-                      </button>
-
-                      <Link
-                        href="#bookappoitment"
-                        className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold text-white bg-gradient-to-r from-[#6c68dd] to-[#5a56cc] hover:from-[#5a56cc] hover:to-[#4e4ab8] shadow-xs hover:shadow-md transition-all duration-200"
-                      >
-                        <span>Inquire</span>
-                        <ArrowRight className="w-3 h-3 transition-transform group-hover:translate-x-0.5" />
-                      </Link>
-                    </div>
-                  </motion.div>
+                    <ChevronRight className="w-4 h-4 text-gray-400 group-hover:text-[#6c68dd] group-hover:translate-x-0.5 transition-all shrink-0" />
+                  </motion.button>
                 );
               })}
             </div>
           </div>
         )}
 
-        {/* B. REGULAR THERAPY CARDS (Editorial Grid) */}
+        {/* B. REGULAR THERAPY CARDS (Compact Grid) */}
         {regularTherapies.length > 0 && (
           <div className="space-y-4">
             {featuredTherapies.length > 0 && (
@@ -477,83 +382,45 @@ export default function SpecializedAdvancedTherapies() {
               </span>
             )}
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-3 gap-5">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
               {regularTherapies.map((therapy, idx) => {
                 const IconComponent = therapy.icon;
                 return (
-                  <motion.div
+                  <motion.button
                     key={therapy.id}
-                    initial={{ opacity: 0, y: 20 }}
+                    type="button"
+                    onClick={() => setSelectedTherapy(therapy)}
+                    initial={{ opacity: 0, y: 16 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
-                    transition={{ duration: 0.4, delay: idx * 0.05 }}
-                    whileHover={{ y: -4 }}
-                    className="group bg-white/85 backdrop-blur-md rounded-3xl p-6 border border-[#dcdaff]/70 hover:border-[#6c68dd]/50 shadow-xs hover:shadow-xl transition-all duration-300 flex flex-col justify-between relative overflow-hidden"
+                    transition={{ duration: 0.35, delay: idx * 0.04 }}
+                    whileHover={{ y: -3 }}
+                    className="group relative bg-white/85 backdrop-blur-md rounded-2xl p-4 border border-[#dcdaff]/70 hover:border-[#6c68dd]/50 shadow-xs hover:shadow-lg transition-all duration-200 flex items-center justify-between gap-3 text-left overflow-hidden cursor-pointer w-full"
                   >
-                    <div>
-                      {/* Top Header Row */}
-                      <div className="flex items-center justify-between gap-2 mb-4">
-                        <div
-                          className="w-11 h-11 rounded-2xl flex items-center justify-center shadow-2xs group-hover:scale-105 transition-transform"
-                          style={{
-                            backgroundColor: `${therapy.accentColor}15`,
-                            color: therapy.accentColor,
-                            border: `1px solid ${therapy.accentColor}30`,
-                          }}
-                        >
-                          <IconComponent className="w-5 h-5 stroke-[2.2]" />
-                        </div>
-                        <span
-                          className="text-[10px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded-full"
-                          style={{
-                            backgroundColor: `${therapy.accentColor}12`,
-                            color: therapy.accentColor,
-                            border: `1px solid ${therapy.accentColor}25`,
-                          }}
-                        >
-                          {therapy.badge}
-                        </span>
-                      </div>
+                    {/* Top colored accent line */}
+                    <div
+                      className="absolute top-0 left-0 right-0 h-1 opacity-90"
+                      style={{ backgroundColor: therapy.accentColor }}
+                    />
 
-                      <h4 className="text-base font-extrabold text-gray-900 mb-1.5 group-hover:text-[#6c68dd] transition-colors duration-200">
+                    <div className="flex items-center gap-3 min-w-0">
+                      <div
+                        className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 transition-transform duration-200 group-hover:scale-105"
+                        style={{
+                          backgroundColor: `${therapy.accentColor}15`,
+                          color: therapy.accentColor,
+                          border: `1px solid ${therapy.accentColor}30`,
+                        }}
+                      >
+                        <IconComponent className="w-5 h-5 stroke-[2.2]" />
+                      </div>
+                      <h4 className="text-sm sm:text-base font-bold text-gray-900 group-hover:text-[#6c68dd] transition-colors duration-200 truncate">
                         {therapy.name}
                       </h4>
-
-                      <p className="text-xs text-gray-600 leading-relaxed mb-4">
-                        {therapy.desc}
-                      </p>
-
-                      {/* Bullet Highlight */}
-                      <div className="space-y-1 mb-5">
-                        {therapy.keyBenefits.slice(0, 2).map((benefit, bIdx) => (
-                          <div key={bIdx} className="flex items-center gap-1.5 text-[11px] text-gray-700">
-                            <span className="w-1.5 h-1.5 rounded-full bg-[#22c55e] shrink-0" />
-                            <span className="truncate">{benefit}</span>
-                          </div>
-                        ))}
-                      </div>
                     </div>
 
-                    {/* Bottom Action Row */}
-                    <div className="pt-3 border-t border-gray-100 flex items-center justify-between gap-2">
-                      <button
-                        type="button"
-                        onClick={() => setSelectedTherapy(therapy)}
-                        className="text-[11px] font-bold text-gray-500 hover:text-[#6c68dd] transition-colors cursor-pointer flex items-center gap-1"
-                      >
-                        <Info className="w-3 h-3" />
-                        <span>Details</span>
-                      </button>
-
-                      <Link
-                        href="#bookappoitment"
-                        className="inline-flex items-center gap-1 text-xs font-bold text-[#6c68dd] group-hover:text-[#4f46e5] transition-colors"
-                      >
-                        <span>Inquire</span>
-                        <ChevronRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
-                      </Link>
-                    </div>
-                  </motion.div>
+                    <ChevronRight className="w-4 h-4 text-gray-400 group-hover:text-[#6c68dd] group-hover:translate-x-0.5 transition-all shrink-0" />
+                  </motion.button>
                 );
               })}
             </div>

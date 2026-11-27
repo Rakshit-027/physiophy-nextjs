@@ -336,7 +336,7 @@ export const clinicalSpecialitiesData: ClinicalSpecialityItem[] = [
   {
     id: "neuro-rehab",
     title: "Neuro Rehabilitation",
-    category: "Neurology & Brain Health",
+    category: "Spine & Brain Health",
     description:
       "Stroke, paralysis, spinal cord injury, neurological conditions, and functional mobility recovery.",
     longDescription:
@@ -731,7 +731,7 @@ export const clinicalSpecialitiesData: ClinicalSpecialityItem[] = [
     description:
       "Dedicated clinical vertical focused on antenatal (ANC), postnatal (PNC), pelvic floor recovery, and hormonal wellbeing.",
     longDescription:
-      "Her Health by PhysioPhy is a confidential, specialized space led by certified female physiotherapists. We address the unique musculoskeletal demands of pregnancy, childbirth, hormonal transitions, and pelvic floor conditioning.",
+      "Herr Health by PhysioPhy is a confidential, specialized space led by certified female physiotherapists. We address the unique musculoskeletal demands of pregnancy, childbirth, hormonal transitions, and pelvic floor conditioning.",
     heroImage:
       "https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=1200&q=80",
     conditions: [
@@ -951,12 +951,12 @@ export const specializedTherapiesData: SpecializedTherapyItem[] = [
 
 /**
  * 4. Our Specialised Vertical Brands
- * Sub-brands: HER HEALTH by PhysioPHY & AGEWELL 50+ by PhysioPHY.
+ * Sub-brands: HERR HEALTH by PhysioPHY & AGEWELL 50+ by PhysioPHY.
  */
 export const verticalBrandsData: VerticalBrandItem[] = [
   {
     id: "her-health",
-    brandName: "HER HEALTH",
+    brandName: "HERR HEALTH",
     byline: "by PhysioPHY",
     category: "Women's Health & Rehabilitation",
     summary:
@@ -975,9 +975,9 @@ export const verticalBrandsData: VerticalBrandItem[] = [
       accentGlow: "rgba(225, 29, 72, 0.15)",
     },
     modalDetails: {
-      heading: "HER HEALTH by PhysioPHY — Dedicated Women's Clinical Care",
+      heading: "HERR HEALTH by PhysioPHY — Dedicated Women's Clinical Care",
       description:
-        "Her Health is Physiophy's flagship vertical specifically crafted to champion women through every phase of life. From pregnancy comfort and labour prep to postnatal recovery and pelvic floor rehabilitation, our certified female specialists provide safe, evidence-based, compassionate care.",
+        "Herr Health is Physiophy's flagship vertical specifically crafted to champion women through every phase of life. From pregnancy comfort and labour prep to postnatal recovery and pelvic floor rehabilitation, our certified female specialists provide safe, evidence-based, compassionate care.",
       keyPrograms: [
         "Antenatal & Trimester-Specific Exercise Therapy",
         "Postnatal Diastasis Recti & Core Rehabilitation",

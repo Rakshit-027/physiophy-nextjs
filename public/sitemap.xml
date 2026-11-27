@@ -300,17 +300,12 @@
     <priority>0.75</priority>
   </url>
   <url>
+    <loc>https://www.physiophy.com/Doctors/DrUrvashi</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
     <loc>https://www.physiophy.com/Doctors/DrAnkit</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
-    <loc>https://www.physiophy.com/Doctors/DrApurva</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
-    <loc>https://www.physiophy.com/Doctors/DrGeet</loc>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
@@ -320,12 +315,7 @@
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://www.physiophy.com/Doctors/DrSagar</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
-    <loc>https://www.physiophy.com/Doctors/DrSwejal</loc>
+    <loc>https://www.physiophy.com/Doctors/DrApurva</loc>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
@@ -335,12 +325,7 @@
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://www.physiophy.com/Doctors/DrUrvashi</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
-    <loc>https://www.physiophy.com/Doctors/DrVagesh</loc>
+    <loc>https://www.physiophy.com/Doctors/DrSwejal</loc>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>

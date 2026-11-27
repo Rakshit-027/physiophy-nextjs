@@ -28,196 +28,216 @@ const linkGroups = {
     { label: "Patient Care Guide", href: "/pages/FAQ" },
   ],
   Specialities: [
-    { label: "Neurological Rehab", href: "/specialities/neuro-rehab" },
-    { label: "Orthopaedic Physiotherapy", href: "/specialities/ortho-rehab" },
-    { label: "Pediatric Rehabilitation", href: "/specialities/pediatric-rehab" },
-    { label: "Spine & Back Care", href: "/specialities/spine-rehab" },
-    { label: "Women's Health", href: "/specialities/womens-health-care" },
-    { label: "Geriatric Rehab", href: "/specialities/geriatric-rehab" },
+    { label: "Neurological Rehab in Nagpur", href: "/specialities/neuro-rehab" },
+    { label: "Orthopaedic Physiotherapy in Nagpur", href: "/specialities/ortho-rehab" },
+    { label: "Pediatric Rehabilitation in Nagpur", href: "/specialities/pediatric-rehab" },
+    { label: "Spine & Back Care in Nagpur", href: "/specialities/spine-rehab" },
+    { label: "Women's Health in Nagpur", href: "/specialities/womens-health-care" },
+    { label: "Geriatric Rehab in Nagpur", href: "/specialities/geriatric-rehab" },
   ],
   Treatments: [
-    { label: "Back & Neck Pain", href: "/services/back-neck-pain-physiotherapy-nagpur" },
-    { label: "Sports Physiotherapy", href: "/sports-physiotherapy-nagpur" },
-    { label: "Home Visit Physio", href: "/home-visit-physiotherapy-nagpur" },
-    { label: "Robotic Physiotherapy", href: "/#robotic-physiotherapy" },
-    { label: "Dry Needling", href: "/#specialized-advanced-therapies" },
-    { label: "Cupping Therapy", href: "/#specialized-advanced-therapies" },
+    { label: "Robotic Therapy in Nagpur", href: "/#robotic-physiotherapy" },
+    { label: "VR Therapy in Nagpur", href: "/#robotic-physiotherapy" },
+    { label: "Back & Neck Pain in Nagpur", href: "/services/back-neck-pain-physiotherapy-nagpur" },
+    { label: "Sports Physiotherapy in Nagpur", href: "/sports-physiotherapy-nagpur" },
+    { label: "Home Visit Physio in Nagpur", href: "/home-visit-physiotherapy-nagpur" },
+    { label: "Dry Needling in Nagpur", href: "/#specialized-advanced-therapies" },
+    { label: "Cupping Therapy in Nagpur", href: "/#specialized-advanced-therapies" },
   ],
   Locations: [
-    { label: "Dhantoli Clinic", href: "/best-physiotherapy-clinic-nagpur" },
-    { label: "Kharbi Center", href: "/best-physiotherapy-center-nagpur" },
-    { label: "Dharampeth Home Care", href: "/home-visit-physiotherapy-nagpur" },
-    { label: "Civil Lines Home Care", href: "/home-visit-physiotherapy-nagpur" },
-    { label: "Manish Nagar Home Care", href: "/home-visit-physiotherapy-nagpur" },
-    { label: "Besa & Pipla Home Care", href: "/home-visit-physiotherapy-nagpur" },
+    { label: "Dhantoli Clinic in Nagpur", href: "/best-physiotherapy-clinic-nagpur" },
+    { label: "Kharbi Center in Nagpur", href: "/best-physiotherapy-center-nagpur" },
+    { label: "Dharampeth Home Care in Nagpur", href: "/home-visit-physiotherapy-nagpur" },
+    { label: "Civil Lines Home Care in Nagpur", href: "/home-visit-physiotherapy-nagpur" },
+    { label: "Manish Nagar Home Care in Nagpur", href: "/home-visit-physiotherapy-nagpur" },
+    { label: "Besa & Pipla Home Care in Nagpur", href: "/home-visit-physiotherapy-nagpur" },
   ],
   "Advanced Therapies": [
-    { label: "Electrotherapy", href: "/#specialized-advanced-therapies" },
-    { label: "Hydrotherapy", href: "/#specialized-advanced-therapies" },
-    { label: "Kinesio Taping", href: "/#specialized-advanced-therapies" },
-    { label: "Myofascial Release", href: "/#specialized-advanced-therapies" },
-    { label: "Joint Mobilization", href: "/#specialized-advanced-therapies" },
-    { label: "10 Signs You Need Physio", href: "/blog/10-signs-you-need-physiotherapy-nagpur" },
+    { label: "Robotic Therapy in Nagpur", href: "/#robotic-physiotherapy" },
+    { label: "VR Therapy in Nagpur", href: "/#robotic-physiotherapy" },
+    { label: "Electrotherapy in Nagpur", href: "/#specialized-advanced-therapies" },
+    { label: "Hydrotherapy in Nagpur", href: "/#specialized-advanced-therapies" },
+    { label: "Kinesio Taping in Nagpur", href: "/#specialized-advanced-therapies" },
+    { label: "Myofascial Release in Nagpur", href: "/#specialized-advanced-therapies" },
+    { label: "Joint Mobilization in Nagpur", href: "/#specialized-advanced-therapies" },
+    { label: "10 Signs You Need Physio in Nagpur", href: "/blog/10-signs-you-need-physiotherapy-nagpur" },
   ],
 };
 
 // 120+ Extended SEO Quick Links organized by medical specialty, conditions, therapies & Nagpur localities
 const seoDirectoryGroups = {
   "Spine, Back & Neck Care": [
-    { label: "Back & Neck Pain Physiotherapy", href: "/services/back-neck-pain-physiotherapy-nagpur" },
-    { label: "Severe Back Pain Treatment", href: "/back-pain-physiotherapy-nagpur" },
-    { label: "Slipped Disc & Herniation Care", href: "/specialities/spine-rehab/slipped-disc-herniation" },
-    { label: "Sciatica & Nerve Pain Relief", href: "/specialities/spine-rehab/sciatica-radiculopathy" },
-    { label: "Chronic Neck & Cervical Pain", href: "/specialities/spine-rehab/chronic-neck-pain" },
-    { label: "Posture Correction & Ergonomics", href: "/services/back-neck-pain-physiotherapy-nagpur" },
-    { label: "Upper Back Muscle Spasm Care", href: "/services/back-neck-pain-physiotherapy-nagpur" },
-    { label: "Spine Rehabilitation Overview", href: "/specialities/spine-rehab" },
+    { label: "Back & Neck Pain Physiotherapy in Nagpur", href: "/services/back-neck-pain-physiotherapy-nagpur" },
+    { label: "Severe Back Pain Treatment in Nagpur", href: "/back-pain-physiotherapy-nagpur" },
+    { label: "Slipped Disc & Herniation Care in Nagpur", href: "/specialities/spine-rehab/slipped-disc-herniation" },
+    { label: "Sciatica & Nerve Pain Relief in Nagpur", href: "/specialities/spine-rehab/sciatica-radiculopathy" },
+    { label: "Chronic Neck & Cervical Pain in Nagpur", href: "/specialities/spine-rehab/chronic-neck-pain" },
+    { label: "Posture Correction & Ergonomics in Nagpur", href: "/services/back-neck-pain-physiotherapy-nagpur" },
+    { label: "Upper Back Muscle Spasm Care in Nagpur", href: "/services/back-neck-pain-physiotherapy-nagpur" },
+    { label: "Sciatica & Slip Disc Specialist in Nagpur", href: "/specialities/spine-rehab/slipped-disc-herniation" },
+    { label: "Spine Rehabilitation Overview in Nagpur", href: "/specialities/spine-rehab" },
   ],
   "Joint & Orthopaedic Care": [
-    { label: "Knee Osteoarthritis Physio", href: "/specialities/ortho-rehab/osteoarthritis" },
-    { label: "Frozen Shoulder Treatment", href: "/specialities/ortho-rehab/frozen-shoulder" },
-    { label: "Cervical & Lumbar Spondylosis", href: "/specialities/ortho-rehab/spondylosis-cervical-lumbar" },
-    { label: "Post-Joint Replacement Rehab", href: "/specialities/ortho-rehab/post-joint-replacement-rehab" },
-    { label: "Plantar Fasciitis Heel Pain", href: "/specialities/ortho-rehab/plantar-fasciitis" },
-    { label: "Sports Injury Rehabilitation", href: "/sports-physiotherapy-nagpur" },
-    { label: "Post-Fracture Mobility Care", href: "/specialities/ortho-rehab" },
-    { label: "Orthopaedic Care Overview", href: "/specialities/ortho-rehab" },
+    { label: "Knee Osteoarthritis Physio in Nagpur", href: "/specialities/ortho-rehab/osteoarthritis" },
+    { label: "Frozen Shoulder Treatment in Nagpur", href: "/specialities/ortho-rehab/frozen-shoulder" },
+    { label: "Cervical & Lumbar Spondylosis in Nagpur", href: "/specialities/ortho-rehab/spondylosis-cervical-lumbar" },
+    { label: "Post-Joint Replacement Rehab in Nagpur", href: "/specialities/ortho-rehab/post-joint-replacement-rehab" },
+    { label: "Plantar Fasciitis Heel Pain in Nagpur", href: "/specialities/ortho-rehab/plantar-fasciitis" },
+    { label: "Sports Injury Rehabilitation in Nagpur", href: "/sports-physiotherapy-nagpur" },
+    { label: "Post-Fracture Mobility Care in Nagpur", href: "/specialities/ortho-rehab" },
+    { label: "Orthopaedic Care Overview in Nagpur", href: "/specialities/ortho-rehab" },
   ],
   "Neuro & Paralysis Care": [
-    { label: "Stroke & Hemiplegia Rehab", href: "/specialities/neuro-rehab/stroke-hemiplegia" },
-    { label: "Bell's Palsy Facial Therapy", href: "/specialities/neuro-rehab/bells-palsy" },
-    { label: "Parkinson's Disease Management", href: "/specialities/neuro-rehab/parkinsons-disease" },
-    { label: "Spinal Cord Injury Recovery", href: "/specialities/neuro-rehab/spinal-cord-injuries" },
-    { label: "Multiple Sclerosis (MS) Care", href: "/specialities/neuro-rehab/multiple-sclerosis" },
-    { label: "Diabetic Neuropathy Therapy", href: "/specialities/neuro-rehab/diabetic-neuropathy" },
-    { label: "Neuro Gait & Balance Training", href: "/specialities/neuro-rehab" },
-    { label: "Neuro Rehabilitation Overview", href: "/specialities/neuro-rehab" },
+    { label: "Stroke & Hemiplegia Rehab in Nagpur", href: "/specialities/neuro-rehab/stroke-hemiplegia" },
+    { label: "Bell's Palsy Facial Therapy in Nagpur", href: "/specialities/neuro-rehab/bells-palsy" },
+    { label: "Parkinson's Disease Management in Nagpur", href: "/specialities/neuro-rehab/parkinsons-disease" },
+    { label: "Spinal Cord Injury Recovery in Nagpur", href: "/specialities/neuro-rehab/spinal-cord-injuries" },
+    { label: "Multiple Sclerosis (MS) Care in Nagpur", href: "/specialities/neuro-rehab/multiple-sclerosis" },
+    { label: "Diabetic Neuropathy Therapy in Nagpur", href: "/specialities/neuro-rehab/diabetic-neuropathy" },
+    { label: "Neuro Gait & Balance Training in Nagpur", href: "/specialities/neuro-rehab" },
+    { label: "Paralysis Recovery Physiotherapy in Nagpur", href: "/specialities/neuro-rehab/stroke-hemiplegia" },
+    { label: "Vestibular & Vertigo Rehabilitation in Nagpur", href: "/specialities/neuro-rehab" },
+    { label: "Neuro Rehabilitation Overview in Nagpur", href: "/specialities/neuro-rehab" },
   ],
   "Pediatric Physiotherapy": [
-    { label: "Child Developmental Delay", href: "/specialities/pediatric-rehab/developmental-delay" },
-    { label: "Cerebral Palsy Therapy", href: "/specialities/pediatric-rehab/cerebral-palsy" },
-    { label: "Autism Spectrum Disorder (ASD)", href: "/specialities/pediatric-rehab/autism-spectrum-disorder" },
-    { label: "Down Syndrome Motor Therapy", href: "/specialities/pediatric-rehab/down-syndrome" },
-    { label: "Muscular Dystrophy Support", href: "/specialities/pediatric-rehab/muscular-dystrophy" },
-    { label: "Spina Bifida Rehabilitation", href: "/specialities/pediatric-rehab/spina-bifida" },
-    { label: "Pediatric Brain Injury Care", href: "/specialities/pediatric-rehab/traumatic-brain-injury-pediatric" },
-    { label: "Pediatric Rehabilitation Overview", href: "/specialities/pediatric-rehab" },
+    { label: "Child Developmental Delay in Nagpur", href: "/specialities/pediatric-rehab/developmental-delay" },
+    { label: "Cerebral Palsy Therapy in Nagpur", href: "/specialities/pediatric-rehab/cerebral-palsy" },
+    { label: "Autism Spectrum Disorder (ASD) in Nagpur", href: "/specialities/pediatric-rehab/autism-spectrum-disorder" },
+    { label: "Down Syndrome Motor Therapy in Nagpur", href: "/specialities/pediatric-rehab/down-syndrome" },
+    { label: "Muscular Dystrophy Support in Nagpur", href: "/specialities/pediatric-rehab/muscular-dystrophy" },
+    { label: "Spina Bifida Rehabilitation in Nagpur", href: "/specialities/pediatric-rehab/spina-bifida" },
+    { label: "Pediatric Brain Injury Care in Nagpur", href: "/specialities/pediatric-rehab/traumatic-brain-injury-pediatric" },
+    { label: "Pediatric Rehabilitation Overview in Nagpur", href: "/specialities/pediatric-rehab" },
   ],
   "Specialized Pediatric Conditions": [
-    { label: "Juvenile Arthritis Therapy", href: "/specialities/pediatric-rehab/juvenile-arthritis" },
-    { label: "Clubfoot Correction Therapy", href: "/specialities/pediatric-rehab/clubfoot-post-surgical-pediatric" },
-    { label: "Brachial Plexus Injury Care", href: "/specialities/pediatric-rehab/brachial-plexus-injury" },
-    { label: "Pediatric Toe Walking Therapy", href: "/specialities/pediatric-rehab/autism-spectrum-disorder" },
-    { label: "Hypotonia & Low Muscle Tone", href: "/specialities/pediatric-rehab/down-syndrome" },
-    { label: "Pediatric Balance & Gait Care", href: "/specialities/pediatric-rehab" },
-    { label: "Early Child Milestone Support", href: "/specialities/pediatric-rehab/developmental-delay" },
-    { label: "Pediatric Sensory Integration", href: "/specialities/pediatric-rehab/autism-spectrum-disorder" },
+    { label: "Juvenile Arthritis Therapy in Nagpur", href: "/specialities/pediatric-rehab/juvenile-arthritis" },
+    { label: "Clubfoot Correction Therapy in Nagpur", href: "/specialities/pediatric-rehab/clubfoot-post-surgical-pediatric" },
+    { label: "Brachial Plexus Injury Care in Nagpur", href: "/specialities/pediatric-rehab/brachial-plexus-injury" },
+    { label: "Pediatric Toe Walking Therapy in Nagpur", href: "/specialities/pediatric-rehab/autism-spectrum-disorder" },
+    { label: "Hypotonia & Low Muscle Tone in Nagpur", href: "/specialities/pediatric-rehab/down-syndrome" },
+    { label: "Pediatric Balance & Gait Care in Nagpur", href: "/specialities/pediatric-rehab" },
+    { label: "Early Child Milestone Support in Nagpur", href: "/specialities/pediatric-rehab/developmental-delay" },
+    { label: "Pediatric Sensory Integration in Nagpur", href: "/specialities/pediatric-rehab/autism-spectrum-disorder" },
   ],
   "Women's Health & Geriatric": [
-    { label: "Antenatal & Postnatal Care (ANC/PNC)", href: "/specialities/womens-health-care/anc-pnc-rehabilitation" },
-    { label: "Diastasis Recti Correction", href: "/specialities/womens-health-care/diastasis-recti-correction" },
-    { label: "Pelvic Floor Strengthening", href: "/specialities/womens-health-care/pelvic-floor-strengthening" },
-    { label: "Pregnancy Pelvic & Back Relief", href: "/specialities/womens-health-care" },
-    { label: "Elderly Fall Prevention & Balance", href: "/specialities/geriatric-rehab/geriatric-fall-prevention" },
-    { label: "Osteoporosis & Bone Health", href: "/specialities/geriatric-rehab/osteoporosis-bone-health" },
-    { label: "Senior Mobility & Joint Care", href: "/specialities/geriatric-rehab" },
-    { label: "Women's Health Physiotherapy", href: "/specialities/womens-health-care" },
+    { label: "Antenatal & Postnatal Care (ANC/PNC) in Nagpur", href: "/specialities/womens-health-care/anc-pnc-rehabilitation" },
+    { label: "Diastasis Recti Correction in Nagpur", href: "/specialities/womens-health-care/diastasis-recti-correction" },
+    { label: "Pelvic Floor Strengthening in Nagpur", href: "/specialities/womens-health-care/pelvic-floor-strengthening" },
+    { label: "Pregnancy Pelvic & Back Relief in Nagpur", href: "/specialities/womens-health-care" },
+    { label: "Elderly Fall Prevention & Balance in Nagpur", href: "/specialities/geriatric-rehab/geriatric-fall-prevention" },
+    { label: "Osteoporosis & Bone Health in Nagpur", href: "/specialities/geriatric-rehab/osteoporosis-bone-health" },
+    { label: "Senior Mobility & Joint Care in Nagpur", href: "/specialities/geriatric-rehab" },
+    { label: "Senior Mobility Program (AGEWELL 50+) in Nagpur", href: "/specialities/geriatric-rehab" },
+    { label: "Post-Pregnancy Pelvic Care (HERR HEALTH) in Nagpur", href: "/specialities/womens-health-care" },
+    { label: "Women's Health Physiotherapy in Nagpur", href: "/specialities/womens-health-care" },
   ],
   "Post-Surgical & Joint Rehab": [
-    { label: "Total Knee Replacement Rehab", href: "/specialities/ortho-rehab/post-joint-replacement-rehab" },
-    { label: "Hip Replacement Physiotherapy", href: "/specialities/ortho-rehab/post-joint-replacement-rehab" },
-    { label: "ACL & Ligament Surgery Rehab", href: "/sports-physiotherapy-nagpur" },
-    { label: "Post-Spine Surgery Rehabilitation", href: "/specialities/spine-rehab" },
-    { label: "Rotator Cuff Repair Physio", href: "/specialities/ortho-rehab/frozen-shoulder" },
-    { label: "Clubfoot Post-Surgical Rehab", href: "/specialities/pediatric-rehab/clubfoot-post-surgical-pediatric" },
-    { label: "Post-Fracture Mobility Care", href: "/specialities/ortho-rehab" },
-    { label: "Post-Operative Pain Management", href: "/services/back-neck-pain-physiotherapy-nagpur" },
+    { label: "Total Knee Replacement Rehab in Nagpur", href: "/specialities/ortho-rehab/post-joint-replacement-rehab" },
+    { label: "Hip Replacement Physiotherapy in Nagpur", href: "/specialities/ortho-rehab/post-joint-replacement-rehab" },
+    { label: "ACL & Ligament Surgery Rehab in Nagpur", href: "/sports-physiotherapy-nagpur" },
+    { label: "Post-Spine Surgery Rehabilitation in Nagpur", href: "/specialities/spine-rehab" },
+    { label: "Rotator Cuff Repair Physio in Nagpur", href: "/specialities/ortho-rehab/frozen-shoulder" },
+    { label: "Clubfoot Post-Surgical Rehab in Nagpur", href: "/specialities/pediatric-rehab/clubfoot-post-surgical-pediatric" },
+    { label: "Post-Fracture Mobility Care in Nagpur", href: "/specialities/ortho-rehab" },
+    { label: "Post-Operative Pain Management in Nagpur", href: "/services/back-neck-pain-physiotherapy-nagpur" },
   ],
   "Sports Injury & Performance": [
-    { label: "Running & Shin Splints Rehab", href: "/sports-physiotherapy-nagpur" },
-    { label: "Tennis & Golfer's Elbow Relief", href: "/sports-physiotherapy-nagpur" },
-    { label: "Ankle Sprain & Ligament Tear", href: "/sports-physiotherapy-nagpur" },
-    { label: "Hamstring & Quadriceps Strain", href: "/sports-physiotherapy-nagpur" },
-    { label: "Shoulder Impingement Therapy", href: "/sports-physiotherapy-nagpur" },
-    { label: "Sports Kinesiology Taping", href: "/#specialized-advanced-therapies" },
-    { label: "Sports Biomechanical Analysis", href: "/sports-physiotherapy-nagpur" },
-    { label: "Athlete Strength & Agility Rehab", href: "/sports-physiotherapy-nagpur" },
+    { label: "Running & Shin Splints Rehab in Nagpur", href: "/sports-physiotherapy-nagpur" },
+    { label: "Tennis & Golfer's Elbow Relief in Nagpur", href: "/sports-physiotherapy-nagpur" },
+    { label: "Ankle Sprain & Ligament Tear in Nagpur", href: "/sports-physiotherapy-nagpur" },
+    { label: "Hamstring & Quadriceps Strain in Nagpur", href: "/sports-physiotherapy-nagpur" },
+    { label: "Shoulder Impingement Therapy in Nagpur", href: "/sports-physiotherapy-nagpur" },
+    { label: "Sports Kinesiology Taping in Nagpur", href: "/#specialized-advanced-therapies" },
+    { label: "Sports Biomechanical Analysis in Nagpur", href: "/sports-physiotherapy-nagpur" },
+    { label: "Athlete Strength & Agility Rehab in Nagpur", href: "/sports-physiotherapy-nagpur" },
   ],
   "Advanced Clinical Modalities": [
-    { label: "Robotic Physiotherapy Nagpur", href: "/#robotic-physiotherapy" },
-    { label: "Dry Needling Therapy", href: "/#specialized-advanced-therapies" },
-    { label: "Cupping Therapy & Decompression", href: "/#specialized-advanced-therapies" },
-    { label: "Kinesio Sports Taping", href: "/#specialized-advanced-therapies" },
-    { label: "Electrotherapy & IFT Modalities", href: "/#specialized-advanced-therapies" },
-    { label: "Hydrotherapy & Aquatic Care", href: "/#specialized-advanced-therapies" },
-    { label: "Manual Joint Mobilization", href: "/#specialized-advanced-therapies" },
-    { label: "Myofascial Trigger Release", href: "/#specialized-advanced-therapies" },
+    { label: "Robotic Therapy in Nagpur", href: "/#robotic-physiotherapy" },
+    { label: "VR Therapy in Nagpur", href: "/#robotic-physiotherapy" },
+    { label: "Robotic Physiotherapy in Nagpur", href: "/#robotic-physiotherapy" },
+    { label: "AI Motion Tracking Physiotherapy in Nagpur", href: "/#robotic-physiotherapy" },
+    { label: "Virtual Reality Stroke Rehab in Nagpur", href: "/#robotic-physiotherapy" },
+    { label: "Dry Needling Therapy in Nagpur", href: "/#specialized-advanced-therapies" },
+    { label: "Cupping Therapy & Decompression in Nagpur", href: "/#specialized-advanced-therapies" },
+    { label: "Kinesio Sports Taping in Nagpur", href: "/#specialized-advanced-therapies" },
+    { label: "Electrotherapy & IFT Modalities in Nagpur", href: "/#specialized-advanced-therapies" },
+    { label: "Hydrotherapy & Aquatic Care in Nagpur", href: "/#specialized-advanced-therapies" },
+    { label: "Manual Joint Mobilization in Nagpur", href: "/#specialized-advanced-therapies" },
+    { label: "Myofascial Trigger Release in Nagpur", href: "/#specialized-advanced-therapies" },
   ],
   "Nagpur Central & South Areas": [
-    { label: "Physiotherapy in Dhantoli", href: "/best-physiotherapy-clinic-nagpur" },
-    { label: "Physiotherapy in Kharbi", href: "/best-physiotherapy-center-nagpur" },
-    { label: "Home Physio Dharampeth", href: "/home-visit-physiotherapy-nagpur" },
-    { label: "Home Physio Civil Lines", href: "/home-visit-physiotherapy-nagpur" },
-    { label: "Home Physio Ramdaspeth", href: "/home-visit-physiotherapy-nagpur" },
-    { label: "Home Physio Manish Nagar", href: "/home-visit-physiotherapy-nagpur" },
-    { label: "Home Physio Besa & Pipla", href: "/home-visit-physiotherapy-nagpur" },
-    { label: "Home Physio Wardha Road", href: "/home-visit-physiotherapy-nagpur" },
+    { label: "Physiotherapy in Dhantoli, Nagpur", href: "/best-physiotherapy-clinic-nagpur" },
+    { label: "Physiotherapy in Kharbi, Nagpur", href: "/best-physiotherapy-center-nagpur" },
+    { label: "Home Physio Dharampeth in Nagpur", href: "/home-visit-physiotherapy-nagpur" },
+    { label: "Home Physio Civil Lines in Nagpur", href: "/home-visit-physiotherapy-nagpur" },
+    { label: "Home Physio Ramdaspeth in Nagpur", href: "/home-visit-physiotherapy-nagpur" },
+    { label: "Home Physio Manish Nagar in Nagpur", href: "/home-visit-physiotherapy-nagpur" },
+    { label: "Home Physio Besa & Pipla in Nagpur", href: "/home-visit-physiotherapy-nagpur" },
+    { label: "Home Physio Wardha Road in Nagpur", href: "/home-visit-physiotherapy-nagpur" },
+    { label: "Home Physio Ajni & Chhatrapati Square in Nagpur", href: "/home-visit-physiotherapy-nagpur" },
+    { label: "Home Physio MIHAN & Jamtha in Nagpur", href: "/home-visit-physiotherapy-nagpur" },
   ],
   "Nagpur East Localities": [
-    { label: "Home Physio Nandanvan", href: "/home-visit-physiotherapy-nagpur" },
-    { label: "Home Physio Mahal & Gandhibagh", href: "/home-visit-physiotherapy-nagpur" },
-    { label: "Home Physio Hudkeshwar & Dighori", href: "/home-visit-physiotherapy-nagpur" },
-    { label: "Home Physio Ayodhya Nagar", href: "/home-visit-physiotherapy-nagpur" },
-    { label: "Home Physio Reshim Bagh", href: "/home-visit-physiotherapy-nagpur" },
-    { label: "Home Physio Manewada", href: "/home-visit-physiotherapy-nagpur" },
-    { label: "Home Physio Sakkardara", href: "/home-visit-physiotherapy-nagpur" },
-    { label: "Home Physio Umred Road", href: "/home-visit-physiotherapy-nagpur" },
+    { label: "Home Physio Nandanvan in Nagpur", href: "/home-visit-physiotherapy-nagpur" },
+    { label: "Home Physio Mahal & Gandhibagh in Nagpur", href: "/home-visit-physiotherapy-nagpur" },
+    { label: "Home Physio Hudkeshwar & Dighori in Nagpur", href: "/home-visit-physiotherapy-nagpur" },
+    { label: "Home Physio Ayodhya Nagar in Nagpur", href: "/home-visit-physiotherapy-nagpur" },
+    { label: "Home Physio Reshim Bagh in Nagpur", href: "/home-visit-physiotherapy-nagpur" },
+    { label: "Home Physio Manewada in Nagpur", href: "/home-visit-physiotherapy-nagpur" },
+    { label: "Home Physio Sakkardara in Nagpur", href: "/home-visit-physiotherapy-nagpur" },
+    { label: "Home Physio Umred Road in Nagpur", href: "/home-visit-physiotherapy-nagpur" },
   ],
   "Nagpur West & South Areas": [
-    { label: "Home Physio Trimurti Nagar", href: "/home-visit-physiotherapy-nagpur" },
-    { label: "Home Physio Pratap Nagar", href: "/home-visit-physiotherapy-nagpur" },
-    { label: "Home Physio Laxmi Nagar", href: "/home-visit-physiotherapy-nagpur" },
-    { label: "Home Physio Bajaj Nagar", href: "/home-visit-physiotherapy-nagpur" },
-    { label: "Home Physio Shankar Nagar", href: "/home-visit-physiotherapy-nagpur" },
-    { label: "Home Physio Narendra Nagar", href: "/home-visit-physiotherapy-nagpur" },
-    { label: "Home Physio Somalwada", href: "/home-visit-physiotherapy-nagpur" },
-    { label: "Home Physio Hingna Road", href: "/home-visit-physiotherapy-nagpur" },
+    { label: "Home Physio Trimurti Nagar in Nagpur", href: "/home-visit-physiotherapy-nagpur" },
+    { label: "Home Physio Pratap Nagar in Nagpur", href: "/home-visit-physiotherapy-nagpur" },
+    { label: "Home Physio Laxmi Nagar in Nagpur", href: "/home-visit-physiotherapy-nagpur" },
+    { label: "Home Physio Bajaj Nagar in Nagpur", href: "/home-visit-physiotherapy-nagpur" },
+    { label: "Home Physio Shankar Nagar in Nagpur", href: "/home-visit-physiotherapy-nagpur" },
+    { label: "Home Physio Narendra Nagar in Nagpur", href: "/home-visit-physiotherapy-nagpur" },
+    { label: "Home Physio Somalwada in Nagpur", href: "/home-visit-physiotherapy-nagpur" },
+    { label: "Home Physio Hingna Road in Nagpur", href: "/home-visit-physiotherapy-nagpur" },
+    { label: "Home Physio Hingna & Wanadongri in Nagpur", href: "/home-visit-physiotherapy-nagpur" },
   ],
   "Nagpur North Localities": [
-    { label: "Home Physio Sadar Bazar", href: "/home-visit-physiotherapy-nagpur" },
-    { label: "Home Physio Byramji Town", href: "/home-visit-physiotherapy-nagpur" },
-    { label: "Home Physio Jaripatka", href: "/home-visit-physiotherapy-nagpur" },
-    { label: "Home Physio Kadbi Chowk", href: "/home-visit-physiotherapy-nagpur" },
-    { label: "Home Physio Sitabuldi", href: "/home-visit-physiotherapy-nagpur" },
-    { label: "Home Physio Chaoni", href: "/home-visit-physiotherapy-nagpur" },
-    { label: "Home Physio Katol Road", href: "/home-visit-physiotherapy-nagpur" },
-    { label: "Home Physio Koradi Road", href: "/home-visit-physiotherapy-nagpur" },
+    { label: "Home Physio Sadar Bazar in Nagpur", href: "/home-visit-physiotherapy-nagpur" },
+    { label: "Home Physio Byramji Town in Nagpur", href: "/home-visit-physiotherapy-nagpur" },
+    { label: "Home Physio Jaripatka in Nagpur", href: "/home-visit-physiotherapy-nagpur" },
+    { label: "Home Physio Kadbi Chowk in Nagpur", href: "/home-visit-physiotherapy-nagpur" },
+    { label: "Home Physio Sitabuldi in Nagpur", href: "/home-visit-physiotherapy-nagpur" },
+    { label: "Home Physio Chaoni in Nagpur", href: "/home-visit-physiotherapy-nagpur" },
+    { label: "Home Physio Katol Road in Nagpur", href: "/home-visit-physiotherapy-nagpur" },
+    { label: "Home Physio Koradi Road in Nagpur", href: "/home-visit-physiotherapy-nagpur" },
+    { label: "Home Physio Kamptee Road in Nagpur", href: "/home-visit-physiotherapy-nagpur" },
+    { label: "Home Physio Seminary Hills in Nagpur", href: "/home-visit-physiotherapy-nagpur" },
   ],
   "Specialist Doctor Directory": [
-    { label: "Dr. Tanvi Shah (Senior Neuro PT)", href: "/tanvi-shah-best-physiotherapist-nagpur" },
-    { label: "Dr. Ankit (Consultant PT)", href: "/Doctors/DrAnkit" },
-    { label: "Dr. Apurva (Consultant PT)", href: "/Doctors/DrApurva" },
-    { label: "Dr. Sagar (Consultant PT)", href: "/Doctors/DrSagar" },
-    { label: "Dr. Swejal (Consultant PT)", href: "/Doctors/DrSwejal" },
-    { label: "Dr. Tejas (Consultant PT)", href: "/Doctors/DrTejas" },
-    { label: "Dr. Urvashi (Consultant PT)", href: "/Doctors/DrUrvashi" },
-    { label: "Dr. Vagesh (Consultant PT)", href: "/Doctors/DrVagesh" },
+    { label: "Dr. Tanvi Katariya (Founder & Senior Neuro PT)", href: "/Doctors/DrTanvi" },
+    { label: "Dr. Urvashi Gahukar (Consultant PT)", href: "/Doctors/DrUrvashi" },
+    { label: "Dr. Ankit Telang (Consultant PT)", href: "/Doctors/DrAnkit" },
+    { label: "Dr. Harshada Bawanthade (Consultant PT)", href: "/Doctors/DrHarshada" },
+    { label: "Dr. Apurva Teltumbade (Consultant PT)", href: "/Doctors/DrApurva" },
+    { label: "Dr. Tejas Rathod (Consultant PT)", href: "/Doctors/DrTejas" },
+    { label: "Dr. Swejal Wankhade (Consultant PT)", href: "/Doctors/DrSwejal" },
   ],
   "Popular SEO Searches & Links": [
-    { label: "Best Physiotherapy Clinic Nagpur", href: "/best-physiotherapy-clinic-nagpur" },
-    { label: "Best Physiotherapy Center Nagpur", href: "/best-physiotherapy-center-nagpur" },
+    { label: "1st Robotic Physiotherapy Clinic in Central India", href: "/#robotic-physiotherapy" },
+    { label: "Online Physiotherapy Consultation in India", href: "/physiophy-app" },
+    { label: "Best Telerehabilitation in India", href: "/physiophy-app" },
+    { label: "Best Robotic Physiotherapy in Nagpur", href: "/#robotic-physiotherapy" },
+    { label: "Best Physiotherapy Clinic in Nagpur", href: "/best-physiotherapy-clinic-nagpur" },
+    { label: "Best Physiotherapy Center in Nagpur", href: "/best-physiotherapy-center-nagpur" },
     { label: "Top Physiotherapists in Nagpur", href: "/top-physiotherapist-nagpur" },
-    { label: "Physiotherapy Clinic Near Me", href: "/physiotherapy-clinic-near-me" },
-    { label: "Dr. Tanvi Shah (Best Physio Nagpur)", href: "/tanvi-shah-best-physiotherapist-nagpur" },
-    { label: "Consultant Physiotherapy Team", href: "/Doctors/DrTanvi" },
-    { label: "10 Signs You Need Physiotherapy", href: "/blog/10-signs-you-need-physiotherapy-nagpur" },
-    { label: "PhysioPhy Mobile Health App", href: "/physiophy-app" },
+    { label: "Physiotherapy Clinic Near Me in Nagpur", href: "/physiotherapy-clinic-near-me" },
+    { label: "Dr. Tanvi Shah (Best Physio) in Nagpur", href: "/tanvi-shah-best-physiotherapist-nagpur" },
+    { label: "Consultant Physiotherapy Team in Nagpur", href: "/Doctors/DrTanvi" },
+    { label: "10 Signs You Need Physiotherapy in Nagpur", href: "/blog/10-signs-you-need-physiotherapy-nagpur" },
+    { label: "PhysioPhy Mobile Health App in Nagpur", href: "/physiophy-app" },
   ],
 };
 
 const Footer = () => {
   const [showAllLinks, setShowAllLinks] = useState(false);
-  const [showSeoDirectory, setShowSeoDirectory] = useState(true);
+  const [showSeoDirectory, setShowSeoDirectory] = useState(false);
 
   const groupEntries = Object.entries(linkGroups);
   const visibleGroups = showAllLinks ? groupEntries : groupEntries.slice(0, 2);
@@ -295,14 +315,31 @@ const Footer = () => {
         <div className="footer-section">
           <h3 className="footer-title">Scan & Follow</h3>
           <div className="follow-block">
-            <div className="qr-code">
-              <Image
-                src={insta}
-                alt="Instagram QR Code"
-                width={120}
-                height={120}
-              />
-              <span>Scan to follow on Instagram</span>
+            <div className="flex flex-wrap items-start gap-4">
+              <div className="qr-code">
+                <Image
+                  src={insta}
+                  alt="Instagram QR Code"
+                  width={110}
+                  height={110}
+                />
+                <span>Scan to follow on Instagram</span>
+              </div>
+              <a
+                href="https://play.google.com/store/apps/details?id=com.physiophy"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="qr-code"
+              >
+                <Image
+                  src="/physiophy-app-qr.png"
+                  alt="Download PhysioPhy App QR Code"
+                  width={110}
+                  height={110}
+                  className="invert mix-blend-screen"
+                />
+                <span>Scan to Download App</span>
+              </a>
             </div>
             <div className="social-links">
               <a href="https://www.facebook.com/PhysioPhyPhysiotherapyCentre/" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
@@ -333,7 +370,7 @@ const Footer = () => {
             aria-expanded={showSeoDirectory}
             aria-controls="seo-directory-grid"
           >
-            <span>{showSeoDirectory ? "Collapse Quick Links" : "Expand All 120+ Quick Links"}</span>
+            <span>{showSeoDirectory ? "Hide Quick Links" : "Show Quick Links"}</span>
             {showSeoDirectory ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
           </button>
         </div>

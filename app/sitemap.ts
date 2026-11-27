@@ -157,15 +157,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // 5. Doctor Profile Pages
   const doctorPages: MetadataRoute.Sitemap = [
     'DrTanvi',
-    'DrAnkit',
-    'DrApurva',
-    'DrGeet',
-    'DrHarshada',
-    'DrSagar',
-    'DrSwejal',
-    'DrTejas',
     'DrUrvashi',
-    'DrVagesh',
+    'DrAnkit',
+    'DrHarshada',
+    'DrApurva',
+    'DrTejas',
+    'DrSwejal',
   ].map((doc) => ({
     url: `${baseUrl}/Doctors/${doc}`,
     lastModified: now,

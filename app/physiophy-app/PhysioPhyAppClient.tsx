@@ -283,8 +283,14 @@ export default function PhysioPhyAppClient() {
                 className="bg-white rounded-3xl p-7 border border-gray-200/80 shadow-xl text-center space-y-4 max-w-sm w-full"
                 data-parallax="0.022"
               >
-                <div className="p-4 rounded-2xl bg-[#f0fbf4] border border-emerald-100 inline-block">
-                  <QrCode size={160} className="text-emerald-700 mx-auto" />
+                <div className="p-3 rounded-2xl bg-[#f0fbf4] border border-emerald-100 inline-block">
+                  <Image
+                    src="/physiophy-app-qr.png"
+                    alt="Scan QR to Download PhysioPhy App"
+                    width={170}
+                    height={170}
+                    className="w-[164px] h-[164px] object-contain mx-auto mix-blend-multiply"
+                  />
                 </div>
                 <div>
                   <h3 className="text-base font-extrabold text-gray-900">

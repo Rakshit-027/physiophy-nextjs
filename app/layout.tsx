@@ -206,7 +206,7 @@ export default function RootLayout({
           <Navbar />
           {children}
           {/* WhatsApp Floating Button */}
-          <div className="fixed right-4 bottom-4 z-2000 hover:scale-110 transition-transform duration-200">
+          <div className="fixed right-4 bottom-5 sm:bottom-6 z-[1950]">
             <Whatsaap />
           </div>
           <ScrollFX />

@@ -22,7 +22,7 @@ import {
   verticalBrandsData,
 } from "./careData";
 import { VerticalBrandItem, ClinicalSpecialityItem } from "./types";
-import SpecializedAdvancedTherapies from "./SpecializedAdvancedTherapies";
+import IntegratedRehabTech from "./IntegratedRehabTech";
 
 /* ============================================================
    ANIMATION VARIANTS
@@ -327,7 +327,7 @@ export default function SolutionsShowcase() {
                     />
 
                     <div>
-                      <div className="flex items-center justify-between gap-3 mb-5 mt-1">
+                      <div className="flex items-center justify-between gap-3 mb-4 mt-1">
                         <motion.div
                           className={`w-12 h-12 rounded-2xl flex items-center justify-center p-3 ring-1 shadow-xs ${spec.iconBgClass} ${spec.ringClass}`}
                           whileHover={{ rotate: -8, scale: 1.1 }}
@@ -335,44 +335,14 @@ export default function SolutionsShowcase() {
                         >
                           <Icon className="w-6 h-6 stroke-[2.2]" />
                         </motion.div>
-                        <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-gray-100 text-gray-700">
-                          {spec.badge}
-                        </span>
                       </div>
 
-                      <h3 className="text-xl font-bold text-gray-900 mb-2 group-hover:text-[#6c68dd] transition-colors duration-200">
+                      <h3 className="text-xl font-bold text-gray-900 mb-1.5 group-hover:text-[#6c68dd] transition-colors duration-200">
                         {spec.title}
                       </h3>
-                      <p className="text-xs font-semibold text-[#6c68dd] mb-3">
+                      <p className="text-xs font-semibold text-[#6c68dd]">
                         {spec.category}
                       </p>
-                      <p className="text-xs sm:text-sm text-gray-600 leading-relaxed mb-5">
-                        {spec.description}
-                      </p>
-
-                      <div className="space-y-1.5 pt-4 border-t border-gray-100">
-                        <div className="flex items-center justify-between mb-2">
-                          <span className="text-[11px] font-bold uppercase tracking-wider text-gray-400">
-                            Treated Conditions:
-                          </span>
-                          <span className="text-[11px] font-bold text-[#6c68dd]">
-                            {spec.conditions.length} Conditions
-                          </span>
-                        </div>
-                        {spec.conditions.slice(0, 4).map((cond, i) => (
-                          <motion.div
-                            key={i}
-                            className="flex items-center gap-2 text-xs text-gray-700"
-                            initial={{ opacity: 0, x: -6 }}
-                            whileInView={{ opacity: 1, x: 0 }}
-                            viewport={{ once: true }}
-                            transition={{ delay: 0.3 + i * 0.05 }}
-                          >
-                            <CheckCircle2 className="w-3.5 h-3.5 text-[#22c55e] shrink-0" aria-hidden="true" />
-                            <span className="truncate">{cond.name}</span>
-                          </motion.div>
-                        ))}
-                      </div>
                     </div>
 
                     <div className="pt-5 mt-5 border-t border-gray-100/80">
@@ -380,7 +350,7 @@ export default function SolutionsShowcase() {
                         href={`/specialities/${spec.id}`}
                         className="w-full inline-flex items-center justify-between px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-gray-800 bg-[#f0f0ff] hover:bg-[#6c68dd] hover:text-white border border-[#dcdaff] transition-all duration-200 group/btn shadow-2xs"
                       >
-                        <span>Explore All Conditions ({spec.conditions.length})</span>
+                        <span>Explore More</span>
                         <ChevronRight className="w-4 h-4 text-[#6c68dd] group-hover/btn:text-white group-hover/btn:translate-x-1 transition-transform duration-200" />
                       </Link>
                     </div>
@@ -390,8 +360,8 @@ export default function SolutionsShowcase() {
             })}
           </motion.div>
 
-          {/* ---------- SPECIALIZED ADVANCED THERAPIES ---------- */}
-          <SpecializedAdvancedTherapies />
+          {/* ---------- INTEGRATED REHABILITATION TECHNOLOGY ---------- */}
+          <IntegratedRehabTech />
         </section>
 
         {/* ============================================================

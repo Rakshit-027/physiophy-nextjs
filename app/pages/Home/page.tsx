@@ -12,9 +12,9 @@ import { useInView } from "react-intersection-observer";
 import "./page.css";
 import ArrowLeft from "@/app/components/Mini/ArrowLeft/ArrowLeft";
 import ArrowRightt from "@/app/components/Mini/ArrowRightt/ArrowRightt";
-import Founder from "@/app/components/Founder/Founder";
 import Docinfo from "@/app/components/Docinfo/Docinfo";
 import SolutionsShowcase from "@/app/components/SolutionsShowcase/SolutionsShowcase";
+import { ParallaxLayers, ParallaxLayer } from "@/components/ui/parallax-layers";
 
 // Define interface for review data
 interface Review {
@@ -240,41 +240,44 @@ const Home = () => {
         `}</script>
       </Head> */}
       {/* Move metadata to app/layout.tsx or use next/head with children if needed */}
-      <div className="slider-container" ref={heroSliderRef}>
-        <div className="slider" style={{ transform: `translateX(-${currentSlide * 100}%)` }}>
-          {sliderImages.map((image, index) => (
-            <div key={index} className={`slide ${index === currentSlide ? "is-active" : ""}`}>
-              <Image
-                src={image.url}
-                alt={`Slide ${index + 1}`}
-                width={1200}
-                height={600}
-                className="slide-image"
-              />
-              <div className="slide-content">
-                <h2>{image.slogan}</h2>
-                <div className="slider-buttons">
-                  <Link href="#bookappoitment" className="slider-btn primary">
-                    Book Appointment
-                  </Link>
-                  <Link href="#contact" className="slider-btn secondary">
-                    Contact Us
-                  </Link>
-                </div>
+      <ParallaxLayers mode="hero">
+        <div className="slider-container" ref={heroSliderRef}>
+          <div className="slider" style={{ transform: `translateX(-${currentSlide * 100}%)` }}>
+            {sliderImages.map((image, index) => (
+              <div key={index} className={`slide ${index === currentSlide ? "is-active" : ""}`}>
+                <ParallaxLayer offset={[0, 70]} className="w-full h-full">
+                  <Image
+                    src={image.url}
+                    alt={`Slide ${index + 1}`}
+                    width={1200}
+                    height={600}
+                    className="slide-image"
+                  />
+                </ParallaxLayer>
+                <ParallaxLayer offset={[0, -28]} className="slide-content">
+                  <h2>{image.slogan}</h2>
+                  <div className="slider-buttons">
+                    <Link href="#bookappoitment" className="slider-btn primary">
+                      Book Appointment
+                    </Link>
+                    <Link href="#contact" className="slider-btn secondary">
+                      Contact Us
+                    </Link>
+                  </div>
+                </ParallaxLayer>
               </div>
-            </div>
-          ))}
+            ))}
+          </div>
+          <button className="slider-btn prev" onClick={prevSlide} aria-label="Previous Slide">
+            <ChevronLeft size={24} />
+          </button>
+          <button className="slider-btn next" onClick={nextSlide} aria-label="Next Slide">
+            <ChevronRight size={24} />
+          </button>
         </div>
-        <button className="slider-btn prev" onClick={prevSlide} aria-label="Previous Slide">
-          <ChevronLeft size={24} />
-        </button>
-        <button className="slider-btn next" onClick={nextSlide} aria-label="Next Slide">
-          <ChevronRight size={24} />
-        </button>
-      </div>
+      </ParallaxLayers>
       {/* Showcase Section: Care Modes & Specialized Verticals */}
       <SolutionsShowcase />
-      <Founder />
       <Docinfo />
       <div className="physio-cont" ref={storiesRef}>
         <div className="physio-container">

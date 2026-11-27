@@ -21,26 +21,6 @@ const Docinfo = () => {
 
   const doctors: Doctor[] = [
     {
-      id: 1,
-      name: "DR. VAGISH KATARIYA",
-      roleone: "DIRECTOR",
-      roletwo: "CONSULTANT PEDIATRIAN",
-      rolethree: "PHYSIOPHY",
-      image: "https://zlmsmdibvnnhxthvdhhf.supabase.co/storage/v1/object/public/ScrollSlider/docs/cropped_image%20(4).png",
-      specialties: ["Dermatology", "Cosmetic Surgery", "Skin Care"],
-      slug: "DrVagesh",
-    },
-    {
-      id: 2,
-      name: "DR. GEET KATARIYA",
-      roleone: "CHAIRMAN",
-      roletwo: "CONSULTANT RADIOLOGIST",
-      rolethree: "PHYSIOPHY",
-      image: "https://zlmsmdibvnnhxthvdhhf.supabase.co/storage/v1/object/public/ScrollSlider/docs/cropped_image%20(3).png",
-      specialties: ["Dermatology", "Hair Treatment", "Laser Therapy"],
-      slug: "DrGeet",
-    },
-    {
       id: 3,
       name: "DR. TANVI KATARIYA",
       roleone: "FOUNDER",
