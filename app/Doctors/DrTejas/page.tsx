@@ -10,6 +10,9 @@ export const metadata = {
   icons: {
     icon: '/doctors/dr-tejas-rathod.png',
   },
+  alternates: {
+    canonical: "https://www.physiophy.com/Doctors/DrTejas",
+  },
 };
 
 const page = () => {

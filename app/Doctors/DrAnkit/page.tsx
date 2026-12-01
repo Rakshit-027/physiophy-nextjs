@@ -10,6 +10,9 @@ export const metadata = {
     icons: {
         icon: '/DrAnkit.png',
     },
+  alternates: {
+    canonical: "https://www.physiophy.com/Doctors/DrAnkit",
+  },
 };
 
 const page = () => {

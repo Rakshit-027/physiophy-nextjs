@@ -94,7 +94,6 @@ export default function RootLayout({
     <html lang="en" suppressHydrationWarning>
       <head>
         {/* Additional SEO elements */}
-        <link rel="canonical" href="https://www.physiophy.com" />
         <meta name="geo.region" content="IN-MH" />
         <meta name="geo.placename" content="Nagpur" />
         <meta name="geo.position" content="21.1458;79.0882" />

@@ -33,6 +33,9 @@ export const metadata: Metadata = {
     "orthopaedic physiotherapy Nagpur",
     "spine rehabilitation clinic",
   ],
+  alternates: {
+    canonical: "https://www.physiophy.com/specialities",
+  },
 };
 
 const stats = [
@@ -43,8 +46,31 @@ const stats = [
 ];
 
 export default function SpecialitiesIndexPage() {
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: "Home",
+        item: "https://www.physiophy.com",
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "Specialities",
+        item: "https://www.physiophy.com/specialities",
+      },
+    ],
+  };
+
   return (
     <div className="min-h-screen bg-inherit font-sans text-gray-900 flex flex-col">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
       <main className="w-full flex-1">
         {/* ====================================================================
             1. HERO SECTION — Rich gradient with pattern

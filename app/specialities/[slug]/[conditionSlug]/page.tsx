@@ -54,6 +54,9 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       description: condition.desc,
       type: "website",
     },
+    alternates: {
+      canonical: `https://www.physiophy.com/specialities/${slug}/${conditionSlug}`,
+    },
   };
 }
 
@@ -77,9 +80,83 @@ export default async function ConditionDetailPage({ params }: PageProps) {
 
   const { speciality, condition } = match;
   const relatedConditions = speciality.conditions.filter((c) => c.slug !== conditionSlug);
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: "Home",
+        item: "https://www.physiophy.com",
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "Specialities",
+        item: "https://www.physiophy.com/specialities",
+      },
+      {
+        "@type": "ListItem",
+        position: 3,
+        name: speciality.title,
+        item: `https://www.physiophy.com/specialities/${slug}`,
+      },
+      {
+        "@type": "ListItem",
+        position: 4,
+        name: condition.name,
+        item: `https://www.physiophy.com/specialities/${slug}/${conditionSlug}`,
+      },
+    ],
+  };
+
+  const faqEntries = [
+    {
+      question: `How does physiotherapy help with ${condition.name} in Nagpur?`,
+      answer: condition.overview || condition.desc,
+    },
+    ...(condition.treatments && condition.treatments.length > 0
+      ? [
+          {
+            question: `What physiotherapy treatments are used for ${condition.name} at PhysioPhy?`,
+            answer: `At PhysioPhy Nagpur, our specialists use ${condition.treatments.join(", ")}.`,
+          },
+        ]
+      : []),
+    ...(condition.recoveryTimeline
+      ? [
+          {
+            question: `What is the typical recovery timeline for ${condition.name}?`,
+            answer: condition.recoveryTimeline,
+          },
+        ]
+      : []),
+  ];
+
+  const faqSchema = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqEntries.map((entry) => ({
+      "@type": "Question",
+      name: entry.question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: entry.answer,
+      },
+    })),
+  };
 
   return (
     <div className="min-h-screen bg-[#fafbfc] font-sans text-gray-900 flex flex-col selection:bg-emerald-500 selection:text-white">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+      />
       <main className="w-full flex-1">
         {/* ====================================================================
             1. HERO SECTION — Clean PhysioPhy Brand Look

@@ -14,6 +14,9 @@ export const metadata: Metadata = {
     'posture correction tips',
     'PhysioPhy blog'
   ],
+  alternates: {
+    canonical: 'https://www.physiophy.com/blog',
+  },
 };
 
 const blogPosts = [

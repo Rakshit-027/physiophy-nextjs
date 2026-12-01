@@ -10,6 +10,9 @@ export const metadata = {
   icons: {
     icon: '/doctors/dr-swejal-wankhade.png',
   },
+  alternates: {
+    canonical: "https://www.physiophy.com/Doctors/DrSwejal",
+  },
 };
 
 const page = () => {

@@ -21,6 +21,9 @@ export const metadata: Metadata = {
       "Explore the official PhysioPhy mobile application. Discover verified physiotherapists, book doorstep home visits, and track daily rehabilitation.",
     type: "website",
   },
+  alternates: {
+    canonical: "https://www.physiophy.com/physiophy-app",
+  },
 };
 
 export default function PhysioPhyAppPage() {

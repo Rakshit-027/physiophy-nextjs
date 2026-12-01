@@ -10,6 +10,9 @@ export const metadata = {
   icons: {
     icon: '/doctors/dr-apurva-teltumbade.png',
   },
+  alternates: {
+    canonical: "https://www.physiophy.com/Doctors/DrApurva",
+  },
 };
 
 const page = () => {

@@ -12,6 +12,9 @@ export const metadata = {
   icons: {
     icon: 'https://physiophy.com/_next/image?url=https%3A%2F%2Fzlmsmdibvnnhxthvdhhf.supabase.co%2Fstorage%2Fv1%2Fobject%2Fpublic%2FScrollSlider%2Fdocs%2Fcropped_image%2520(3).png&w=384&q=75', // Path to your favicon in the public folder
   },
+  alternates: {
+    canonical: "https://www.physiophy.com/Doctors/DrGeet",
+  },
 };
 
 

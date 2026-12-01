@@ -10,6 +10,9 @@ export const metadata = {
   icons: {
     icon: '/doctors/dr-harshada-bawanthade.png',
   },
+  alternates: {
+    canonical: "https://www.physiophy.com/Doctors/DrHarshada",
+  },
 };
 
 const page = () => {

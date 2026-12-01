@@ -56,6 +56,9 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       description: speciality.description,
       type: "website",
     },
+    alternates: {
+      canonical: `https://www.physiophy.com/specialities/${slug}`,
+    },
   };
 }
 
@@ -73,9 +76,37 @@ export default async function SpecialityDetailPage({ params }: PageProps) {
 
   const Icon = speciality.icon;
   const otherSpecialities = clinicalSpecialitiesData.filter((s) => s.id !== slug);
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: "Home",
+        item: "https://www.physiophy.com",
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "Specialities",
+        item: "https://www.physiophy.com/specialities",
+      },
+      {
+        "@type": "ListItem",
+        position: 3,
+        name: speciality.title,
+        item: `https://www.physiophy.com/specialities/${slug}`,
+      },
+    ],
+  };
 
   return (
     <div className="min-h-screen bg-[#fafbfc] font-sans text-gray-900 flex flex-col selection:bg-emerald-500 selection:text-white">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
       <main className="w-full flex-1">
         {/* ====================================================================
             1. HERO SECTION — Elegant PhysioPhy Theme (Green & Light Gray)
