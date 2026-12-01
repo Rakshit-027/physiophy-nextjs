@@ -1,313 +1,406 @@
-/* Base Section Styling */
-.xai-contact-section {
-  min-height: auto; /* Keeps flexibility */
-  margin-top: 2.5rem;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 5vw; /* Adjusts padding dynamically */
-  overflow: hidden;
-  position: relative;
-  flex-direction: column; /* Ensures content stacks properly on smaller screens */
-}
+/* ==========================================================================
+   PhysioPhy Contact Section – Responsive Desktop & Mobile Layout
+   ========================================================================== */
 
-/* Responsive adjustments */
-@media (max-width: 768px) {
-  .xai-contact-section {
-    padding: 4vw; /* Reduce padding on smaller screens */
-    flex-direction: column;
-    text-align: center; /* Center-align content */
-  }
-}
-
-@media (max-width: 480px) {
-  .xai-contact-section {
-    padding: 0vw; 
-
-  }
-  .xai-contact-email{
-    align-items: center;
-    justify-content: center;
-    /* display: inline; */
-    text-align: center;
-    margin: 0 auto;
-  }
-  .xai-contact-phone{
-    align-items: center;
-    justify-content: center;
-
-  }
-  .social-linkssss{
-     align-items: center; 
-    justify-content: center;
-
-  }
-  
+.contact-main {
+  width: 100%;
+  padding: 2.5rem 1rem 3.5rem;
 }
 
 .xai-contact-headerr {
-  font-size: 2.9rem;
-  font-weight: 700;
-  color: #2d3748;
+  max-width: 780px;
+  margin: 0 auto 2rem;
   text-align: center;
-  margin-top: 3rem;
-  margin-bottom: -5rem; /* Adjusted margin */
-  padding: 1rem; /* Reduced padding */
-  /* text-transform: uppercase; */
-  letter-spacing: 1.5px;
+  padding: 0 0.5rem;
 }
 
-/* Contact Card */
-.xai-contact-card {
-  background: rgba(255, 255, 255, 0.95);
-  border-radius: 20px; /* Slightly smaller radius */
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15); /* Smaller shadow */
-  overflow: hidden;
+.xai-contact-headerr h1 {
+  font-size: clamp(1.65rem, 3.6vw, 2.75rem);
+  font-weight: 800;
+  line-height: 1.2;
+  color: #1e2246;
+  letter-spacing: -0.02em;
+}
+
+/* Section Container */
+.xai-contact-section {
   display: flex;
-  max-width: 900px; /* Reduced max-width */
+  justify-content: center;
+  align-items: center;
+  position: relative;
   width: 100%;
-  transition: transform 0.4s ease, box-shadow 0.4s ease;
+  max-width: 1040px;
+  margin: 0 auto;
+}
+
+/* Main Split Card */
+.xai-contact-card {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1.05fr;
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid #e4e1ff;
+  border-radius: 24px;
+  box-shadow: 0 20px 50px -16px rgba(74, 63, 146, 0.22);
+  overflow: hidden;
   position: relative;
   z-index: 1;
 }
 
-.xai-contact-card:hover {
-  transform: translateY(-5px); /* Reduced hover lift */
-  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
-}
-
-/* Left Section */
+/* Left Panel: Clinic Information */
 .xai-contact-content {
-  padding: 40px; /* Reduced padding */
-  width: 50%;
-  background: #faf9ff;
+  padding: 2.5rem;
+  background: linear-gradient(165deg, #faf9ff 0%, #f3f1ff 100%);
   display: flex;
   flex-direction: column;
-  gap: 20px; /* Reduced gap */
-  position: relative;
+  justify-content: space-between;
+  gap: 1.5rem;
+  text-align: left;
+}
+
+.xai-contact-heading-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.xai-contact-badge {
+  display: inline-flex;
+  align-self: flex-start;
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+  background: #ece9ff;
+  border: 1px solid #d7d1ff;
+  color: #5b52c7;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
 }
 
 .xai-contact-header {
-  font-size: 2rem; /* Reduced size */
-  color: #4a3f92;
+  font-size: clamp(1.5rem, 2.5vw, 2rem);
+  color: #2d2666;
   font-weight: 800;
-  letter-spacing: 1px;
+  letter-spacing: -0.015em;
+  margin: 0;
 }
 
 .xai-contact-text {
-  color: #5a4e9c;
-  font-size: 1rem; /* Reduced size */
-  line-height: 1.6;
-  font-style: italic;
+  color: #554d8a;
+  font-size: 0.95rem;
+  line-height: 1.55;
+  margin: 0;
 }
 
-/* Contact Info */
-.xai-contact-info p {
-  margin: 15px 0; /* Reduced margin */
-  color: #4a3f92;
-  font-size: 1rem; /* Reduced size */
+/* Contact Info List */
+.xai-contact-info {
   display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.xai-phone-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+
+.xai-info-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.75rem 0.9rem;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid #e6e2ff;
+  text-decoration: none;
+  transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.xai-info-link:hover {
+  border-color: #6c68dd;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px -8px rgba(108, 104, 221, 0.28);
+}
+
+.xai-icon-wrap {
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #6c68dd, #8b5cf6);
+  color: #ffffff;
+  display: inline-flex;
   align-items: center;
-  gap: 10px; /* Reduced gap */
-  transition: color 0.3s ease, transform 0.3s ease;
+  justify-content: center;
+  margin-top: 2px;
 }
 
-.xai-contact-info p:hover {
-  color: #6c5bbf;
-  transform: translateX(5px);
+.xai-info-label {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #6c68dd;
+  margin-bottom: 2px;
 }
 
-.xai-icon {
-  font-size: 1.2rem; /* Reduced size */
-  color: #6c5bbf;
-  transition: transform 0.3s ease;
-}
-
-.xai-contact-info p:hover .xai-icon {
-  transform: scale(1.2);
+.xai-info-item p {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.45;
+  color: #2c2857;
+  font-weight: 500;
+  word-break: break-word;
 }
 
 /* Social Links */
 .xai-social-links {
-  margin-top: 20px; /* Reduced margin */
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding-top: 0.25rem;
 }
 
 .xai-social-text {
   color: #4a3f92;
-  font-weight: 600;
-  font-size: 1rem; /* Reduced size */
+  font-weight: 700;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin: 0;
 }
 
 .social-linkssss {
   display: flex;
-  gap: 15px; /* Reduced gap */
+  gap: 0.65rem;
   flex-wrap: wrap;
 }
 
 .xai-social-icon {
   display: inline-flex;
-  width: 40px; /* Reduced size */
+  width: 40px;
   height: 40px;
-  background: linear-gradient(45deg, #6c5bbf, #988aff);
-  border-radius: 50%;
-  color: white;
+  background: linear-gradient(135deg, #6c68dd, #8b5cf6);
+  border-radius: 12px;
+  color: #ffffff;
   justify-content: center;
   align-items: center;
-  font-size: 1.3rem; /* Reduced size */
-  transition: transform 0.4s ease, box-shadow 0.4s ease;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
 .xai-social-icon:hover {
-  transform: scale(1.15) rotate(10deg);
-  box-shadow: 0 6px 15px rgba(108, 91, 191, 0.5);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px -4px rgba(108, 104, 221, 0.45);
 }
 
-/* Right Section */
+/* Right Panel: Form */
 .xai-contact-form-wrapper {
-  padding: 40px; /* Reduced padding */
-  width: 50%;
-  background: linear-gradient(135deg, #eee9ff 0%, #d1c8ff 100%);
-  position: relative;
+  padding: 2.5rem;
+  background: linear-gradient(155deg, #f0edff 0%, #e1dbff 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1.25rem;
+  text-align: left;
+}
+
+.xai-form-header-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
 }
 
 .xai-form-header {
-  font-size: 1.8rem; /* Reduced size */
-  color: #4a3f92;
-  font-weight: 700;
-  margin-bottom: 15px; /* Reduced margin */
+  font-size: clamp(1.4rem, 2.2vw, 1.85rem);
+  color: #2d2666;
+  font-weight: 800;
+  margin: 0;
 }
 
-/* Form Styling */
+.xai-form-subtext {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: #554d8a;
+}
+
 .xai-contact-form {
   display: flex;
   flex-direction: column;
-  gap: 15px; /* Reduced gap */
+  gap: 1rem;
+}
+
+.xai-field-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.85rem;
+}
+
+.xai-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.xai-field-label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #3f3682;
 }
 
 .xai-form-input,
 .xai-form-textarea {
-  padding: 12px; /* Reduced padding */
-  border: 2px solid #d1c8ff;
-  border-radius: 10px; /* Smaller radius */
-  font-size: 0.9rem; /* Reduced size */
-  background: #fff;
-  transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
+  width: 100%;
+  padding: 0.8rem 0.95rem;
+  border: 1.5px solid #d5ceff;
+  border-radius: 12px;
+  font-size: 1rem; /* 16px prevents automatic zoom on iOS Safari */
+  line-height: 1.45;
+  color: #1f1b42;
+  background: #ffffff;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.xai-form-input::placeholder,
+.xai-form-textarea::placeholder {
+  color: #8b85b3;
+  font-size: 0.92rem;
 }
 
 .xai-form-input:focus,
 .xai-form-textarea:focus {
-  border-color: #6c5bbf;
-  box-shadow: 0 0 10px rgba(108, 91, 191, 0.3);
-  transform: scale(1.02);
+  border-color: #6c68dd;
+  box-shadow: 0 0 0 3px rgba(108, 104, 221, 0.18);
 }
 
 .xai-form-textarea {
-  min-height: 248px; /* Reduced height */
+  min-height: 132px;
   resize: vertical;
 }
 
-/* Button Styling */
+.xai-form-success {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 0.95rem;
+  border-radius: 12px;
+  background: #ecfdf5;
+  border: 1px solid #86efac;
+  color: #166534;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.xai-form-error {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 0.95rem;
+  border-radius: 12px;
+  background: #fef2f2;
+  border: 1px solid #fca5a5;
+  color: #991b1b;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.xai-form-button:disabled {
+  opacity: 0.72;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.xai-form-actions {
+  padding-top: 0.25rem;
+}
+
 .xai-form-button {
-  padding: 12px 20px; /* Reduced padding */
-  background: linear-gradient(45deg, #6c5bbf, #988aff);
-  color: white;
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  padding: 0.9rem 1.5rem;
+  background: linear-gradient(135deg, #22c55e, #16a34a);
+  color: #ffffff;
   border: none;
-  border-radius: 10px; /* Smaller radius */
-  font-size: 1rem; /* Reduced size */
-  cursor: pointer;
-  transition: transform 0.4s ease, box-shadow 0.4s ease;
+  border-radius: 14px;
+  font-size: 0.98rem;
   font-weight: 700;
-  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: 0 10px 24px -8px rgba(34, 197, 94, 0.45);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
 }
 
 .xai-form-button:hover {
-  transform: translateY(-3px) scale(1.05);
-  box-shadow: 0 8px 20px rgba(108, 91, 191, 0.5);
+  transform: translateY(-2px);
+  box-shadow: 0 14px 28px -8px rgba(34, 197, 94, 0.55);
+  filter: brightness(1.03);
 }
 
-/* Background Decorative Elements */
-.xai-contact-section::before {
-  content: '';
-  position: absolute;
-  top: -30px; /* Adjusted size */
-  left: -30px;
-  width: 150px; /* Reduced size */
-  height: 150px;
-  background: radial-gradient(circle, rgba(108, 91, 191, 0.2), transparent);
-  z-index: 0;
+.xai-form-button:active {
+  transform: translateY(0);
 }
 
-.xai-contact-section::after {
-  content: '';
-  position: absolute;
-  bottom: -30px; /* Adjusted size */
-  right: -30px;
-  width: 150px; /* Reduced size */
-  height: 150px;
-  background: radial-gradient(circle, rgba(152, 138, 255, 0.2), transparent);
-  z-index: 0;
-}
+/* ==========================================================================
+   Tablet & Mobile Breakpoints
+   ========================================================================== */
 
-/* Responsive Design */
-@media (max-width: 768px) {
+@media (max-width: 900px) {
   .xai-contact-card {
-    flex-direction: column;
-    max-width: 80%; /* Reduced width */
+    grid-template-columns: 1fr;
   }
 
   .xai-contact-content,
   .xai-contact-form-wrapper {
-    width: 100%;
-    padding: 30px; /* Reduced padding */
-  }
-
-  .xai-contact-header {
-    font-size: 1.8rem; /* Reduced size */
-  }
-
-  .xai-form-header {
-    font-size: 1.5rem; /* Reduced size */
+    padding: 2rem;
   }
 }
 
-@media (max-width: 480px) {
+@media (max-width: 640px) {
+  .contact-main {
+    padding: 1.5rem 0.75rem 2.5rem;
+  }
+
   .xai-contact-headerr {
-    font-size: 1rem; /* Reduced size */
-    margin-bottom: -1.5rem; /* Adjusted margin */
+    margin-bottom: 1.25rem;
   }
 
-  .xai-contact-content,
+  .xai-contact-card {
+    border-radius: 20px;
+  }
+
+  /* Show the interactive form first on mobile so users can reach it immediately */
   .xai-contact-form-wrapper {
-    padding: 20px; /* Reduced padding */
+    order: -1;
+    padding: 1.35rem 1.15rem;
+    gap: 1rem;
   }
 
-  .xai-contact-header {
-    font-size: 1.5rem; /* Reduced size */
+  .xai-contact-content {
+    padding: 1.35rem 1.15rem;
+    gap: 1.15rem;
   }
 
-  .xai-form-header {
-    font-size: 1.2rem; /* Reduced size */
+  .xai-field-grid,
+  .xai-phone-row {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
   }
 
-  .xai-form-input,
   .xai-form-textarea {
-    padding: 10px; /* Reduced padding */
+    min-height: 112px;
   }
 
-  .xai-form-button {
-    padding: 10px 18px; /* Reduced padding */
-    font-size: 0.9rem; /* Reduced size */
-    align-items: center;
-    justify-content: center;
+  .xai-info-item {
+    padding: 0.7rem 0.8rem;
   }
 
-  .xai-social-icon {
-    width: 30px; /* Reduced size */
-    height: 30px;
-    font-size: 1rem; /* Reduced size */
+  .xai-social-links {
+    align-items: flex-start;
   }
-}
-.Buttonnn{
-  align-items: center;
-  justify-content: center;
 }
