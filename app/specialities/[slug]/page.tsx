@@ -21,7 +21,6 @@ import {
   Award,
   Users,
 } from "lucide-react";
-import Navbar from "@/app/components/Navbar/Navbar";
 import Footer from "@/app/components/Footer/Footer";
 import {
   getSpecialityBySlug,
@@ -77,8 +76,6 @@ export default async function SpecialityDetailPage({ params }: PageProps) {
 
   return (
     <div className="min-h-screen bg-[#fafbfc] font-sans text-gray-900 flex flex-col selection:bg-emerald-500 selection:text-white">
-      <Navbar />
-
       <main className="w-full flex-1">
         {/* ====================================================================
             1. HERO SECTION — Elegant PhysioPhy Theme (Green & Light Gray)

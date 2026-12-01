@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useRef } from 'react';
 import { Linkedin, Twitter, Instagram, ExternalLink, Award, BookOpen, Users } from 'lucide-react';
-import './DrTanviProfile.css';
+import '../DoctorProfile.css';
 
 const DrGeetViewMore = () => {
   const [isVisible, setIsVisible] = useState(false);

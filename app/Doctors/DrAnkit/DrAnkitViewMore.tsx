@@ -3,7 +3,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Linkedin, Twitter, Instagram, ExternalLink, Award, BookOpen, Users } from 'lucide-react';
 import Image from 'next/image';
-import './DrTanviProfile.css'; // Global CSS file
+import '../DoctorProfile.css'; // Global CSS file
 
 const DrAnkitViewMore = () => {
   const [isVisible, setIsVisible] = useState(false);

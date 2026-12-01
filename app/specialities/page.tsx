@@ -16,7 +16,6 @@ import {
   Clock,
   Award,
 } from "lucide-react";
-import Navbar from "@/app/components/Navbar/Navbar";
 import Footer from "@/app/components/Footer/Footer";
 import {
   clinicalSpecialitiesData,
@@ -46,8 +45,6 @@ const stats = [
 export default function SpecialitiesIndexPage() {
   return (
     <div className="min-h-screen bg-inherit font-sans text-gray-900 flex flex-col">
-      <Navbar />
-
       <main className="w-full flex-1">
         {/* ====================================================================
             1. HERO SECTION — Rich gradient with pattern

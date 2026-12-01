@@ -1,6 +1,5 @@
 import React from "react";
 import Link from "next/link";
-import Navbar from "@/app/components/Navbar/Navbar";
 import Footer from "@/app/components/Footer/Footer";
 import {
   Calendar,
@@ -75,8 +74,6 @@ export default function SeoLandingTemplate({
 }: SeoLandingProps) {
   return (
     <div className="min-h-screen bg-inherit font-sans text-gray-900 flex flex-col">
-      <Navbar />
-
       <main className="flex-1 w-full">
         {/* Hero Section */}
         <section className="pt-28 sm:pt-32 pb-12 sm:pb-16">

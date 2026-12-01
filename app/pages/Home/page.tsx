@@ -1,17 +1,13 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { ChevronLeft, ChevronRight, Star } from "lucide-react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import Image from "next/image";
 import { useReducedMotion } from "framer-motion";
 import { useInView } from "react-intersection-observer";
-// In Next.js 13+ App Router, use metadata instead of Head
-// import Head from "next/head"; // Commented out
 import "./page.css";
-import ArrowLeft from "@/app/components/Mini/ArrowLeft/ArrowLeft";
-import ArrowRightt from "@/app/components/Mini/ArrowRightt/ArrowRightt";
 import Docinfo from "@/app/components/Docinfo/Docinfo";
 import SolutionsShowcase from "@/app/components/SolutionsShowcase/SolutionsShowcase";
 import RecoveryTestimonials from "@/app/components/RecoveryTestimonials/RecoveryTestimonials";

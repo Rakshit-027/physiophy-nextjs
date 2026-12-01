@@ -5,7 +5,6 @@ import Image from "next/image";
 import { Camera } from "lucide-react";
 import { supabase } from "@/app/components/SupabaseClient/SupabaseClient";
 import "./ClinicPhotos.css";
-import Navbar from "../components/Navbar/Navbar";
 
 interface Photo {
   id: string;
@@ -65,7 +64,6 @@ const ClinicPhotos = () => {
 
   return (
     <div className="clinic-photos">
-      <Navbar />
       <header className="gallery-header">
         {/* <Camera size={32} /> */}
         <h1>Our Clinic Gallery</h1>

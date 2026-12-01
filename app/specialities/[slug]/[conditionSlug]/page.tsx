@@ -19,7 +19,6 @@ import {
   Star,
   Sparkles,
 } from "lucide-react";
-import Navbar from "@/app/components/Navbar/Navbar";
 import Footer from "@/app/components/Footer/Footer";
 import {
   getConditionBySlug,
@@ -81,8 +80,6 @@ export default async function ConditionDetailPage({ params }: PageProps) {
 
   return (
     <div className="min-h-screen bg-[#fafbfc] font-sans text-gray-900 flex flex-col selection:bg-emerald-500 selection:text-white">
-      <Navbar />
-
       <main className="w-full flex-1">
         {/* ====================================================================
             1. HERO SECTION — Clean PhysioPhy Brand Look

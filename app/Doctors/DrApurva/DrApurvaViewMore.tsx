@@ -4,7 +4,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { Award, BookOpen, Users } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
-import '../DrTanvi/DrTanviProfile.css';
+import '../DoctorProfile.css';
 
 const DrApurvaViewMore = () => {
   const [isVisible, setIsVisible] = useState(false);

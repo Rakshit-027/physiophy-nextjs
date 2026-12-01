@@ -1,6 +1,5 @@
 import React from "react";
 import type { Metadata } from "next";
-import Navbar from "@/app/components/Navbar/Navbar";
 import Footer from "@/app/components/Footer/Footer";
 import PhysioPhyAppClient from "./PhysioPhyAppClient";
 
@@ -27,8 +26,6 @@ export const metadata: Metadata = {
 export default function PhysioPhyAppPage() {
   return (
     <div className="min-h-screen bg-[#fafbfc] font-sans text-gray-900 flex flex-col justify-between selection:bg-emerald-500 selection:text-white">
-      <Navbar />
-
       <main className="w-full flex-1">
         <PhysioPhyAppClient />
       </main>
