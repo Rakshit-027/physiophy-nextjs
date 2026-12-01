@@ -202,12 +202,15 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className="relative">
+      <body>
         <MotionProvider>
           <Navbar />
           {children}
           {/* WhatsApp Floating Button */}
-          <div className="fixed right-4 bottom-5 sm:bottom-6 z-[1950]">
+          <div
+            className="fixed right-4 z-[1950] transform-gpu"
+            style={{ bottom: "calc(1.25rem + env(safe-area-inset-bottom, 0px))" }}
+          >
             <Whatsaap />
           </div>
           <ScrollFX />

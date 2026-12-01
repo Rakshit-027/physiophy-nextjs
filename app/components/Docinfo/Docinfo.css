@@ -1,367 +1,84 @@
 .docinfo-container {
-    max-width: 1400px;
-    margin: 0 auto;
-    padding: 60px 20px;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 56px 20px;
 }
 
 .docinfo-header {
-    text-align: center;
-    margin-bottom: 50px;
-    max-width: 800px;
-    margin-left: auto;
-    margin-right: auto;
+  text-align: center;
+  margin-bottom: 44px;
+  max-width: 760px;
+  margin-left: auto;
+  margin-right: auto;
 }
 
 .docinfo-subtitle-accent {
-    color: #8b5cf6;
-    font-size: 16px;
-    text-transform: uppercase;
-    letter-spacing: 3px;
-    display: block;
-    margin-bottom: 12px;
-    font-weight: 600;
+  color: #6c68dd;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  display: block;
+  margin-bottom: 10px;
+  font-weight: 700;
 }
 
 .docinfo-title {
-    color: #1a1a1a;
-    font-size: 36px;
-    font-weight: 700;
-    margin: 0 0 20px;
-    letter-spacing: 1px;
+  color: #141738;
+  font-size: 36px;
+  font-weight: 800;
+  margin: 0 0 18px;
+  letter-spacing: 0.5px;
 }
 
 .docinfo-decorative-line {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 12px;
-    margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 0 auto;
 }
 
 .docinfo-line-left,
 .docinfo-line-right {
-    height: 2px;
-    width: 50px;
-    background: linear-gradient(to right, transparent, #8b5cf6);
+  height: 2px;
+  width: 50px;
+  background: linear-gradient(to right, transparent, #6c68dd);
 }
 
 .docinfo-line-right {
-    background: linear-gradient(to left, transparent, #8b5cf6);
+  background: linear-gradient(to left, transparent, #22c55e);
 }
 
 .docinfo-diamond {
-    width: 8px;
-    height: 8px;
-    background-color: #8b5cf6;
-    transform: rotate(45deg);
-}
-
-/* 🌟 Flexible Centered Layout for Doctor Cards */
-.docinfo-cards-container {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 48px;
-    padding: 20px;
-    max-width: 1240px;
-    margin: 0 auto;
-}
-
-.docinfo-card {
-    background: inherit;
-    border-radius: 16px;
-    overflow: hidden;
-    box-shadow: 0px 0px 4px 0px rgba(0, 0, 0, 0.5);
-    transition: all 0.4s ease;
-    position: relative;
-    width: 300px;
-    min-width: 216px;
-}
-
-.docinfo-card:hover {
-    transform: translateY(-8px);
-    box-shadow: 0 12px 35px rgba(139, 92, 246, 0.12);
-}
-
-.docinfo-image-wrapper {
-    position: relative;
-    padding: 16px;
-}
-
-.docinfo-image-container {
-    position: relative;
-    width: 180px;
-    height: 179px;
-    margin: 0 auto;
-    border-radius: 50%;
-    overflow: hidden;
-    border: 3px solid gray;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-}
-
-.docinfo-image {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: transform 0.5s ease;
-}
-
-.docinfo-card:hover .docinfo-image {
-    transform: scale(1.08);
-}
-
-.docinfo-content {
-    margin-top: -20px;
-    padding: 24px;
-    text-align: center;
-    margin-top: -1rem;
-}
-
-.docinfo-doctor-name {
-    color: #1a1a1a;
-    font-size: 20px;
-    font-weight: 700;
-    margin: 0 0 8px;
-}
-
-.docinfo-doctor-role {
-    color: #64748b;
-    font-weight: 500;
-    font-size: 18px;
-    line-height: -1.9;
-    margin-bottom: -16px;
-    /* min-height: 40px; */
-}
-.docinfo-doctor-role-1 {
-    color: #64748b bold;
-    font-weight: 700;
-    font-size: 18px;
-    line-height: -1.9;
-    /* margin-bottom: -16px; */
-    margin-bottom: 5px;
-    /* min-height: 40px; */
-}
-.docinfo-doctor-role-2 {
-    color: #64748b ;
-    font-weight: 500;
-    font-size: 18px;
-    line-height: -1.9;
-    /* margin-bottom: -16px; */
-    margin-bottom: 5px;
-    /* min-height: 40px; */
-}
-
-.docinfo-specialties {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    justify-content: center;
-    margin-bottom: 20px;
-}
-
-.docinfo-specialty-tag {
-    background-color: #f3f4f6;
-    color: #6366f1;
-    padding: 5px 10px;
-    border-radius: 16px;
-    font-size: 11px;
-    font-weight: 500;
-}
-
-.docinfo-view-more {
-    background: linear-gradient(45deg, #8b5cf6, #6366f1);
-    color: #ffffff;
-    border: none;
-    padding: 10px 24px;
-    border-radius: 24px;
-    cursor: pointer;
-    font-size: 13px;
-    font-weight: 600;
-    letter-spacing: 1px;
-    transition: all 0.3s ease;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    margin: 0 auto;
-}
-
-.docinfo-view-more:hover {
-    transform: translateX(4px);
-    box-shadow: 0 4px 12px rgba(139, 92, 246, 0.25);
-}
-
-.docinfo-arrow {
-    width: 14px;
-    height: 14px;
-    fill: currentColor;
-    transition: transform 0.3s ease;
-}
-
-.docinfo-view-more:hover .docinfo-arrow {
-    transform: translateX(4px);
-}
-
-/* 🔹 Responsive Design: Hide desktop grid on mobile so only the horizontal scroll carousel renders */
-@media (max-width: 767px) {
-    .docinfo-cards-container {
-        display: none;
-    }
+  width: 8px;
+  height: 8px;
+  background-color: #6c68dd;
+  transform: rotate(45deg);
 }
 
 @media (max-width: 768px) {
-    .docinfo-container {
-        max-width: 100%;
-        padding: 16px 0 0;
-    }
+  .docinfo-container {
+    max-width: 100%;
+    padding: 16px 0 0;
+  }
 
-    .docinfo-header {
-        padding: 0 12px;
-        margin-bottom: 8px;
-    }
+  .docinfo-header {
+    padding: 0 12px;
+    margin-bottom: 8px;
+  }
 
-    .docinfo-title {
-        font-size: 28px;
-    }
-
-    .docinfo-card {
-        background: rgba(244, 242, 255, 0.98);
-        box-shadow:
-            0 18px 40px -10px rgba(108, 104, 221, 0.25),
-            0 4px 14px rgba(15, 23, 42, 0.08);
-    }
-
-    .docinfo-image-container {
-        width: 150px;
-        height: 150px;
-    }
-
-    .docinfo-doctor-name {
-        font-size: 18px;
-    }
+  .docinfo-title {
+    font-size: 28px;
+  }
 }
 
 @media (max-width: 480px) {
-    .docinfo-container {
-        max-width: 100%;
-        padding: 12px 0 0;
-    }
+  .docinfo-container {
+    max-width: 100%;
+    padding: 12px 0 0;
+  }
 
-    .docinfo-title {
-        font-size: 24px;
-    }
+  .docinfo-title {
+    font-size: 24px;
+  }
 }
-
-/* Logo Styling */
-.docinfo-content img {
-    /* padding: 24px; */
-    /* text-align: center; */
-    width: 140px;
-    /* justify-content: center; */
-    display: block;
-    /* align-items: center; */
-    margin: 0 auto;
-
-;
-}
-.card {
-    position: relative;
-    width: 358px;
-    height: 457px;
-    border-radius: 14px;
-    z-index: 1111;
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    box-shadow: 20px 20px 60px #bebebe, -20px -20px 60px #ffffff;
-  }
-
-  .bg {
-    position: absolute;
-    top: 5px;
-    left: 5px;
-    width: 350px;
-    height: 448px;
-    z-index: 2;
-    background: #dddafe;
-    backdrop-filter: blur(24px);
-    border-radius: 10px;
-    overflow: hidden;
-    outline: 2px solid white;
-  }
-
-  .blob {
-    position: absolute;
-    width: 180px;
-    height: 180px;
-    border-radius: 50%;
-    border: 15px solid #39FF14;
-    background-color: rgba(255, 0, 0, 0.4);
-    filter: blur(16px);
-    animation: border-move 6s linear infinite;
-  }
-
-  @keyframes border-move {
-    0% {
-      top: 0%;
-      left: 0%;
-      transform: translate(0%, 0%);
-    }
-    25% {
-      top: 0%;
-      left: 100%;
-      transform: translate(-100%, 0%);
-    }
-    50% {
-      top: 100%;
-      left: 100%;
-      transform: translate(-100%, -100%);
-    }
-    75% {
-      top: 100%;
-      left: 0%;
-      transform: translate(0%, -100%);
-    }
-    100% {
-      top: 0%;
-      left: 0%;
-      transform: translate(0%, 0%);
-    }
-  }
-
-  .card-content {
-    position: relative;
-    z-index: 3;
-    width: 100%;
-    height: 100%;
-    display: flex;
-    flex-direction: column;
-  }
-
-  .docinfo-image-wrapper {
-    position: relative;
-    margin-top: 25px;
-  }
-
-  .docinfo-content {
-    margin-top: -39px;
-    padding: 1rem;
-    text-align: center;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-  }
-
-  .docinfo-doctor-name {
-    color: #1a365d;
-    margin: 0.75rem 0;
-    font-size: 1.35rem;
-    font-weight: 700;
-  }
-
-  .docinfo-doctor-role {
-    color: #4a5568;
-    margin-bottom: 1rem;
-    font-size: 1rem;
-  }

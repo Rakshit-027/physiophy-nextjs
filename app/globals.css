@@ -39,7 +39,7 @@ body {
   width: 100%;
   overflow-x: clip;
   background-color: #dcd8ff;
-  background-image: url(./assets/background/bg7.jpg);
+  background-image: url("/background/bg7.jpg");
   background-repeat: no-repeat;
   background-position: center top;
   background-size: cover;
@@ -48,7 +48,21 @@ body {
 
 @media (max-width: 768px) {
   body {
+    background-image: none;
     background-attachment: scroll;
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-color: #dcd8ff;
+    background-image: url("/background/mobile-bg.png");
+    background-repeat: no-repeat;
+    background-position: center center;
+    background-size: cover;
   }
 }
 

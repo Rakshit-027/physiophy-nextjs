@@ -1,26 +1,27 @@
 /* ==========================================================================
-   PHYSIOHY Advanced Floating Glass Pill Navbar
-   Theming CSS Variables · Sliding Magic Pill · Mega Menus · Scroll Progress
+   PhysioPhy – Modern Transparent Glassmorphic Navbar
+   Floating glass capsule · Lavender-tint blur · Dark navy text · Mint CTA
    ========================================================================== */
 :root {
   --nav-top-offset: 16px;
   --nav-max-width: 1200px;
-  --nav-radius: 9999px;
+  --nav-radius: 999px;
   --nav-blur: 18px;
-  --nav-bg: rgba(255, 255, 255, 0.62);
-  --nav-bg-scrolled: rgba(255, 255, 255, 0.86);
-  --nav-border: rgba(255, 255, 255, 0.48);
+  --nav-blur-scrolled: 22px;
+  --nav-bg: rgba(255, 255, 255, 0.42);
+  --nav-bg-scrolled: rgba(255, 255, 255, 0.72);
+  --nav-border: rgba(255, 255, 255, 0.65);
+  --nav-text: #141738; /* Dark navy for crisp readability */
   --nav-accent-purple: #6c68dd;
-  --nav-accent-purple-dark: #5550cc;
+  --nav-accent-purple-dark: #4f46e5;
   --nav-accent-green: #22c55e;
+  --nav-accent-mint: #34d399;
   --nav-accent-green-dark: #16a34a;
-  --nav-accent-blue: #0284c7;
-  --nav-accent-orange: #d97706;
   --nav-ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 /* ==========================================================================
-   1. FLOATING HEADER WRAPPER & HIDE-ON-SCROLL
+   1. FLOATING GLASS CAPSULE & SCROLL STATES
    ========================================================================== */
 .navbar-wrapper {
   position: fixed;
@@ -30,18 +31,18 @@
   padding: 0 16px;
   z-index: 2000;
   pointer-events: none;
-  transform: translate3d(0, 0, 0);
-  transition:
-    transform 360ms var(--nav-ease),
-    top 300ms var(--nav-ease);
+  animation: navFadeIn 450ms var(--nav-ease) both;
 }
 
-.navbar-wrapper.nav-hidden {
-  transform: translate3d(0, calc(-100% - 28px), 0);
-}
-
-.navbar-wrapper.scrolled {
-  top: 10px;
+@keyframes navFadeIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -10px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
 }
 
 .navbar {
@@ -49,39 +50,51 @@
   position: relative;
   max-width: var(--nav-max-width);
   margin: 0 auto;
-  height: 64px;
+  height: 62px;
   border-radius: var(--nav-radius);
-  background: var(--nav-bg);
-  backdrop-filter: blur(var(--nav-blur));
-  -webkit-backdrop-filter: blur(var(--nav-blur));
+  background: linear-gradient(
+    135deg,
+    var(--nav-bg) 0%,
+    rgba(240, 238, 255, 0.34) 100%
+  );
+  backdrop-filter: blur(var(--nav-blur)) saturate(160%);
+  -webkit-backdrop-filter: blur(var(--nav-blur)) saturate(160%);
   border: 1px solid var(--nav-border);
   box-shadow:
-    0 10px 32px -10px rgba(108, 104, 221, 0.2),
-    0 2px 8px -2px rgba(15, 23, 42, 0.06),
-    inset 0 1px 0 rgba(255, 255, 255, 0.75);
+    0 8px 32px -10px rgba(108, 104, 221, 0.16),
+    0 2px 8px -2px rgba(20, 23, 56, 0.05),
+    inset 0 1px 0 rgba(255, 255, 255, 0.72);
   transition:
-    height 300ms var(--nav-ease),
-    background-color 300ms ease,
-    box-shadow 300ms ease;
+    background 320ms var(--nav-ease),
+    backdrop-filter 320ms var(--nav-ease),
+    box-shadow 320ms var(--nav-ease),
+    border-color 320ms ease;
 }
 
+/* Scrolled state: higher opacity, stronger blur, subtle shadow, same dimensions */
 .navbar-wrapper.scrolled .navbar {
-  height: 56px;
-  background: var(--nav-bg-scrolled);
+  background: linear-gradient(
+    135deg,
+    var(--nav-bg-scrolled) 0%,
+    rgba(244, 242, 255, 0.68) 100%
+  );
+  backdrop-filter: blur(var(--nav-blur-scrolled)) saturate(180%);
+  -webkit-backdrop-filter: blur(var(--nav-blur-scrolled)) saturate(180%);
+  border-color: rgba(255, 255, 255, 0.85);
   box-shadow:
-    0 16px 40px -10px rgba(108, 104, 221, 0.28),
-    0 4px 12px -2px rgba(15, 23, 42, 0.08),
+    0 14px 38px -10px rgba(108, 104, 221, 0.22),
+    0 4px 12px -2px rgba(20, 23, 56, 0.08),
     inset 0 1px 0 rgba(255, 255, 255, 0.9);
 }
 
-/* Thin green scroll-progress bar along the bottom of the pill */
+/* Thin subtle scroll-progress line along the bottom edge of the pill */
 .scroll-progress-track {
   position: absolute;
-  left: 24px;
-  right: 24px;
+  left: 28px;
+  right: 28px;
   bottom: 0;
-  height: 2.5px;
-  border-radius: 9999px;
+  height: 2px;
+  border-radius: 999px;
   overflow: hidden;
   pointer-events: none;
 }
@@ -89,7 +102,7 @@
 .scroll-progress-bar {
   width: 100%;
   height: 100%;
-  background: linear-gradient(90deg, var(--nav-accent-green), #4ade80);
+  background: linear-gradient(90deg, var(--nav-accent-mint), var(--nav-accent-green));
   transform-origin: left center;
   transform: scaleX(0);
   will-change: transform;
@@ -105,14 +118,14 @@
 }
 
 /* ==========================================================================
-   2. LOGO WITH LIGHT BACKING & SUBTLE STRETCH/BOUNCE ON HOVER
+   2. LEFT SECTION – LOGO (Preserved proportions + subtle light backing)
    ========================================================================== */
 .logo {
   display: inline-flex;
   align-items: center;
   text-decoration: none;
   flex-shrink: 0;
-  border-radius: 9999px;
+  border-radius: 999px;
 }
 
 .logo:focus-visible {
@@ -124,35 +137,27 @@
   display: inline-flex;
   align-items: center;
   padding: 6px 14px;
-  border-radius: 9999px;
-  background: rgba(255, 255, 255, 0.86);
-  border: 1px solid rgba(108, 104, 221, 0.14);
-  box-shadow: 0 2px 10px rgba(108, 104, 221, 0.08);
-  transition: transform 280ms var(--nav-ease), background-color 240ms ease;
-}
-
-.logo-image {
-  height: 32px;
-  width: auto;
-  display: block;
-  transform-origin: center bottom;
-  transition: height 300ms var(--nav-ease), transform 320ms var(--nav-ease);
-}
-
-.navbar-wrapper.scrolled .logo-image {
-  height: 28px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.65);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.78);
+  transition: background-color 240ms ease, transform 240ms var(--nav-ease);
 }
 
 .logo:hover .logo-pill {
-  background: #ffffff;
+  background: rgba(255, 255, 255, 0.88);
+  transform: translateY(-1px);
 }
 
-.logo:hover .logo-image {
-  transform: scaleX(1.03) scaleY(1.06) translateY(-1px);
+.logo-image {
+  height: 31px;
+  width: auto;
+  display: block;
 }
 
 /* ==========================================================================
-   3. CENTER NAV LINKS + SLIDING "MAGIC PILL" INDICATOR
+   3. CENTER SECTION – NAVIGATION + TRANSLUCENT LAVENDER ACTIVE PILL
    ========================================================================== */
 .nav-center {
   position: relative;
@@ -164,26 +169,25 @@
   position: relative;
   display: flex;
   align-items: center;
-  gap: 2px;
+  gap: 4px;
   list-style: none;
   margin: 0;
   padding: 0;
 }
 
-/* Sliding magic pill behind hovered / active link */
 .magic-pill {
   position: absolute;
   top: 0;
   left: 0;
   height: 100%;
-  border-radius: 9999px;
+  border-radius: 999px;
   background: rgba(108, 104, 221, 0.13);
-  border: 1px solid rgba(108, 104, 221, 0.18);
+  border: 1px solid rgba(108, 104, 221, 0.16);
   pointer-events: none;
   opacity: 0;
   transition:
-    transform 350ms var(--nav-ease),
-    width 350ms var(--nav-ease),
+    transform 320ms var(--nav-ease),
+    width 320ms var(--nav-ease),
     opacity 200ms ease;
   will-change: transform, width;
 }
@@ -201,18 +205,18 @@
   z-index: 1;
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  padding: 7px 12px;
-  border-radius: 9999px;
-  color: #334155;
+  gap: 6px;
+  padding: 8px 13px;
+  border-radius: 999px;
+  color: var(--nav-text);
   text-decoration: none;
-  font-size: 0.85rem;
+  font-size: 0.875rem;
   font-weight: 600;
   background: transparent;
   border: none;
   cursor: pointer;
   white-space: nowrap;
-  transition: color 220ms ease;
+  transition: color 220ms ease, opacity 220ms ease;
 }
 
 .nav-link:focus-visible {
@@ -230,19 +234,15 @@
 }
 
 .nav-icon {
-  color: #64748b;
+  color: #4b5563;
   flex-shrink: 0;
-  transition: color 220ms ease, transform 280ms var(--nav-ease);
+  transition: color 220ms ease, transform 240ms var(--nav-ease);
 }
 
 .nav-link:hover .nav-icon,
 .nav-link.active .nav-icon {
   color: var(--nav-accent-purple);
-}
-
-/* Active link icon gets subtle filled/tinted backing */
-.nav-link.active .nav-icon-pulse {
-  fill: rgba(108, 104, 221, 0.18);
+  transform: translateY(-1px);
 }
 
 .chevron-icon {
@@ -254,100 +254,30 @@
 }
 
 /* ==========================================================================
-   4. ICON MICRO-ANIMATIONS ON HOVER
-   ========================================================================== */
-.nav-link:hover .icon-home {
-  animation: homeBounce 480ms var(--nav-ease);
-}
-
-.nav-link:hover .icon-pulse path {
-  stroke-dasharray: 40;
-  animation: pulseDraw 600ms var(--nav-ease);
-}
-
-.nav-link:hover .icon-services {
-  animation: serviceTilt 500ms var(--nav-ease);
-}
-
-.nav-link:hover .icon-app {
-  animation: appNudge 450ms var(--nav-ease);
-}
-
-.nav-link:hover .icon-phone {
-  animation: phoneRing 520ms ease-in-out;
-}
-
-.nav-link:hover .icon-faq {
-  animation: faqWiggle 500ms ease-in-out;
-}
-
-.nav-link:hover .icon-media {
-  animation: mediaFlip 550ms var(--nav-ease);
-}
-
-@keyframes homeBounce {
-  0%, 100% { transform: translateY(0); }
-  40% { transform: translateY(-3px) scale(1.08); }
-  75% { transform: translateY(1px); }
-}
-
-@keyframes pulseDraw {
-  0% { stroke-dashoffset: 40; }
-  100% { stroke-dashoffset: 0; }
-}
-
-@keyframes serviceTilt {
-  0%, 100% { transform: rotate(0deg); }
-  40% { transform: rotate(-14deg) scale(1.08); }
-  75% { transform: rotate(8deg); }
-}
-
-@keyframes appNudge {
-  0%, 100% { transform: translateY(0) rotate(0deg); }
-  35% { transform: translateY(-2px) rotate(-6deg); }
-  70% { transform: translateY(0) rotate(6deg); }
-}
-
-@keyframes phoneRing {
-  0%, 100% { transform: rotate(0deg); }
-  20% { transform: rotate(-16deg); }
-  40% { transform: rotate(16deg); }
-  60% { transform: rotate(-12deg); }
-  80% { transform: rotate(10deg); }
-}
-
-@keyframes faqWiggle {
-  0%, 100% { transform: rotate(0deg); }
-  30% { transform: rotate(-12deg) scale(1.08); }
-  65% { transform: rotate(12deg) scale(1.08); }
-}
-
-@keyframes mediaFlip {
-  0% { transform: perspective(200px) rotateY(0deg); }
-  50% { transform: perspective(200px) rotateY(180deg) scale(1.05); }
-  100% { transform: perspective(200px) rotateY(360deg); }
-}
-
-/* ==========================================================================
-   5. MEGA MENU DROPDOWNS (Specialities & Services)
+   4. GLASSMORPHIC MEGA MENU DROPDOWNS
    ========================================================================== */
 .mega-menu {
   position: absolute;
   top: calc(100% + 14px);
   left: 50%;
-  width: min(680px, calc(100vw - 32px));
+  width: min(660px, calc(100vw - 32px));
   padding: 18px;
   border-radius: 24px;
-  background: rgba(255, 255, 255, 0.92);
-  backdrop-filter: blur(22px);
-  -webkit-backdrop-filter: blur(22px);
-  border: 1px solid rgba(255, 255, 255, 0.85);
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.82) 0%,
+    rgba(244, 242, 255, 0.78) 100%
+  );
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.8);
   box-shadow:
-    0 24px 60px -12px rgba(108, 104, 221, 0.25),
-    0 4px 16px -4px rgba(15, 23, 42, 0.08);
+    0 24px 56px -12px rgba(108, 104, 221, 0.22),
+    0 4px 16px -4px rgba(20, 23, 56, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
   opacity: 0;
   pointer-events: none;
-  transform: translate3d(-50%, 8px, 0) scale(0.97);
+  transform: translate3d(-50%, 8px, 0) scale(0.98);
   transition:
     opacity 220ms var(--nav-ease),
     transform 240ms var(--nav-ease);
@@ -405,15 +335,16 @@
   padding: 10px 12px;
   border-radius: 16px;
   text-decoration: none;
-  background: rgba(248, 247, 255, 0.65);
-  border: 1px solid transparent;
+  background: rgba(255, 255, 255, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.55);
   opacity: 0;
-  transform: translate3d(0, 8px, 0);
+  transform: translate3d(0, 6px, 0);
   transition:
-    opacity 240ms var(--nav-ease) var(--item-delay, 0ms),
-    transform 240ms var(--nav-ease) var(--item-delay, 0ms),
+    opacity 220ms var(--nav-ease) var(--item-delay, 0ms),
+    transform 220ms var(--nav-ease) var(--item-delay, 0ms),
     background-color 200ms ease,
-    border-color 200ms ease;
+    border-color 200ms ease,
+    box-shadow 200ms ease;
 }
 
 .mega-menu.open .mega-item {
@@ -422,9 +353,9 @@
 }
 
 .mega-item:hover {
-  background: #ffffff;
-  border-color: rgba(108, 104, 221, 0.16);
-  box-shadow: 0 8px 20px -8px rgba(108, 104, 221, 0.18);
+  background: rgba(255, 255, 255, 0.9);
+  border-color: rgba(108, 104, 221, 0.18);
+  box-shadow: 0 8px 20px -8px rgba(108, 104, 221, 0.16);
 }
 
 .mega-item:focus-visible {
@@ -442,19 +373,19 @@
   flex-shrink: 0;
   background: rgba(108, 104, 221, 0.1);
   color: var(--item-accent, var(--nav-accent-purple));
-  transition: transform 240ms var(--nav-ease), background-color 220ms ease, color 220ms ease;
+  transition: transform 220ms var(--nav-ease), background-color 200ms ease, color 200ms ease;
 }
 
 .mega-item:hover .mega-icon-box {
   background: var(--item-accent, var(--nav-accent-purple));
   color: #ffffff;
-  transform: scale(1.08);
+  transform: scale(1.06);
 }
 
 .mega-title {
   font-size: 0.86rem;
   font-weight: 700;
-  color: #0f172a;
+  color: var(--nav-text);
   line-height: 1.25;
 }
 
@@ -466,7 +397,7 @@
 }
 
 /* ==========================================================================
-   6. RIGHT ACTIONS: CALL ICON TOOLTIP + MAGNETIC SHIMMER BOOK NOW CTA
+   5. RIGHT SECTION – CIRCULAR GLASS PHONE BUTTON & MINT-GREEN BOOK NOW CTA
    ========================================================================== */
 .nav-actions {
   display: flex;
@@ -485,18 +416,20 @@
   justify-content: center;
   width: 38px;
   height: 38px;
-  border-radius: 9999px;
-  background: rgba(255, 255, 255, 0.82);
-  border: 1px solid rgba(108, 104, 221, 0.2);
-  color: var(--nav-accent-purple-dark);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.52);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.78);
+  color: var(--nav-text);
   text-decoration: none;
-  transition: transform 220ms var(--nav-ease), background-color 220ms ease, color 220ms ease;
+  transition: transform 220ms var(--nav-ease), background-color 200ms ease, color 200ms ease;
 }
 
 .call-icon-btn:hover {
-  transform: translateY(-1px) scale(1.05);
-  background: var(--nav-accent-purple);
-  color: #ffffff;
+  transform: translateY(-1px);
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--nav-accent-purple-dark);
 }
 
 .call-icon-btn:focus-visible {
@@ -510,7 +443,7 @@
   right: 0;
   padding: 6px 10px;
   border-radius: 10px;
-  background: #0f172a;
+  background: var(--nav-text);
   color: #ffffff;
   font-size: 0.74rem;
   font-weight: 600;
@@ -519,7 +452,7 @@
   pointer-events: none;
   transform: translate3d(0, 4px, 0);
   transition: opacity 180ms ease, transform 180ms var(--nav-ease);
-  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.22);
+  box-shadow: 0 8px 20px rgba(20, 23, 56, 0.2);
 }
 
 .call-btn-wrap:hover .call-tooltip,
@@ -528,53 +461,22 @@
   transform: translate3d(0, 0, 0);
 }
 
-/* Magnetic Book Now CTA with Shimmer Sweep & Glow Pulse Ring */
-.nav-cta-wrap {
-  position: relative;
-  display: inline-flex;
-}
-
-.nav-cta-wrap::before {
-  content: "";
-  position: absolute;
-  inset: -2px;
-  border-radius: 9999px;
-  background: rgba(34, 197, 94, 0.38);
-  z-index: -1;
-  animation: ctaPulseRing 2.6s ease-out infinite;
-}
-
 .nav-cta {
-  position: relative;
-  overflow: hidden;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 6px;
   padding: 9px 18px;
-  border-radius: 9999px;
-  font-size: 0.86rem;
+  border-radius: 999px;
+  font-size: 0.875rem;
   font-weight: 700;
   color: #ffffff;
   text-decoration: none;
   white-space: nowrap;
-  background: linear-gradient(135deg, var(--nav-accent-green) 0%, var(--nav-accent-green-dark) 100%);
-  box-shadow: 0 8px 20px -4px rgba(34, 197, 94, 0.5);
-  transition: transform 180ms var(--nav-ease), box-shadow 220ms ease, filter 220ms ease;
+  background: linear-gradient(135deg, var(--nav-accent-mint) 0%, var(--nav-accent-green) 55%, var(--nav-accent-green-dark) 100%);
+  box-shadow: 0 6px 18px -4px rgba(34, 197, 94, 0.38);
+  transition: transform 240ms var(--nav-ease), box-shadow 240ms ease, filter 240ms ease;
   will-change: transform;
-}
-
-.nav-cta::after {
-  content: "";
-  position: absolute;
-  top: -30%;
-  left: -60%;
-  width: 45%;
-  height: 160%;
-  background: linear-gradient(110deg, transparent, rgba(255, 255, 255, 0.55), transparent);
-  transform: skewX(-20deg);
-  animation: ctaShimmer 4s var(--nav-ease) infinite;
-  pointer-events: none;
 }
 
 .nav-cta:focus-visible {
@@ -587,32 +489,17 @@
 }
 
 .nav-cta:hover {
-  box-shadow: 0 12px 26px -4px rgba(34, 197, 94, 0.62);
-  filter: brightness(1.04);
+  transform: translate3d(0, -2px, 0);
+  box-shadow: 0 10px 26px -4px rgba(34, 197, 94, 0.55);
+  filter: brightness(1.03);
 }
 
 .nav-cta:hover .nav-cta-arrow {
-  transform: translate3d(4px, 0, 0);
-}
-
-@keyframes ctaPulseRing {
-  0% {
-    transform: scale(0.96);
-    opacity: 0.65;
-  }
-  70%, 100% {
-    transform: scale(1.16);
-    opacity: 0;
-  }
-}
-
-@keyframes ctaShimmer {
-  0% { transform: translate3d(0, 0, 0) skewX(-20deg); }
-  35%, 100% { transform: translate3d(380%, 0, 0) skewX(-20deg); }
+  transform: translate3d(3px, 0, 0);
 }
 
 /* ==========================================================================
-   7. MOBILE COMPACT PILL (< 1024px) + MORPHING HAMBURGER + GLASS OVERLAY
+   6. MOBILE COMPACT GLASS BAR (< 1024px) & GLASS DRAWER OVERLAY
    ========================================================================== */
 .mobile-controls {
   display: none;
@@ -620,17 +507,19 @@
   gap: 8px;
 }
 
-.mobile-book-icon {
+.mobile-book-pill {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  width: 38px;
-  height: 38px;
-  border-radius: 9999px;
-  background: linear-gradient(135deg, var(--nav-accent-green), var(--nav-accent-green-dark));
+  gap: 5px;
+  padding: 7px 13px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  background: linear-gradient(135deg, var(--nav-accent-mint), var(--nav-accent-green), var(--nav-accent-green-dark));
   color: #ffffff;
   text-decoration: none;
-  box-shadow: 0 4px 12px rgba(34, 197, 94, 0.4);
+  box-shadow: 0 4px 12px rgba(34, 197, 94, 0.35);
+  white-space: nowrap;
 }
 
 .hamburger {
@@ -641,9 +530,11 @@
   gap: 4.5px;
   width: 40px;
   height: 40px;
-  border-radius: 9999px;
-  background: rgba(255, 255, 255, 0.82);
-  border: 1px solid rgba(108, 104, 221, 0.18);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.58);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.78);
   cursor: pointer;
 }
 
@@ -655,9 +546,9 @@
 .ham-line {
   width: 18px;
   height: 2px;
-  border-radius: 9999px;
-  background: #1e293b;
-  transition: transform 280ms var(--nav-ease), opacity 200ms ease;
+  border-radius: 999px;
+  background: var(--nav-text);
+  transition: transform 260ms var(--nav-ease), opacity 180ms ease;
 }
 
 .hamburger.active .ham-line:nth-child(1) {
@@ -673,12 +564,23 @@
   transform: translateY(-6.5px) rotate(-45deg);
 }
 
-/* Full-screen Glass Overlay */
 .mobile-overlay {
   display: none;
 }
 
 @media (max-width: 1023px) {
+  .navbar {
+    height: 58px;
+  }
+
+  .logo-pill {
+    padding: 5px 12px;
+  }
+
+  .logo-image {
+    height: 26px;
+  }
+
   .nav-center,
   .nav-actions {
     display: none;
@@ -694,16 +596,20 @@
     z-index: 1990;
     display: flex;
     flex-direction: column;
-    padding: 92px 18px 20px;
-    background: rgba(244, 242, 255, 0.94);
-    backdrop-filter: blur(22px);
-    -webkit-backdrop-filter: blur(22px);
+    padding: 88px 18px 22px;
+    background: linear-gradient(
+      160deg,
+      rgba(255, 255, 255, 0.86) 0%,
+      rgba(240, 238, 255, 0.9) 100%
+    );
+    backdrop-filter: blur(24px) saturate(180%);
+    -webkit-backdrop-filter: blur(24px) saturate(180%);
     opacity: 0;
     pointer-events: none;
-    transform: translate3d(0, 16px, 0);
+    transform: translate3d(0, 14px, 0);
     transition:
-      opacity 280ms var(--nav-ease),
-      transform 320ms var(--nav-ease);
+      opacity 260ms var(--nav-ease),
+      transform 280ms var(--nav-ease);
     overflow-y: auto;
   }
 
@@ -725,10 +631,10 @@
 
   .mobile-nav-item {
     opacity: 0;
-    transform: translate3d(0, 14px, 0);
+    transform: translate3d(0, 12px, 0);
     transition:
-      opacity 320ms var(--nav-ease) var(--stagger, 0ms),
-      transform 320ms var(--nav-ease) var(--stagger, 0ms);
+      opacity 280ms var(--nav-ease) var(--stagger, 0ms),
+      transform 280ms var(--nav-ease) var(--stagger, 0ms);
   }
 
   .mobile-overlay.open .mobile-nav-item {
@@ -739,15 +645,16 @@
   .mobile-link,
   .mobile-accordion-btn {
     width: 100%;
+    min-height: 50px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 14px 16px;
-    border-radius: 16px;
-    background: rgba(255, 255, 255, 0.78);
-    border: 1px solid rgba(255, 255, 255, 0.9);
-    color: #0f172a;
-    font-size: 1.05rem;
+    padding: 13px 16px;
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.68);
+    border: 1px solid rgba(255, 255, 255, 0.88);
+    color: var(--nav-text);
+    font-size: 1rem;
     font-weight: 700;
     text-decoration: none;
     cursor: pointer;
@@ -770,11 +677,13 @@
     display: flex;
     align-items: center;
     gap: 10px;
-    padding: 10px 12px;
-    border-radius: 12px;
-    background: rgba(255, 255, 255, 0.65);
+    min-height: 44px;
+    padding: 10px 14px;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.62);
+    border: 1px solid rgba(255, 255, 255, 0.75);
     text-decoration: none;
-    color: #1e293b;
+    color: var(--nav-text);
     font-size: 0.9rem;
     font-weight: 600;
   }
@@ -788,31 +697,44 @@
     gap: 10px;
   }
 
+  .mobile-sticky-call {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 52px;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.85);
+    border: 1px solid rgba(108, 104, 221, 0.2);
+    color: var(--nav-text);
+    flex-shrink: 0;
+  }
+
   .mobile-sticky-cta {
     flex: 1;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 8px;
-    padding: 14px 20px;
+    min-height: 52px;
+    padding: 13px 20px;
     border-radius: 16px;
     font-size: 1rem;
     font-weight: 700;
     color: #ffffff;
     text-decoration: none;
-    background: linear-gradient(135deg, var(--nav-accent-green), var(--nav-accent-green-dark));
-    box-shadow: 0 10px 24px -6px rgba(34, 197, 94, 0.5);
+    background: linear-gradient(135deg, var(--nav-accent-mint), var(--nav-accent-green), var(--nav-accent-green-dark));
+    box-shadow: 0 10px 24px -6px rgba(34, 197, 94, 0.45);
   }
 }
 
 /* ==========================================================================
-   8. PREFERS-REDUCED-MOTION
+   7. PREFERS-REDUCED-MOTION
    ========================================================================== */
 @media (prefers-reduced-motion: reduce) {
   .navbar-wrapper,
   .navbar,
   .logo-pill,
-  .logo-image,
   .magic-pill,
   .nav-link,
   .nav-icon,
@@ -828,11 +750,6 @@
   .mobile-overlay,
   .mobile-nav-item {
     transition: none !important;
-    animation: none !important;
-  }
-
-  .nav-cta::after,
-  .nav-cta-wrap::before {
     animation: none !important;
   }
 }

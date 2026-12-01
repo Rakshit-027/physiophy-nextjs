@@ -141,44 +141,68 @@ const Docinfo = () => {
           </div>
         </div>
 
-        {/* Desktop Grid (unchanged) */}
-        <div className="docinfo-cards-container hidden md:flex">
-          {doctors.map((doctor, index) => (
-            <div
+        {/* Desktop & Tablet Centered Flex Grid: 2 cols on tablet, 3 cols on desktop, centered last row */}
+        <div className="hidden md:flex md:flex-wrap md:justify-center md:items-stretch gap-7 max-w-6xl mx-auto px-4 lg:px-6">
+          {doctors.map((doctor) => (
+            <article
               key={doctor.id}
-              className="docinfo-card card"
-              data-reveal="up"
-              style={revealDelay(Math.min(index, 5) * 70)}
+              className="docinfo-card group relative flex flex-col justify-between w-[calc(50%-14px)] lg:w-[calc(33.333%-19px)] rounded-[22px] bg-gradient-to-b from-white/95 to-[#f8f7ff]/92 backdrop-blur-sm border border-[#dcdaff]/85 shadow-[0_12px_32px_-10px_rgba(108,104,221,0.14)] hover:-translate-y-1.5 hover:shadow-[0_22px_45px_-12px_rgba(108,104,221,0.24)] hover:border-[#6c68dd]/45 transition-all duration-300 motion-reduce:transition-none motion-reduce:hover:translate-y-0 overflow-hidden"
             >
-              <div className="blob" />
-              <div className="bg" />
-              <div className="card-content">
-                <div className="docinfo-image-wrapper">
-                  <div className="docinfo-image-container">
+              {/* Subtle top brand accent bar */}
+              <div className="h-1.5 w-full bg-gradient-to-r from-[#6c68dd] via-[#8b5cf6] to-[#22c55e] shrink-0" />
+
+              <div className="p-7 pt-8 flex-1 flex flex-col items-center text-center">
+                {/* 1. Doctor Photograph with subtle lavender/mint ring */}
+                <div className="relative w-36 h-36 rounded-full p-[3px] bg-gradient-to-br from-[#6c68dd]/75 via-[#8b5cf6]/50 to-[#22c55e]/75 shadow-sm mb-5 shrink-0">
+                  <div className="w-full h-full rounded-full overflow-hidden bg-white">
                     <Image
                       src={doctor.image}
                       alt={doctor.name}
                       width={300}
                       height={300}
-                      className="docinfo-image"
+                      className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
                     />
-                    <div className="docinfo-image-overlay"></div>
                   </div>
                 </div>
-                <div className="docinfo-content">
-                  <h4 className="docinfo-doctor-name">{doctor.name}</h4>
-                  <p className="docinfo-doctor-role-1">{doctor.roleone}</p>
-                  <p className="docinfo-doctor-role-2">{doctor.roletwo}</p>
-                  <p className="docinfo-doctor-role">{doctor.rolethree}</p>
-                  <Link href={`/Doctors/${doctor.slug}`} className="docinfo-view-more">
-                    <span>VIEW MORE</span>
-                    <svg className="docinfo-arrow" viewBox="0 0 24 24">
-                      <path d="M13.025 1l-2.847 2.828 6.176 6.176h-16.354v3.992h16.354l-6.176 6.176 2.847 2.828 10.975-11z" />
-                    </svg>
-                  </Link>
-                </div>
+
+                {/* 2. Doctor Full Name */}
+                <h3 className="text-lg font-extrabold text-[#141738] tracking-tight mb-2">
+                  {doctor.name}
+                </h3>
+
+                {/* 3. Professional Designation Badge */}
+                <span className="inline-block text-[11px] font-bold uppercase tracking-wider px-3.5 py-1 rounded-full bg-[#f0f0ff] text-[#5550cc] border border-[#dcdaff] mb-2.5">
+                  {doctor.roleone}
+                </span>
+
+                {/* 4. Specialization */}
+                <p className="text-xs font-semibold text-slate-600 leading-relaxed mb-1">
+                  {doctor.roletwo}
+                </p>
+
+                {/* 5. PhysioPhy Affiliation */}
+                <p className="text-[11px] font-bold tracking-widest text-emerald-600 uppercase">
+                  {doctor.rolethree}
+                </p>
               </div>
-            </div>
+
+              {/* 6. View More Pill Button */}
+              <div className="px-7 pb-7 pt-2">
+                <Link
+                  href={`/Doctors/${doctor.slug}`}
+                  className="w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider text-white bg-gradient-to-r from-[#6c68dd] to-[#5550cc] hover:from-[#5550cc] hover:to-[#22c55e] shadow-sm hover:shadow-md transition-all duration-300 group/btn"
+                >
+                  <span>View More</span>
+                  <svg
+                    className="w-3.5 h-3.5 fill-current transition-transform duration-200 group-hover/btn:translate-x-1"
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                  >
+                    <path d="M13.025 1l-2.847 2.828 6.176 6.176h-16.354v3.992h16.354l-6.176 6.176 2.847 2.828 10.975-11z" />
+                  </svg>
+                </Link>
+              </div>
+            </article>
           ))}
         </div>
 
@@ -221,25 +245,25 @@ const Docinfo = () => {
 
                     <div className="p-6 pt-7 flex flex-col items-center text-center">
                       {/* Portrait with brand ring */}
-                      <div className="relative w-36 h-36 rounded-full p-1 bg-gradient-to-br from-[#6c68dd] to-[#22c55e] shadow-md mb-4">
+                      <div className="relative w-36 h-36 rounded-full p-[3px] bg-gradient-to-br from-[#6c68dd]/75 via-[#8b5cf6]/50 to-[#22c55e]/75 shadow-sm mb-4">
                         <div className="w-full h-full rounded-full overflow-hidden bg-white">
                           <Image
                             src={doctor.image}
                             alt={doctor.name}
                             width={300}
                             height={300}
-                            className="w-full h-full object-cover"
+                            className="w-full h-full object-cover object-top"
                           />
                         </div>
                       </div>
 
-                      <h4 className="text-lg font-extrabold text-gray-900 tracking-tight mb-1">
+                      <h3 className="text-lg font-extrabold text-[#141738] tracking-tight mb-1.5">
                         {doctor.name}
-                      </h4>
-                      <span className="inline-block text-[11px] font-bold uppercase tracking-wider px-3 py-0.5 rounded-full bg-[#f0f0ff] text-[#6c68dd] border border-[#dcdaff] mb-2">
+                      </h3>
+                      <span className="inline-block text-[11px] font-bold uppercase tracking-wider px-3 py-0.5 rounded-full bg-[#f0f0ff] text-[#5550cc] border border-[#dcdaff] mb-2">
                         {doctor.roleone}
                       </span>
-                      <p className="text-xs font-semibold text-gray-600 mb-0.5">
+                      <p className="text-xs font-semibold text-slate-600 mb-0.5">
                         {doctor.roletwo}
                       </p>
                       <p className="text-[11px] font-bold tracking-widest text-emerald-600 uppercase mb-5">
@@ -250,8 +274,8 @@ const Docinfo = () => {
                         href={`/Doctors/${doctor.slug}`}
                         className="w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider text-white bg-gradient-to-r from-[#6c68dd] to-[#5550cc] shadow-sm active:scale-95 transition-transform"
                       >
-                        <span>View Profile</span>
-                        <svg className="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
+                        <span>View More</span>
+                        <svg className="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
                           <path d="M13.025 1l-2.847 2.828 6.176 6.176h-16.354v3.992h16.354l-6.176 6.176 2.847 2.828 10.975-11z" />
                         </svg>
                       </Link>

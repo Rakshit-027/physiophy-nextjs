@@ -53,7 +53,7 @@ const SPECIALITIES_MENU: MegaItem[] = [
   {
     title: "Orthopaedic Rehab",
     desc: "Joint pain, arthritis & post-op care",
-    href: "/specialities/orthopaedic-rehab",
+    href: "/specialities/ortho-rehab",
     accent: "#0284c7",
     icon: Bone,
   },
@@ -67,14 +67,14 @@ const SPECIALITIES_MENU: MegaItem[] = [
   {
     title: "Women's Health",
     desc: "Antenatal, postnatal & pelvic wellness",
-    href: "/specialities/womens-health",
+    href: "/specialities/womens-health-care",
     accent: "#e11d48",
     icon: HeartPulse,
   },
   {
     title: "Sports Injury Rehab",
     desc: "ACL, ligament & return-to-sport care",
-    href: "/specialities/sports-injury",
+    href: "/sports-physiotherapy-nagpur",
     accent: "#0284c7",
     icon: Trophy,
   },
@@ -159,9 +159,6 @@ export default function Navbar() {
     visible: false,
   });
 
-  // Magnetic Book Now offset
-  const [ctaOffset, setCtaOffset] = useState({ x: 0, y: 0 });
-
   // Update activeKey on route change
   useEffect(() => {
     if (pathname === "/physiophy-app") setActiveKey("app");
@@ -170,7 +167,7 @@ export default function Navbar() {
     else setActiveKey("home");
   }, [pathname]);
 
-  // Scroll listener: opacity/shrink at 40px, hide on down / show on up, progress bar, scroll-spy
+  // Scroll listener: glass opacity past 40px, progress bar, scroll-spy
   useEffect(() => {
     const handleScroll = () => {
       const y = window.scrollY;
@@ -263,16 +260,6 @@ export default function Navbar() {
   const handleMegaLeave = () => {
     closeTimer.current = setTimeout(() => setOpenMega(null), 130);
   };
-
-  // Magnetic Book Now hover
-  const handleCtaMove = (e: React.MouseEvent<HTMLAnchorElement>) => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    const dx = ((e.clientX - rect.left) / rect.width - 0.5) * 8;
-    const dy = ((e.clientY - rect.top) / rect.height - 0.5) * 6;
-    setCtaOffset({ x: dx, y: dy });
-  };
-
-  const resetCta = () => setCtaOffset({ x: 0, y: 0 });
 
   const closeAll = () => {
     setOpenMega(null);
@@ -545,11 +532,6 @@ export default function Navbar() {
                     href="#bookappoitment"
                     className="nav-cta"
                     onClick={closeAll}
-                    onMouseMove={handleCtaMove}
-                    onMouseLeave={resetCta}
-                    style={{
-                      transform: `translate3d(${ctaOffset.x}px, ${ctaOffset.y}px, 0)`,
-                    }}
                   >
                     <span>Book Now</span>
                     <ArrowRight className="nav-cta-arrow" size={15} />
@@ -559,11 +541,6 @@ export default function Navbar() {
                     href="/pages/appointment"
                     className="nav-cta"
                     onClick={closeAll}
-                    onMouseMove={handleCtaMove}
-                    onMouseLeave={resetCta}
-                    style={{
-                      transform: `translate3d(${ctaOffset.x}px, ${ctaOffset.y}px, 0)`,
-                    }}
                   >
                     <span>Book Now</span>
                     <ArrowRight className="nav-cta-arrow" size={15} />
@@ -577,20 +554,22 @@ export default function Navbar() {
               {isHomePage ? (
                 <a
                   href="#bookappoitment"
-                  className="mobile-book-icon"
+                  className="mobile-book-pill"
                   aria-label="Book Appointment"
                   onClick={closeAll}
                 >
-                  <Calendar size={17} />
+                  <Calendar size={14} />
+                  <span>Book</span>
                 </a>
               ) : (
                 <Link
                   href="/pages/appointment"
-                  className="mobile-book-icon"
+                  className="mobile-book-pill"
                   aria-label="Book Appointment"
                   onClick={closeAll}
                 >
-                  <Calendar size={17} />
+                  <Calendar size={14} />
+                  <span>Book</span>
                 </Link>
               )}
 
@@ -732,8 +711,15 @@ export default function Navbar() {
           </li>
         </ul>
 
-        {/* Sticky Bottom Book Now CTA */}
+        {/* Sticky Bottom Book Now CTA & Call Button */}
         <div className="mobile-sticky-footer">
+          <a
+            href="tel:+919970127614"
+            className="mobile-sticky-call"
+            aria-label="Call PhysioPhy at +91 99701 27614"
+          >
+            <Phone size={18} />
+          </a>
           {isHomePage ? (
             <a href="#bookappoitment" className="mobile-sticky-cta" onClick={closeAll}>
               <Calendar size={18} />

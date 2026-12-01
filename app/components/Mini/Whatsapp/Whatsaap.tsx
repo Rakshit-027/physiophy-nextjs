@@ -12,7 +12,7 @@ export default function Whatsapp() {
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Chat with PhysioPhy on WhatsApp"
-      className="group inline-flex items-center justify-center h-13 w-13 sm:h-14 sm:w-14 md:hover:w-36 rounded-full bg-gradient-to-br from-[#22c55e] to-[#16a34a] text-white shadow-lg shadow-emerald-500/35 hover:shadow-xl hover:shadow-emerald-500/45 border border-white/40 transition-all duration-300 overflow-hidden"
+      className="group relative inline-flex items-center justify-center h-[52px] w-[52px] sm:h-14 sm:w-14 md:hover:w-36 rounded-full bg-gradient-to-br from-[#22c55e] to-[#16a34a] text-white shadow-lg shadow-emerald-500/35 hover:shadow-xl hover:shadow-emerald-500/45 border border-white/40 md:transition-all md:duration-300 overflow-hidden"
     >
       <svg
         viewBox="0 0 16 16"
