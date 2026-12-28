@@ -54,6 +54,16 @@ const nextConfig = {
         destination: '/',
         permanent: true,
       },
+      {
+        source: '/her-health',
+        destination: '/herr-health',
+        permanent: true,
+      },
+      {
+        source: '/her-health/:slug*',
+        destination: '/herr-health/:slug*',
+        permanent: true,
+      },
     ]
   },
 };

@@ -961,8 +961,7 @@ export const verticalBrandsData: VerticalBrandItem[] = [
     category: "Women's Health & Rehabilitation",
     summary:
       "A dedicated clinical vertical engineered around women's health needs, prenatal and postpartum wellness, and pelvic floor care.",
-    image:
-      "https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=800&q=80",
+    image: "/her-health/post-pregnancy-postpartum-recovery.jpg",
     tags: ["Pregnancy", "PCOS", "Menopause", "Pelvic Health"],
     icon: Heart,
     theme: {
@@ -1006,8 +1005,7 @@ export const verticalBrandsData: VerticalBrandItem[] = [
     category: "Active Ageing & Independence",
     summary:
       "Dedicated geriatric and functional mobility care designed to help older adults move pain-free, preserve balance, and live independently.",
-    image:
-      "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=800&q=80",
+    image: "/her-health/womens-fitness-active-ageing.jpg",
     tags: ["Strength", "Balance", "Mobility", "Healthy Ageing"],
     icon: Users,
     theme: {

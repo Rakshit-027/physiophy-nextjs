@@ -23,6 +23,7 @@ import {
 } from "./careData";
 import { VerticalBrandItem, ClinicalSpecialityItem } from "./types";
 import IntegratedRehabTech from "./IntegratedRehabTech";
+import VerticalBrandsEditorial from "./VerticalBrandsEditorial";
 
 /* ============================================================
    ANIMATION VARIANTS
@@ -365,124 +366,9 @@ export default function SolutionsShowcase() {
         </section>
 
         {/* ============================================================
-            SECTION 3: VERTICAL BRANDS
+            SECTION 3: VERTICAL BRANDS (Editorial Asymmetric Showcase)
             ============================================================ */}
-        <section id="vertical-brands" aria-labelledby="vertical-brands-heading">
-          <SectionHeader
-            id="vertical-brands-heading"
-            eyebrow="SPECIALISED VERTICAL BRANDS"
-            eyebrowClass="text-[#e11d48] bg-rose-50"
-            eyebrowBorder="border border-rose-200"
-            title="Our Specialised Vertical Brands"
-            subtitle="Dedicated, specialized clinical programs created to deliver tailored physiotherapy care for every life stage."
-            gradient="from-rose-500 to-sky-500"
-          />
-
-          <motion.div
-            className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-10"
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, margin: "-60px" }}
-            variants={staggerContainer}
-          >
-            {verticalBrandsData.map((brand, idx) => {
-              const Icon = brand.icon;
-              return (
-                <motion.div
-                  key={brand.id}
-                  variants={fadeUp}
-                  custom={idx}
-                  whileHover={prefersReduced ? undefined : { y: -8 }}
-                  transition={{ type: "spring", stiffness: 280, damping: 22 }}
-                  className="bg-white/90 backdrop-blur-md rounded-3xl border border-[#dcdaff]/80 shadow-md hover:shadow-2xl transition-shadow duration-300 flex flex-col justify-between overflow-hidden group"
-                >
-                  <div>
-                    <div className="relative h-64 sm:h-72 w-full overflow-hidden bg-gray-100">
-                      <Image
-                        src={brand.image}
-                        alt={`${brand.brandName} ${brand.byline}`}
-                        fill
-                        sizes="(max-width: 1024px) 100vw, 50vw"
-                        className="object-cover transition-transform duration-700 group-hover:scale-110"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent" />
-
-                      <motion.div
-                        className="absolute top-4 left-4"
-                        initial={{ opacity: 0, y: -10 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ delay: 0.2 }}
-                      >
-                        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-white/95 text-gray-900 shadow-sm backdrop-blur-xs">
-                          <Icon className="w-3.5 h-3.5 text-[#6c68dd]" />
-                          {brand.category}
-                        </span>
-                      </motion.div>
-
-                      <div className="absolute bottom-5 left-5 right-5 text-white">
-                        <div className="flex items-baseline gap-2">
-                          <span className="text-2xl sm:text-3xl font-black tracking-tight drop-shadow-sm">
-                            {brand.brandName}
-                          </span>
-                          <span className="text-xs sm:text-sm font-semibold text-rose-200">
-                            {brand.byline}
-                          </span>
-                        </div>
-                        <p className="text-xs sm:text-sm text-gray-200 mt-1">
-                          {brand.category}
-                        </p>
-                      </div>
-                    </div>
-
-                    <div className="p-6 sm:p-8">
-                      <div className="flex flex-wrap gap-2 mb-4">
-                        {brand.tags.map((tag, i) => (
-                          <motion.span
-                            key={i}
-                            initial={{ opacity: 0, scale: 0.85 }}
-                            whileInView={{ opacity: 1, scale: 1 }}
-                            viewport={{ once: true }}
-                            transition={{ delay: 0.15 + i * 0.06 }}
-                            className={`px-3 py-1 rounded-full text-xs font-semibold border ${brand.theme.badgeBg} ${brand.theme.badgeText} ${brand.theme.badgeBorder}`}
-                          >
-                            {tag}
-                          </motion.span>
-                        ))}
-                      </div>
-                      <p className="text-sm sm:text-base text-gray-600 leading-relaxed mb-2">
-                        {brand.summary}
-                      </p>
-                    </div>
-                  </div>
-
-                  <div className="p-6 sm:p-8 pt-0 sm:pt-0">
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-4 border-t border-gray-100">
-                      <motion.button
-                        type="button"
-                        onClick={() => setSelectedBrand(brand)}
-                        whileHover={{ scale: 1.03 }}
-                        whileTap={{ scale: 0.97 }}
-                        className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-2xl text-sm font-bold text-gray-800 bg-[#f0f0ff] hover:bg-[#dcdaff]/70 border border-[#dcdaff] transition-colors duration-200 focus:outline-hidden focus:ring-2 focus:ring-[#6c68dd]"
-                      >
-                        <span>Explore More</span>
-                        <ChevronRight className="w-4 h-4 text-[#6c68dd]" />
-                      </motion.button>
-
-                      <Link
-                        href={brand.bookHref}
-                        className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-2xl text-sm font-bold text-white bg-gradient-to-r from-[#22c55e] to-[#16a34a] hover:from-[#16a34a] hover:to-[#15803d] transition-all duration-200 shadow-sm hover:shadow-md focus:outline-hidden focus:ring-2 focus:ring-[#22c55e]"
-                      >
-                        <Calendar className="w-4 h-4" />
-                        <span>Book Consultation</span>
-                      </Link>
-                    </div>
-                  </div>
-                </motion.div>
-              );
-            })}
-          </motion.div>
-        </section>
+        <VerticalBrandsEditorial />
       </div>
 
       {/* ============================================================

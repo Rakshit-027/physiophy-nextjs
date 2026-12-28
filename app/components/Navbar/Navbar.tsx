@@ -123,6 +123,20 @@ const SERVICES_MENU: MegaItem[] = [
     accent: "#22c55e",
     icon: Smartphone,
   },
+  {
+    title: "Herr Health",
+    desc: "Women's hormonal, pregnancy & pelvic care",
+    href: "/herr-health",
+    accent: "#144a35",
+    icon: HeartPulse,
+  },
+  {
+    title: "AgeWell 50+",
+    desc: "Senior strength, balance & active ageing",
+    href: "/agewell-50",
+    accent: "#144a35",
+    icon: Activity,
+  },
 ];
 
 type NavKey =

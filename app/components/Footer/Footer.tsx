@@ -397,13 +397,15 @@ const Footer = () => {
       </div>
 
       <div className="footer-bottom">
-        <p>© {new Date().getFullYear()} PhysioPhy. All rights reserved.</p>
-        <div className="footer-bottom-links">
-          <Link href="/cancellation-refund">Cancellation & Refund</Link>
-          <Link href="/privacy-policy">Privacy Policy</Link>
-          <Link href="/terms-conditions">Terms & Conditions</Link>
-          <Link href="/shipping-policy">Shipping Policy</Link>
-          <Link href="/account-deletion">Account Data Deletion</Link>
+        <div className="footer-bottom-inner">
+          <p>© {new Date().getFullYear()} PhysioPhy. All rights reserved.</p>
+          <div className="footer-bottom-links">
+            <Link href="/cancellation-refund">Cancellation & Refund</Link>
+            <Link href="/privacy-policy">Privacy Policy</Link>
+            <Link href="/terms-conditions">Terms & Conditions</Link>
+            <Link href="/shipping-policy">Shipping Policy</Link>
+            <Link href="/account-deletion">Account Data Deletion</Link>
+          </div>
         </div>
       </div>
     </footer>

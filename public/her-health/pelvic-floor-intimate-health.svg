@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" role="img" aria-label="Minimalist botanical illustration representing pelvic floor and intimate health">
+  <rect width="800" height="800" fill="#faf5f1"/>
+
+  <!-- Soft organic pastel shapes inspired by editorial botanical wellness art -->
+  <path d="M188 260 C138 355 154 535 268 625 C382 715 552 678 606 540 C658 408 585 265 445 205 C325 154 238 165 188 260 Z" fill="#f3cfd0" fill-opacity="0.72"/>
+  <path d="M405 142 C480 98 612 130 638 225 C664 320 572 396 475 362 C382 330 330 186 405 142 Z" fill="#f6d8bf" fill-opacity="0.78"/>
+  <path d="M598 430 C642 398 708 424 705 496 C702 562 636 604 585 574 C538 546 554 462 598 430 Z" fill="#e9bfb5" fill-opacity="0.58"/>
+  <ellipse cx="268" cy="568" rx="108" ry="86" fill="#dce5dc" fill-opacity="0.48"/>
+
+  <!-- Graceful minimalist line-art silhouette curves -->
+  <g fill="none" stroke="#8a8177" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" opacity="0.82">
+    <path d="M196 105 C215 245 205 335 162 435 C124 522 146 618 205 705"/>
+    <path d="M604 105 C585 245 595 335 638 435 C676 522 654 618 595 705"/>
+  </g>
+
+  <!-- Central minimalist botanical stem and leaves -->
+  <g fill="none" stroke="#756d64" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M400 220 C395 360 398 505 404 655"/>
+    <!-- Left leaves -->
+    <path d="M398 565 C355 545 318 510 302 465 C342 480 378 512 398 565 Z" fill="#f3cfd0" fill-opacity="0.35"/>
+    <path d="M397 492 C350 470 308 432 292 382 C336 398 375 434 397 492 Z" fill="#f6d8bf" fill-opacity="0.35"/>
+    <path d="M397 416 C354 395 320 356 310 310 C348 326 380 362 397 416 Z" fill="#dce5dc" fill-opacity="0.4"/>
+    <path d="M398 340 C366 318 344 282 340 246 C368 264 388 298 398 340 Z" fill="#f3cfd0" fill-opacity="0.3"/>
+    <!-- Right leaves -->
+    <path d="M401 560 C446 538 486 502 504 456 C462 472 424 506 401 560 Z" fill="#dce5dc" fill-opacity="0.4"/>
+    <path d="M399 484 C446 462 488 422 504 374 C462 390 422 426 399 484 Z" fill="#f3cfd0" fill-opacity="0.35"/>
+    <path d="M399 408 C442 386 476 348 486 302 C448 318 416 354 399 408 Z" fill="#f6d8bf" fill-opacity="0.35"/>
+    <path d="M399 332 C432 310 456 274 460 238 C432 256 410 290 399 332 Z" fill="#dce5dc" fill-opacity="0.35"/>
+    <!-- Top bud -->
+    <path d="M400 220 C384 188 386 154 400 132 C414 154 416 188 400 220 Z" fill="#f3cfd0" fill-opacity="0.4"/>
+  </g>
+</svg>
