@@ -1,5 +1,7 @@
 import { MetadataRoute } from 'next';
 import { clinicalSpecialitiesData } from './components/SolutionsShowcase/careData';
+import { getHerHealthSlugs } from './herr-health/herHealthData';
+import { getAgeWellSlugs } from './agewell-50/ageWellData';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = 'https://www.physiophy.com';
@@ -184,11 +186,45 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.5,
   }));
 
+  // 7. Herr Health by PhysioPhy Vertical Brand Pages
+  const herrHealthPages: MetadataRoute.Sitemap = [
+    {
+      url: `${baseUrl}/herr-health`,
+      lastModified: now,
+      changeFrequency: 'weekly',
+      priority: 0.95,
+    },
+    ...getHerHealthSlugs().map((slug) => ({
+      url: `${baseUrl}/herr-health/${slug}`,
+      lastModified: now,
+      changeFrequency: 'weekly' as const,
+      priority: 0.85,
+    })),
+  ];
+
+  // 8. AgeWell 50+ Vertical Brand Pages
+  const ageWellPages: MetadataRoute.Sitemap = [
+    {
+      url: `${baseUrl}/agewell-50`,
+      lastModified: now,
+      changeFrequency: 'weekly',
+      priority: 0.95,
+    },
+    ...getAgeWellSlugs().map((slug) => ({
+      url: `${baseUrl}/agewell-50/${slug}`,
+      lastModified: now,
+      changeFrequency: 'weekly' as const,
+      priority: 0.85,
+    })),
+  ];
+
   return [
     ...corePages,
     ...landingPages,
     ...specialityPages,
     ...conditionPages,
+    ...herrHealthPages,
+    ...ageWellPages,
     ...doctorPages,
     ...policyPages,
   ];
