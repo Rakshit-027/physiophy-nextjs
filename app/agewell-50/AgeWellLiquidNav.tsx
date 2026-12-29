@@ -178,20 +178,20 @@ export default function AgeWellLiquidNav({
 
   return (
     <>
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-14 pt-10 border-t border-[#144a35]/15">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-14 pt-10 border-t border-[#E3DCC9]">
         <Link
           href={`/agewell-50/${prev.slug}`}
           onClick={(e) => triggerTransition(e, "prev", prev)}
-          className="group rounded-2xl bg-white/95 border border-[#e5dfd5] p-5 flex items-center gap-4 hover:border-[#144a35] hover:shadow-sm transition-all"
+          className="group rounded-2xl bg-white border border-[#E2D9C2] p-5 flex items-center gap-4 hover:border-[#294D3A] hover:shadow-sm transition-all"
         >
-          <div className="w-10 h-10 rounded-full bg-[#edf4f0] text-[#144a35] flex items-center justify-center shrink-0 group-hover:bg-[#144a35] group-hover:text-white transition-colors">
-            <ArrowLeft className="w-4 h-4" />
+          <div className="w-11 h-11 rounded-full bg-[#EBF1EB] text-[#294D3A] flex items-center justify-center shrink-0 group-hover:bg-[#294D3A] group-hover:text-[#FAF7F0] transition-colors">
+            <ArrowLeft className="w-4.5 h-4.5" />
           </div>
           <div className="min-w-0">
-            <span className="block text-[11px] font-semibold uppercase tracking-wider text-[#6f7872]">
+            <span className="block text-[11px] font-semibold uppercase tracking-wider text-[#6A786D]">
               Previous · {prev.number}
             </span>
-            <span className="block font-serif text-lg font-semibold text-[#18221e] group-hover:text-[#144a35] transition-colors truncate">
+            <span className="font-lora block text-lg font-semibold text-[#294D3A] group-hover:text-[#718B72] transition-colors truncate">
               {prev.shortTitle}
             </span>
           </div>
@@ -199,10 +199,10 @@ export default function AgeWellLiquidNav({
 
         <Link
           href="/agewell-50"
-          className="group rounded-2xl bg-[#144a35] text-white p-5 flex flex-col items-center justify-center text-center hover:bg-[#0f3a29] transition-colors"
+          className="group rounded-2xl bg-[#294D3A] text-[#FAF7F0] p-5 flex flex-col items-center justify-center text-center hover:bg-[#1E3B2B] transition-colors"
         >
-          <LayoutGrid className="w-5 h-5 text-emerald-200 mb-1" />
-          <span className="font-serif text-lg font-semibold">
+          <LayoutGrid className="w-5 h-5 text-[#D6AE70] mb-1" />
+          <span className="font-lora text-lg font-semibold">
             All AgeWell 50+ Pillars
           </span>
         </Link>
@@ -210,18 +210,18 @@ export default function AgeWellLiquidNav({
         <Link
           href={`/agewell-50/${next.slug}`}
           onClick={(e) => triggerTransition(e, "next", next)}
-          className="group rounded-2xl bg-white/95 border border-[#e5dfd5] p-5 flex items-center justify-end gap-4 text-right hover:border-[#144a35] hover:shadow-sm transition-all"
+          className="group rounded-2xl bg-white border border-[#E2D9C2] p-5 flex items-center justify-end gap-4 text-right hover:border-[#294D3A] hover:shadow-sm transition-all"
         >
           <div className="min-w-0">
-            <span className="block text-[11px] font-semibold uppercase tracking-wider text-[#6f7872]">
+            <span className="block text-[11px] font-semibold uppercase tracking-wider text-[#6A786D]">
               Next · {next.number}
             </span>
-            <span className="block font-serif text-lg font-semibold text-[#18221e] group-hover:text-[#144a35] transition-colors truncate">
+            <span className="font-lora block text-lg font-semibold text-[#294D3A] group-hover:text-[#718B72] transition-colors truncate">
               {next.shortTitle}
             </span>
           </div>
-          <div className="w-10 h-10 rounded-full bg-[#edf4f0] text-[#144a35] flex items-center justify-center shrink-0 group-hover:bg-[#144a35] group-hover:text-white transition-colors">
-            <ArrowRight className="w-4 h-4" />
+          <div className="w-11 h-11 rounded-full bg-[#EBF1EB] text-[#294D3A] flex items-center justify-center shrink-0 group-hover:bg-[#294D3A] group-hover:text-[#FAF7F0] transition-colors">
+            <ArrowRight className="w-4.5 h-4.5" />
           </div>
         </Link>
       </div>
@@ -257,7 +257,7 @@ export default function AgeWellLiquidNav({
               ref={shadowPathRef}
               d=""
               fill="none"
-              stroke="#103023"
+              stroke="#1E3B2B"
               strokeOpacity="0"
               strokeWidth="0.038"
               filter={`url(#${blurId})`}
@@ -265,7 +265,7 @@ export default function AgeWellLiquidNav({
           </svg>
 
           <div
-            className="fixed inset-0 z-[1900] bg-[#dcd8ff] bg-[url('https://pub-a7f45f6876d940e886d6fcc8881a4610.r2.dev/background/bg7.jpg')] md:bg-fixed max-md:bg-[url('https://pub-a7f45f6876d940e886d6fcc8881a4610.r2.dev/background/mobile-bg.png')] max-md:bg-center bg-cover bg-top bg-no-repeat text-[#18221e] overflow-hidden will-change-[clip-path]"
+            className="fixed inset-0 z-[1900] bg-[#FAF7F0] text-[#303D35] overflow-hidden will-change-[clip-path]"
             style={{ clipPath: `url(#${clipId})` }}
             aria-live="polite"
             aria-label={`Switching to ${transition.target.title}`}
@@ -274,59 +274,59 @@ export default function AgeWellLiquidNav({
               ref={pageLayerRef}
               className="w-full h-full will-change-transform origin-center"
             >
-              <main className="w-full pt-24 sm:pt-28 pb-16 sm:pb-20">
+              <main className="w-full pt-28 sm:pt-32 pb-16 sm:pb-20">
                 <section className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
                   <nav
                     aria-label="Breadcrumb"
-                    className="flex items-center gap-1.5 text-xs sm:text-sm text-[#4f5954] mb-8 flex-wrap"
+                    className="flex items-center gap-1.5 text-sm text-[#546458] mb-8 flex-wrap"
                   >
                     <span className="inline-flex items-center gap-1">
-                      <Home className="w-3.5 h-3.5" />
+                      <Home className="w-4 h-4" />
                       <span>Home</span>
                     </span>
-                    <ChevronRight className="w-3.5 h-3.5 text-[#8c9490]" />
+                    <ChevronRight className="w-4 h-4 text-[#9AA69B]" />
                     <span>AgeWell 50+</span>
-                    <ChevronRight className="w-3.5 h-3.5 text-[#8c9490]" />
-                    <span className="text-[#144a35] font-medium">
+                    <ChevronRight className="w-4 h-4 text-[#9AA69B]" />
+                    <span className="text-[#294D3A] font-semibold">
                       {transition.target.shortTitle}
                     </span>
                   </nav>
 
                   <AgeWellCarousel category={transition.target} />
 
-                  <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-14 pt-10 border-t border-[#144a35]/15">
-                    <div className="rounded-2xl bg-white/95 border border-[#e5dfd5] p-5 flex items-center gap-4">
-                      <div className="w-10 h-10 rounded-full bg-[#edf4f0] text-[#144a35] flex items-center justify-center shrink-0">
-                        <ArrowLeft className="w-4 h-4" />
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-14 pt-10 border-t border-[#E3DCC9]">
+                    <div className="rounded-2xl bg-white border border-[#E2D9C2] p-5 flex items-center gap-4">
+                      <div className="w-11 h-11 rounded-full bg-[#EBF1EB] text-[#294D3A] flex items-center justify-center shrink-0">
+                        <ArrowLeft className="w-4.5 h-4.5" />
                       </div>
                       <div className="min-w-0">
-                        <span className="block text-[11px] font-semibold uppercase tracking-wider text-[#6f7872]">
+                        <span className="block text-[11px] font-semibold uppercase tracking-wider text-[#6A786D]">
                           Previous · {targetPrev.number}
                         </span>
-                        <span className="block font-serif text-lg font-semibold text-[#18221e] truncate">
+                        <span className="font-lora block text-lg font-semibold text-[#294D3A] truncate">
                           {targetPrev.shortTitle}
                         </span>
                       </div>
                     </div>
 
-                    <div className="rounded-2xl bg-[#144a35] text-white p-5 flex flex-col items-center justify-center text-center">
-                      <LayoutGrid className="w-5 h-5 text-emerald-200 mb-1" />
-                      <span className="font-serif text-lg font-semibold">
+                    <div className="rounded-2xl bg-[#294D3A] text-[#FAF7F0] p-5 flex flex-col items-center justify-center text-center">
+                      <LayoutGrid className="w-5 h-5 text-[#D6AE70] mb-1" />
+                      <span className="font-lora text-lg font-semibold">
                         All AgeWell 50+ Pillars
                       </span>
                     </div>
 
-                    <div className="rounded-2xl bg-white/95 border border-[#e5dfd5] p-5 flex items-center justify-end gap-4 text-right">
+                    <div className="rounded-2xl bg-white border border-[#E2D9C2] p-5 flex items-center justify-end gap-4 text-right">
                       <div className="min-w-0">
-                        <span className="block text-[11px] font-semibold uppercase tracking-wider text-[#6f7872]">
+                        <span className="block text-[11px] font-semibold uppercase tracking-wider text-[#6A786D]">
                           Next · {targetNext.number}
                         </span>
-                        <span className="block font-serif text-lg font-semibold text-[#18221e] truncate">
+                        <span className="font-lora block text-lg font-semibold text-[#294D3A] truncate">
                           {targetNext.shortTitle}
                         </span>
                       </div>
-                      <div className="w-10 h-10 rounded-full bg-[#edf4f0] text-[#144a35] flex items-center justify-center shrink-0">
-                        <ArrowRight className="w-4 h-4" />
+                      <div className="w-11 h-11 rounded-full bg-[#EBF1EB] text-[#294D3A] flex items-center justify-center shrink-0">
+                        <ArrowRight className="w-4.5 h-4.5" />
                       </div>
                     </div>
                   </div>
@@ -345,7 +345,7 @@ export default function AgeWellLiquidNav({
               ref={tintPathRef}
               d=""
               fill="none"
-              stroke="#144a35"
+              stroke="#294D3A"
               strokeOpacity="0"
               strokeWidth="0.022"
             />
@@ -353,7 +353,7 @@ export default function AgeWellLiquidNav({
               ref={glintSubRef}
               d=""
               fill="none"
-              stroke="#d7ede2"
+              stroke="#D6AE70"
               strokeOpacity="0"
               strokeWidth="0.006"
             />
@@ -361,7 +361,7 @@ export default function AgeWellLiquidNav({
               ref={glintMainRef}
               d=""
               fill="none"
-              stroke="#ffffff"
+              stroke="#FAF7F0"
               strokeOpacity="0"
               strokeWidth="0.0045"
             />

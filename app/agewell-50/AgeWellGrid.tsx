@@ -153,9 +153,9 @@ function AgeWellTiltCard({
         <div ref={shellRef} className="aw-tilt-shell relative will-change-transform">
           <Link
             href={`/agewell-50/${cat.slug}`}
-            className="group block focus:outline-none focus-visible:ring-2 focus-visible:ring-[#144a35] rounded-sm"
+            className="group block focus:outline-none focus-visible:ring-2 focus-visible:ring-[#294D3A] rounded-2xl"
           >
-            <div className="relative aspect-square w-full overflow-hidden bg-[#eae5dc] shadow-[0_10px_28px_-20px_rgba(20,74,53,0.28)] transition-shadow duration-500 group-hover:shadow-[0_28px_56px_-18px_rgba(20,74,53,0.46)]">
+            <div className="relative aspect-square w-full overflow-hidden rounded-2xl bg-[#EDE7D9] border border-[#E2D9C2] shadow-[0_10px_28px_-18px_rgba(41,77,58,0.22)] transition-shadow duration-500 group-hover:shadow-[0_26px_48px_-20px_rgba(41,77,58,0.34)]">
               <div className="aw-tilt-media relative w-full h-full will-change-transform">
                 <Image
                   src={cat.image}
@@ -183,14 +183,14 @@ function AgeWellTiltCard({
               </div>
             </div>
 
-            <div className="aw-tilt-caption pt-3.5">
+            <div className="aw-tilt-caption pt-4">
               <div className="flex items-start justify-between gap-2">
-                <h2 className="text-[17px] sm:text-[18px] font-bold tracking-tight text-[#18221e] group-hover:text-[#144a35] transition-colors leading-snug">
+                <h2 className="font-lora text-[19px] sm:text-[20px] font-semibold tracking-tight text-[#294D3A] group-hover:text-[#718B72] transition-colors leading-snug">
                   {cat.number}. {cat.shortTitle}
                 </h2>
-                <ArrowRight className="w-4 h-4 text-[#144a35] opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all shrink-0 mt-1" />
+                <ArrowRight className="w-4.5 h-4.5 text-[#D6AE70] opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all shrink-0 mt-1.5" />
               </div>
-              <p className="text-[13.5px] text-[#4d5651] mt-0.5 leading-snug">
+              <p className="text-[14.5px] text-[#4F5E53] mt-1 leading-snug">
                 {cat.subtitle}
               </p>
             </div>
@@ -237,9 +237,9 @@ const AW_TILT_CSS = `
 .aw-tilt-glow {
   background: radial-gradient(
     circle at var(--pointer-x) var(--pointer-y),
-    rgba(20, 74, 53, 0.22),
-    rgba(108, 104, 221, 0.14) 45%,
-    transparent 72%
+    rgba(113, 139, 114, 0.24),
+    rgba(214, 174, 112, 0.22) 48%,
+    transparent 74%
   );
   filter: blur(22px);
 }
@@ -282,15 +282,16 @@ const AW_TILT_CSS = `
   transform: translate(-50%, -50%) scale(0.65);
   opacity: 0;
   z-index: 15;
-  padding: 8px 14px;
+  padding: 8px 15px;
   border-radius: 9999px;
-  background: rgba(20, 74, 53, 0.94);
-  color: #ffffff;
-  font-size: 12px;
+  background: rgba(41, 77, 58, 0.94);
+  color: #FAF7F0;
+  border: 1px solid rgba(214, 174, 112, 0.45);
+  font-size: 12.5px;
   font-weight: 600;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.03em;
   white-space: nowrap;
-  box-shadow: 0 10px 24px -8px rgba(10, 34, 24, 0.55);
+  box-shadow: 0 10px 24px -8px rgba(41, 77, 58, 0.48);
   backdrop-filter: blur(6px);
   -webkit-backdrop-filter: blur(6px);
   transition: opacity 0.22s ease, transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
@@ -308,13 +309,13 @@ const AW_TILT_CSS = `
 
 export default function AgeWellGrid() {
   return (
-    <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
       <style>{AW_TILT_CSS}</style>
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-5 gap-y-9 sm:gap-y-11">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-10 sm:gap-y-12">
         {AGEWELL_CATEGORIES.map((cat, idx) => (
           <AgeWellTiltCard key={cat.slug} cat={cat} index={idx} />
         ))}
       </div>
-    </section>
+    </div>
   );
 }

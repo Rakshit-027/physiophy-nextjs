@@ -1,0 +1,109 @@
+ro/* Full-page AgeWell 50+ Theme — warm cream, soft beige, sage green, forest green & warm gold.
+   Strictly scoped inside .agewell-theme so the rest of PhysioPhy stays untouched. */
+.agewell-theme {
+  --aw-cream: #faf7f0;
+  --aw-beige: #f0ebdd;
+  --aw-sage-tint: #eef3ee;
+  --aw-sage: #718b72;
+  --aw-forest: #294d3a;
+  --aw-forest-deep: #1e3b2b;
+  --aw-gold: #d6ae70;
+  --aw-ink: #303d35;
+
+  font-family: var(--font-aw-sans), ui-sans-serif, system-ui, sans-serif;
+  color: var(--aw-ink);
+  background-color: var(--aw-cream);
+  scroll-behavior: smooth;
+}
+
+.agewell-theme .font-lora {
+  font-family: var(--font-aw-serif), ui-serif, Georgia, Cambria, serif;
+}
+
+.agewell-theme :is(a, button):focus-visible {
+  outline: 2px solid var(--aw-forest);
+  outline-offset: 2px;
+}
+
+/* Soft subtle paper feel echoing the AgeWell 50+ hero across every section */
+.agewell-theme main {
+  background-color: var(--aw-cream);
+}
+
+/* Seamless Forest Green & Warm Gold themed Footer scoped ONLY to AgeWell 50+ */
+.agewell-theme .physio-footer {
+  background: linear-gradient(180deg, #294d3a 0%, #1c3628 100%);
+  color: #faf7f0;
+  font-family: var(--font-aw-sans), ui-sans-serif, system-ui, sans-serif;
+  border-top: 3px solid #d6ae70;
+}
+
+.agewell-theme .footer-logo {
+  font-family: var(--font-aw-serif), ui-serif, Georgia, serif;
+  color: #faf7f0;
+}
+.agewell-theme .footer-logo span {
+  color: #d6ae70;
+}
+
+.agewell-theme .footer-title {
+  font-family: var(--font-aw-serif), ui-serif, Georgia, serif;
+  color: #faf7f0;
+  text-transform: none;
+  letter-spacing: 0.01em;
+  font-size: 1.12rem;
+}
+.agewell-theme .footer-title::after {
+  background: #d6ae70;
+}
+
+.agewell-theme .footer-section.brand .footer-text,
+.agewell-theme .link-group a,
+.agewell-theme .seo-quick-link,
+.agewell-theme .physio-footer p {
+  color: #d7e2d8;
+}
+
+.agewell-theme .link-group h4 {
+  color: #d6ae70;
+}
+
+.agewell-theme .link-group a:hover,
+.agewell-theme .seo-quick-link:hover,
+.agewell-theme .footer-bottom-links a:hover {
+  color: #f2dfb8;
+}
+
+.agewell-theme .physio-footer .social-links a:hover,
+.agewell-theme .physio-footer .contact-icon {
+  color: #d6ae70;
+}
+
+.agewell-theme .footer-seo-section {
+  border-top-color: rgba(250, 247, 240, 0.14);
+}
+
+.agewell-theme .seo-toggle-btn {
+  background: rgba(250, 247, 240, 0.08);
+  border-color: rgba(214, 174, 112, 0.4);
+  color: #faf7f0;
+}
+.agewell-theme .seo-toggle-btn:hover {
+  background: rgba(214, 174, 112, 0.18);
+}
+
+.agewell-theme .footer-bottom {
+  background: #14281d;
+  border-top: 1px solid rgba(250, 247, 240, 0.12);
+}
+
+.agewell-theme .footer-bottom p,
+.agewell-theme .footer-bottom-links a {
+  color: #b7c8b9;
+}
+
+/* Match WhatsApp floating accent subtly when on AgeWell 50+ */
+.agewell-theme ::selection {
+  background-color: #d6ae70;
+  color: #1e3b2b;
+}

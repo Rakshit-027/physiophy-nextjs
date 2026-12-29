@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ChevronRight, Home } from "lucide-react";
 import Footer from "@/app/components/Footer/Footer";
+import HerHealthNavbar from "../HerHealthNavbar";
 import {
   HER_HEALTH_CATEGORIES,
   getHerHealthBySlug,
@@ -58,29 +59,31 @@ export default async function HerHealthCategoryPage({ params }: PageProps) {
       : HER_HEALTH_CATEGORIES[0];
 
   return (
-    <div className="min-h-screen bg-transparent text-[#18221e] flex flex-col">
-      <main className="w-full flex-1 pt-24 sm:pt-28 pb-16 sm:pb-20">
+    <div className="min-h-screen bg-[#F8F6F1] text-[#121212] flex flex-col">
+      <HerHealthNavbar />
+
+      <main className="w-full flex-1 pt-28 sm:pt-32 pb-16 sm:pb-20">
         <section className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
           <nav
             aria-label="Breadcrumb"
-            className="flex items-center gap-1.5 text-xs sm:text-sm text-[#4f5954] mb-8 flex-wrap"
+            className="flex items-center gap-1.5 text-xs sm:text-sm text-[#4A4A48] mb-8 flex-wrap"
           >
             <Link
               href="/"
-              className="inline-flex items-center gap-1 hover:text-[#144a35] transition-colors"
+              className="inline-flex items-center gap-1 hover:text-[#D24B3E] transition-colors"
             >
               <Home className="w-3.5 h-3.5" />
               <span>Home</span>
             </Link>
-            <ChevronRight className="w-3.5 h-3.5 text-[#8c9490]" />
+            <ChevronRight className="w-3.5 h-3.5 text-[#9C968A]" />
             <Link
               href="/herr-health"
-              className="hover:text-[#144a35] transition-colors"
+              className="hover:text-[#D24B3E] transition-colors"
             >
               Herr Health
             </Link>
-            <ChevronRight className="w-3.5 h-3.5 text-[#8c9490]" />
-            <span className="text-[#144a35] font-medium">
+            <ChevronRight className="w-3.5 h-3.5 text-[#9C968A]" />
+            <span className="text-[#121212] font-semibold">
               {category.shortTitle}
             </span>
           </nav>

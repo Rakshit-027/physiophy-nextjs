@@ -79,16 +79,16 @@ export default function CategoryInkCarousel({
     <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
       {/* Left: Page Introduction */}
       <div className="lg:col-span-6 space-y-5">
-        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#edf4f0]/95 text-[#144a35] text-xs font-semibold uppercase tracking-[0.18em]">
+        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#FCEEEB] border border-[#D24B3E]/25 text-[#D24B3E] text-xs font-semibold uppercase tracking-[0.18em]">
           <Sparkles className="w-3.5 h-3.5" />
-          {category.number} · PhysioPhy Herr Health
+          {category.number} · Herr Health by PhysioPhy
         </div>
 
-        <h1 className="font-serif text-4xl sm:text-5xl font-semibold text-[#18221e] leading-[1.1] tracking-tight">
+        <h1 className="font-hh-display text-4xl sm:text-5xl font-extrabold uppercase text-[#121212] leading-[1.04] tracking-[-0.02em]">
           {category.title}
         </h1>
 
-        <p className="text-base sm:text-lg text-[#3f4a45] leading-relaxed max-w-xl">
+        <p className="text-base sm:text-lg text-[#4A4A48] leading-relaxed max-w-xl">
           {category.summary}
         </p>
 
@@ -105,10 +105,10 @@ export default function CategoryInkCarousel({
                     setActiveGroupIdx(idx);
                     setActiveSlideIdx(0);
                   }}
-                  className={`px-3.5 py-1.5 rounded-full text-xs font-medium transition-colors cursor-pointer border ${
+                  className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-colors cursor-pointer border ${
                     active
-                      ? "bg-[#144a35] text-white border-[#144a35]"
-                      : "bg-white/95 text-[#2f3b35] border-[#dbd5cb] hover:border-[#144a35]/50 hover:text-[#144a35]"
+                      ? "bg-[#D24B3E] text-white border-[#D24B3E]"
+                      : "bg-white text-[#2B2B29] border-[#E4DDD0] hover:border-[#D24B3E] hover:text-[#D24B3E]"
                   }`}
                 >
                   {grp.name} ({grp.items.length})
@@ -122,13 +122,13 @@ export default function CategoryInkCarousel({
           {category.highlights?.map((chip) => (
             <span
               key={chip}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/95 border border-[#e5dfd5] text-xs font-medium text-[#2f3b35]"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white border border-[#E4DDD0] text-xs font-medium text-[#2B2B29]"
             >
-              <CheckCircle2 className="w-3.5 h-3.5 text-[#144a35]" />
+              <CheckCircle2 className="w-3.5 h-3.5 text-[#28633C]" />
               {chip}
             </span>
           ))}
-          <span className="inline-flex items-center px-3 py-1.5 rounded-full bg-white/95 border border-[#e5dfd5] text-xs font-medium text-[#5f6a64]">
+          <span className="inline-flex items-center px-3 py-1.5 rounded-full bg-[#28633C] text-white text-xs font-semibold">
             {totalServices} {isProgramsMode ? "Programs" : "Services"}
           </span>
         </div>
@@ -136,16 +136,16 @@ export default function CategoryInkCarousel({
         <div className="flex flex-wrap gap-3 pt-2">
           <Link
             href="/contact-us"
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#144a35] text-white text-sm font-semibold hover:bg-[#0f3a29] transition-colors shadow-sm"
+            className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#D24B3E] text-white text-sm font-semibold hover:bg-[#B93F33] transition-colors shadow-sm"
           >
             <Calendar className="w-4 h-4" />
             Book Consultation
           </Link>
           <a
             href="tel:+919970127614"
-            className="inline-flex items-center gap-2 px-5 py-3 rounded-full border border-[#d4cdc1] bg-white/95 text-[#18221e] text-sm font-semibold hover:border-[#144a35] hover:text-[#144a35] transition-colors"
+            className="inline-flex items-center gap-2 px-5 py-3 rounded-full border border-[#D8CFC0] bg-white text-[#121212] text-sm font-semibold hover:border-[#D24B3E] hover:text-[#D24B3E] transition-colors"
           >
-            <Phone className="w-4 h-4" />
+            <Phone className="w-4 h-4 text-[#D24B3E]" />
             +91 99701 27614
           </a>
         </div>
@@ -153,7 +153,7 @@ export default function CategoryInkCarousel({
 
       {/* Right: InkBlotCarousel */}
       <div className="lg:col-span-6">
-        <div className="relative w-full aspect-[4/3] sm:aspect-[16/11] lg:aspect-[5/4] rounded-2xl overflow-hidden border border-[#ded7cc] shadow-[0_20px_50px_-28px_rgba(20,74,53,0.4)] bg-[#142920]">
+        <div className="relative w-full aspect-[4/3] sm:aspect-[16/11] lg:aspect-[5/4] rounded-2xl overflow-hidden border border-[#E4DDD0] shadow-[0_24px_54px_-28px_rgba(18,18,18,0.38)] bg-[#121212]">
           <InkBlotCarousel
             key={`${category.slug}-${activeGroupIdx}`}
             slides={slides}

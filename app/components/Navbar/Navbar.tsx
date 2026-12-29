@@ -123,6 +123,9 @@ const SERVICES_MENU: MegaItem[] = [
     accent: "#22c55e",
     icon: Smartphone,
   },
+];
+
+const VERTICAL_BRANDS_MENU: MegaItem[] = [
   {
     title: "Herr Health",
     desc: "Women's hormonal, pregnancy & pelvic care",
@@ -143,6 +146,7 @@ type NavKey =
   | "home"
   | "specialities"
   | "services"
+  | "brands"
   | "app"
   | "contact";
 
@@ -159,10 +163,10 @@ export default function Navbar() {
   const [hoveredKey, setHoveredKey] = useState<NavKey | null>(null);
 
   // Mega menus & mobile drawer
-  const [openMega, setOpenMega] = useState<"specialities" | "services" | null>(null);
+  const [openMega, setOpenMega] = useState<"specialities" | "services" | "brands" | null>(null);
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [mobileAccordion, setMobileAccordion] = useState<"specialities" | "services" | null>(null);
+  const [mobileAccordion, setMobileAccordion] = useState<"specialities" | "services" | "brands" | null>(null);
 
   // Sliding magic pill geometry
   const navListRef = useRef<HTMLUListElement | null>(null);
@@ -176,6 +180,7 @@ export default function Navbar() {
   // Update activeKey on route change
   useEffect(() => {
     if (pathname === "/physiophy-app") setActiveKey("app");
+    else if (pathname.startsWith("/herr-health") || pathname.startsWith("/agewell-50")) setActiveKey("brands");
     else if (pathname.startsWith("/specialities")) setActiveKey("specialities");
     else if (pathname === "/pages/Contact") setActiveKey("contact");
     else setActiveKey("home");
@@ -195,6 +200,7 @@ export default function Navbar() {
       if (isHomePage) {
         const sections: { id: string; key: NavKey }[] = [
           { id: "contact", key: "contact" },
+          { id: "vertical-brands", key: "brands" },
           { id: "specialities", key: "specialities" },
           { id: "core-services", key: "services" },
           { id: "home", key: "home" },
@@ -266,7 +272,7 @@ export default function Navbar() {
   }, [mobileOpen]);
 
   // Mega menu hover helpers with short close delay
-  const handleMegaEnter = (menu: "specialities" | "services") => {
+  const handleMegaEnter = (menu: "specialities" | "services" | "brands") => {
     if (closeTimer.current) clearTimeout(closeTimer.current);
     setOpenMega(menu);
   };
@@ -279,6 +285,11 @@ export default function Navbar() {
     setOpenMega(null);
     setMobileOpen(false);
   };
+
+  // Herr Health and AgeWell 50+ use their own dedicated brand navbars
+  if (pathname?.startsWith("/herr-health") || pathname?.startsWith("/agewell-50")) {
+    return null;
+  }
 
   return (
     <>
@@ -382,6 +393,76 @@ export default function Navbar() {
                     </div>
                     <div className="mega-grid">
                       {SERVICES_MENU.map((item, idx) => {
+                        const Icon = item.icon;
+                        return (
+                          <Link
+                            key={item.title}
+                            href={item.href}
+                            className="mega-item"
+                            style={
+                              {
+                                "--item-delay": `${idx * 40}ms`,
+                                "--item-accent": item.accent,
+                              } as React.CSSProperties
+                            }
+                            onClick={closeAll}
+                          >
+                            <span className="mega-icon-box">
+                              <Icon size={18} />
+                            </span>
+                            <span>
+                              <span className="mega-title block">{item.title}</span>
+                              <span className="mega-desc block">{item.desc}</span>
+                            </span>
+                          </Link>
+                        );
+                      })}
+                    </div>
+                  </div>
+                </li>
+
+                {/* Vertical Brands (Mega Menu) */}
+                <li
+                  className="nav-item"
+                  ref={(el) => { itemRefs.current.brands = el; }}
+                  onMouseEnter={() => {
+                    setHoveredKey("brands");
+                    handleMegaEnter("brands");
+                  }}
+                  onMouseLeave={handleMegaLeave}
+                >
+                  <button
+                    type="button"
+                    className={`nav-link ${activeKey === "brands" ? "active" : ""}`}
+                    aria-expanded={openMega === "brands"}
+                    aria-controls="mega-brands"
+                    onClick={() =>
+                      setOpenMega((prev) => (prev === "brands" ? null : "brands"))
+                    }
+                  >
+                    <HeartPulse className="nav-icon icon-pulse" size={15} />
+                    <span>Vertical Brands</span>
+                    <ChevronDown
+                      size={13}
+                      className={`chevron-icon ${openMega === "brands" ? "open" : ""}`}
+                    />
+                  </button>
+
+                  <div
+                    id="mega-brands"
+                    className={`mega-menu ${openMega === "brands" ? "open" : ""}`}
+                    role="region"
+                    aria-label="Vertical Brands menu"
+                  >
+                    <div className="mega-menu-header">
+                      <span className="mega-menu-eyebrow">Specialised Vertical Brands</span>
+                      <Link href="/#vertical-brands" className="mega-menu-viewall" onClick={closeAll}>
+                        <span>Overview</span>
+                        <ArrowRight size={13} />
+                      </Link>
+                    </div>
+                    <div className="mega-grid">
+                      {VERTICAL_BRANDS_MENU.map((item, idx) => {
                         const Icon = item.icon;
                         return (
                           <Link
@@ -650,6 +731,45 @@ export default function Navbar() {
             {mobileAccordion === "services" && (
               <div className="mobile-accordion-panel">
                 {SERVICES_MENU.map((item) => {
+                  const Icon = item.icon;
+                  return (
+                    <Link
+                      key={item.title}
+                      href={item.href}
+                      className="mobile-sub-link"
+                      onClick={closeAll}
+                    >
+                      <Icon size={16} />
+                      <span>{item.title}</span>
+                    </Link>
+                  );
+                })}
+              </div>
+            )}
+          </li>
+
+          {/* Vertical Brands Accordion */}
+          <li className="mobile-nav-item" style={{ "--stagger": "90ms" } as React.CSSProperties}>
+            <button
+              type="button"
+              className="mobile-accordion-btn"
+              aria-expanded={mobileAccordion === "brands"}
+              onClick={() =>
+                setMobileAccordion((prev) => (prev === "brands" ? null : "brands"))
+              }
+            >
+              <span className="mobile-link-left">
+                <HeartPulse size={18} className="text-[#144a35]" />
+                <span>Vertical Brands</span>
+              </span>
+              <ChevronDown
+                size={18}
+                className={`chevron-icon ${mobileAccordion === "brands" ? "open" : ""}`}
+              />
+            </button>
+            {mobileAccordion === "brands" && (
+              <div className="mobile-accordion-panel">
+                {VERTICAL_BRANDS_MENU.map((item) => {
                   const Icon = item.icon;
                   return (
                     <Link

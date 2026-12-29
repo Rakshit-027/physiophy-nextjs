@@ -165,9 +165,9 @@ function ProfileTiltCard({
         <div ref={shellRef} className="hh-tilt-shell relative will-change-transform">
           <Link
             href={`/herr-health/${cat.slug}`}
-            className="group block focus:outline-none focus-visible:ring-2 focus-visible:ring-[#144a35] rounded-sm"
+            className="group block focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D24B3E] rounded-2xl"
           >
-            <div className="relative aspect-square w-full overflow-hidden bg-[#eae5dc] shadow-[0_10px_28px_-20px_rgba(20,74,53,0.28)] transition-shadow duration-500 group-hover:shadow-[0_28px_56px_-18px_rgba(20,74,53,0.46)]">
+            <div className="relative aspect-square w-full overflow-hidden rounded-2xl bg-[#EFEAE0] border border-[#E4DDD0] shadow-[0_10px_28px_-18px_rgba(18,18,18,0.2)] transition-shadow duration-500 group-hover:shadow-[0_26px_50px_-20px_rgba(210,75,62,0.28)]">
               <div className="hh-tilt-media relative w-full h-full will-change-transform">
                 <Image
                   src={cover}
@@ -205,12 +205,12 @@ function ProfileTiltCard({
 
             <div className="hh-tilt-caption pt-3.5">
               <div className="flex items-start justify-between gap-2">
-                <h2 className="text-[17px] sm:text-[18px] font-bold tracking-tight text-[#18221e] group-hover:text-[#144a35] transition-colors leading-snug">
+                <h2 className="text-[17px] sm:text-[18px] font-bold tracking-tight text-[#121212] group-hover:text-[#D24B3E] transition-colors leading-snug">
                   {cat.number}. {cat.shortTitle}
                 </h2>
-                <ArrowRight className="w-4 h-4 text-[#144a35] opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all shrink-0 mt-1" />
+                <ArrowRight className="w-4 h-4 text-[#D24B3E] opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all shrink-0 mt-1" />
               </div>
-              <p className="text-[13.5px] text-[#4d5651] mt-0.5 leading-snug">
+              <p className="text-[13.5px] text-[#4A4A48] mt-0.5 leading-snug">
                 {cat.subtitle}
               </p>
             </div>
@@ -258,9 +258,9 @@ const TILT_CSS = `
 .hh-tilt-glow {
   background: radial-gradient(
     circle at var(--pointer-x) var(--pointer-y),
-    rgba(20, 74, 53, 0.22),
-    rgba(108, 104, 221, 0.14) 45%,
-    transparent 72%
+    rgba(210, 75, 62, 0.22),
+    rgba(40, 99, 60, 0.14) 48%,
+    transparent 74%
   );
   filter: blur(22px);
 }
@@ -305,15 +305,13 @@ const TILT_CSS = `
   z-index: 15;
   padding: 8px 14px;
   border-radius: 9999px;
-  background: rgba(20, 74, 53, 0.94);
-  color: #ffffff;
+  background: #D24B3E;
+  color: #FFFFFF;
   font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.04em;
   white-space: nowrap;
-  box-shadow: 0 10px 24px -8px rgba(10, 34, 24, 0.55);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
+  box-shadow: 0 10px 24px -8px rgba(210, 75, 62, 0.55);
   transition: opacity 0.22s ease, transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
 }
 @media (hover: hover) {
@@ -329,13 +327,13 @@ const TILT_CSS = `
 
 export default function HerHealthExperience() {
   return (
-    <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
       <style>{TILT_CSS}</style>
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-5 gap-y-9 sm:gap-y-11">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-10 sm:gap-y-12">
         {HER_HEALTH_CATEGORIES.map((cat, idx) => (
           <ProfileTiltCard key={cat.slug} cat={cat} index={idx} />
         ))}
       </div>
-    </section>
+    </div>
   );
 }

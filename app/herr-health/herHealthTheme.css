@@ -1,0 +1,9 @@
+.hh-brusha-theme {
+  font-family: var(--font-brusha-sans), ui-sans-serif, system-ui, sans-serif;
+  background-color: #f8f6f1;
+  color: #121212;
+}
+
+.hh-brusha-theme .font-hh-display {
+  font-family: var(--font-brusha-display), 'Archivo', 'Arial Black', ui-sans-serif, system-ui, sans-serif;
+}

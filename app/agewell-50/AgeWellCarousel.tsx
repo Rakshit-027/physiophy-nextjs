@@ -44,51 +44,51 @@ export default function AgeWellCarousel({ category }: AgeWellCarouselProps) {
     <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
       {/* Left: Page Introduction */}
       <div className="lg:col-span-6 space-y-5">
-        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#edf4f0]/95 text-[#144a35] text-xs font-semibold uppercase tracking-[0.18em]">
-          <Sparkles className="w-3.5 h-3.5" />
-          {category.number} · PhysioPhy AgeWell 50+
+        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#EBF1EB] border border-[#CBD8CB] text-[#294D3A] text-xs font-semibold uppercase tracking-[0.18em]">
+          <Sparkles className="w-3.5 h-3.5 text-[#718B72]" />
+          {category.number} · AgeWell 50+
         </div>
 
-        <h1 className="font-serif text-4xl sm:text-5xl font-semibold text-[#18221e] leading-[1.1] tracking-tight">
+        <h1 className="font-lora text-4xl sm:text-5xl font-semibold text-[#294D3A] leading-[1.12] tracking-tight">
           {category.title}
         </h1>
 
-        <p className="font-serif italic text-lg sm:text-xl text-[#144a35]">
+        <p className="font-lora italic text-lg sm:text-xl text-[#718B72] font-normal">
           &ldquo;{category.tagline}&rdquo;
         </p>
 
-        <p className="text-base sm:text-lg text-[#3f4a45] leading-relaxed max-w-xl">
+        <p className="text-[16.5px] sm:text-lg text-[#3E4C43] leading-[1.65] max-w-xl">
           {category.summary}
         </p>
 
-        <div className="flex flex-wrap gap-2 pt-1">
+        <div className="flex flex-wrap gap-2.5 pt-1">
           {category.highlights.map((chip) => (
             <span
               key={chip}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/95 border border-[#e5dfd5] text-xs font-medium text-[#2f3b35]"
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white border border-[#E2D9C2] text-[13px] font-medium text-[#303D35]"
             >
-              <CheckCircle2 className="w-3.5 h-3.5 text-[#144a35]" />
+              <CheckCircle2 className="w-4 h-4 text-[#718B72]" />
               {chip}
             </span>
           ))}
-          <span className="inline-flex items-center px-3 py-1.5 rounded-full bg-white/95 border border-[#e5dfd5] text-xs font-medium text-[#5f6a64]">
+          <span className="inline-flex items-center px-3.5 py-1.5 rounded-full bg-[#294D3A] text-[#FAF7F0] text-[13px] font-semibold">
             {category.items.length} Services
           </span>
         </div>
 
-        <div className="flex flex-wrap gap-3 pt-2">
+        <div className="flex flex-wrap gap-3.5 pt-2">
           <Link
             href="/contact-us"
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#144a35] text-white text-sm font-semibold hover:bg-[#0f3a29] transition-colors shadow-sm"
+            className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-[#294D3A] text-[#FAF7F0] text-[15px] font-semibold hover:bg-[#1E3B2B] transition-colors shadow-sm"
           >
-            <Calendar className="w-4 h-4" />
-            Book Consultation
+            <Calendar className="w-4 h-4 text-[#D6AE70]" />
+            Book an Appointment
           </Link>
           <a
             href="tel:+919970127614"
-            className="inline-flex items-center gap-2 px-5 py-3 rounded-full border border-[#d4cdc1] bg-white/95 text-[#18221e] text-sm font-semibold hover:border-[#144a35] hover:text-[#144a35] transition-colors"
+            className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full border-2 border-[#294D3A]/20 bg-white text-[#294D3A] text-[15px] font-semibold hover:border-[#294D3A] transition-colors"
           >
-            <Phone className="w-4 h-4" />
+            <Phone className="w-4 h-4 text-[#718B72]" />
             +91 99701 27614
           </a>
         </div>
@@ -96,7 +96,7 @@ export default function AgeWellCarousel({ category }: AgeWellCarouselProps) {
 
       {/* Right: InkBlotCarousel */}
       <div className="lg:col-span-6">
-        <div className="relative w-full aspect-[4/3] sm:aspect-[16/11] lg:aspect-[5/4] rounded-2xl overflow-hidden border border-[#ded7cc] shadow-[0_20px_50px_-28px_rgba(20,74,53,0.4)] bg-[#142920]">
+        <div className="relative w-full aspect-[4/3] sm:aspect-[16/11] lg:aspect-[5/4] rounded-[26px] overflow-hidden border-2 border-[#E2D9C2] shadow-[0_24px_54px_-28px_rgba(41,77,58,0.42)] bg-[#294D3A]">
           <InkBlotCarousel
             key={category.slug}
             slides={slides}

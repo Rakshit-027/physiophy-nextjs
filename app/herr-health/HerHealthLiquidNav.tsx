@@ -178,20 +178,20 @@ export default function HerHealthLiquidNav({
 
   return (
     <>
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-14 pt-10 border-t border-[#144a35]/15">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-14 pt-10 border-t border-[#E4DDD0]">
         <Link
           href={`/herr-health/${prev.slug}`}
           onClick={(e) => triggerTransition(e, "prev", prev)}
-          className="group rounded-2xl bg-white/95 border border-[#e5dfd5] p-5 flex items-center gap-4 hover:border-[#144a35] hover:shadow-sm transition-all"
+          className="group rounded-2xl bg-white border border-[#E4DDD0] p-5 flex items-center gap-4 hover:border-[#D24B3E] hover:shadow-sm transition-all"
         >
-          <div className="w-10 h-10 rounded-full bg-[#edf4f0] text-[#144a35] flex items-center justify-center shrink-0 group-hover:bg-[#144a35] group-hover:text-white transition-colors">
+          <div className="w-10 h-10 rounded-full bg-[#FCEEEB] text-[#D24B3E] flex items-center justify-center shrink-0 group-hover:bg-[#D24B3E] group-hover:text-white transition-colors">
             <ArrowLeft className="w-4 h-4" />
           </div>
           <div className="min-w-0">
-            <span className="block text-[11px] font-semibold uppercase tracking-wider text-[#6f7872]">
+            <span className="block text-[11px] font-semibold uppercase tracking-wider text-[#6E6A60]">
               Previous · {prev.number}
             </span>
-            <span className="block font-serif text-lg font-semibold text-[#18221e] group-hover:text-[#144a35] transition-colors truncate">
+            <span className="block text-lg font-bold text-[#121212] group-hover:text-[#D24B3E] transition-colors truncate">
               {prev.shortTitle}
             </span>
           </div>
@@ -199,10 +199,10 @@ export default function HerHealthLiquidNav({
 
         <Link
           href="/herr-health"
-          className="group rounded-2xl bg-[#144a35] text-white p-5 flex flex-col items-center justify-center text-center hover:bg-[#0f3a29] transition-colors"
+          className="group rounded-2xl bg-[#121212] text-white p-5 flex flex-col items-center justify-center text-center hover:bg-[#D24B3E] transition-colors"
         >
-          <LayoutGrid className="w-5 h-5 text-emerald-200 mb-1" />
-          <span className="font-serif text-lg font-semibold">
+          <LayoutGrid className="w-5 h-5 text-[#FEC430] mb-1" />
+          <span className="text-lg font-bold">
             All Herr Health Specialties
           </span>
         </Link>
@@ -210,17 +210,17 @@ export default function HerHealthLiquidNav({
         <Link
           href={`/herr-health/${next.slug}`}
           onClick={(e) => triggerTransition(e, "next", next)}
-          className="group rounded-2xl bg-white/95 border border-[#e5dfd5] p-5 flex items-center justify-end gap-4 text-right hover:border-[#144a35] hover:shadow-sm transition-all"
+          className="group rounded-2xl bg-white border border-[#E4DDD0] p-5 flex items-center justify-end gap-4 text-right hover:border-[#D24B3E] hover:shadow-sm transition-all"
         >
           <div className="min-w-0">
-            <span className="block text-[11px] font-semibold uppercase tracking-wider text-[#6f7872]">
+            <span className="block text-[11px] font-semibold uppercase tracking-wider text-[#6E6A60]">
               Next · {next.number}
             </span>
-            <span className="block font-serif text-lg font-semibold text-[#18221e] group-hover:text-[#144a35] transition-colors truncate">
+            <span className="block text-lg font-bold text-[#121212] group-hover:text-[#D24B3E] transition-colors truncate">
               {next.shortTitle}
             </span>
           </div>
-          <div className="w-10 h-10 rounded-full bg-[#edf4f0] text-[#144a35] flex items-center justify-center shrink-0 group-hover:bg-[#144a35] group-hover:text-white transition-colors">
+          <div className="w-10 h-10 rounded-full bg-[#FCEEEB] text-[#D24B3E] flex items-center justify-center shrink-0 group-hover:bg-[#D24B3E] group-hover:text-white transition-colors">
             <ArrowRight className="w-4 h-4" />
           </div>
         </Link>
@@ -258,16 +258,16 @@ export default function HerHealthLiquidNav({
               ref={shadowPathRef}
               d=""
               fill="none"
-              stroke="#103023"
+              stroke="#121212"
               strokeOpacity="0"
               strokeWidth="0.038"
               filter={`url(#${blurId})`}
             />
           </svg>
 
-          {/* Exact rendered destination page over the global PhysioPhy background */}
+          {/* Exact rendered destination page on Warm Paper Cream */}
           <div
-            className="fixed inset-0 z-[1900] bg-[#dcd8ff] bg-[url('https://pub-a7f45f6876d940e886d6fcc8881a4610.r2.dev/background/bg7.jpg')] md:bg-fixed max-md:bg-[url('https://pub-a7f45f6876d940e886d6fcc8881a4610.r2.dev/background/mobile-bg.png')] max-md:bg-center bg-cover bg-top bg-no-repeat text-[#18221e] overflow-hidden will-change-[clip-path]"
+            className="fixed inset-0 z-[1900] bg-[#F8F6F1] text-[#121212] overflow-hidden will-change-[clip-path]"
             style={{ clipPath: `url(#${clipId})` }}
             aria-live="polite"
             aria-label={`Switching to ${transition.target.title}`}
@@ -276,20 +276,20 @@ export default function HerHealthLiquidNav({
               ref={pageLayerRef}
               className="w-full h-full will-change-transform origin-center"
             >
-              <main className="w-full pt-24 sm:pt-28 pb-16 sm:pb-20">
+              <main className="w-full pt-28 sm:pt-32 pb-16 sm:pb-20">
                 <section className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
                   <nav
                     aria-label="Breadcrumb"
-                    className="flex items-center gap-1.5 text-xs sm:text-sm text-[#4f5954] mb-8 flex-wrap"
+                    className="flex items-center gap-1.5 text-xs sm:text-sm text-[#4A4A48] mb-8 flex-wrap"
                   >
                     <span className="inline-flex items-center gap-1">
                       <Home className="w-3.5 h-3.5" />
                       <span>Home</span>
                     </span>
-                    <ChevronRight className="w-3.5 h-3.5 text-[#8c9490]" />
+                    <ChevronRight className="w-3.5 h-3.5 text-[#9C968A]" />
                     <span>Herr Health</span>
-                    <ChevronRight className="w-3.5 h-3.5 text-[#8c9490]" />
-                    <span className="text-[#144a35] font-medium">
+                    <ChevronRight className="w-3.5 h-3.5 text-[#9C968A]" />
+                    <span className="text-[#121212] font-semibold">
                       {transition.target.shortTitle}
                     </span>
                   </nav>
@@ -297,38 +297,38 @@ export default function HerHealthLiquidNav({
                   <CategoryInkCarousel category={transition.target} />
 
                   {/* Matching Previous / All / Next buttons for the destination page */}
-                  <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-14 pt-10 border-t border-[#144a35]/15">
-                    <div className="rounded-2xl bg-white/95 border border-[#e5dfd5] p-5 flex items-center gap-4">
-                      <div className="w-10 h-10 rounded-full bg-[#edf4f0] text-[#144a35] flex items-center justify-center shrink-0">
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-14 pt-10 border-t border-[#E4DDD0]">
+                    <div className="rounded-2xl bg-white border border-[#E4DDD0] p-5 flex items-center gap-4">
+                      <div className="w-10 h-10 rounded-full bg-[#FCEEEB] text-[#D24B3E] flex items-center justify-center shrink-0">
                         <ArrowLeft className="w-4 h-4" />
                       </div>
                       <div className="min-w-0">
-                        <span className="block text-[11px] font-semibold uppercase tracking-wider text-[#6f7872]">
+                        <span className="block text-[11px] font-semibold uppercase tracking-wider text-[#6E6A60]">
                           Previous · {targetPrev.number}
                         </span>
-                        <span className="block font-serif text-lg font-semibold text-[#18221e] truncate">
+                        <span className="block text-lg font-bold text-[#121212] truncate">
                           {targetPrev.shortTitle}
                         </span>
                       </div>
                     </div>
 
-                    <div className="rounded-2xl bg-[#144a35] text-white p-5 flex flex-col items-center justify-center text-center">
-                      <LayoutGrid className="w-5 h-5 text-emerald-200 mb-1" />
-                      <span className="font-serif text-lg font-semibold">
+                    <div className="rounded-2xl bg-[#121212] text-white p-5 flex flex-col items-center justify-center text-center">
+                      <LayoutGrid className="w-5 h-5 text-[#FEC430] mb-1" />
+                      <span className="text-lg font-bold">
                         All Herr Health Specialties
                       </span>
                     </div>
 
-                    <div className="rounded-2xl bg-white/95 border border-[#e5dfd5] p-5 flex items-center justify-end gap-4 text-right">
+                    <div className="rounded-2xl bg-white border border-[#E4DDD0] p-5 flex items-center justify-end gap-4 text-right">
                       <div className="min-w-0">
-                        <span className="block text-[11px] font-semibold uppercase tracking-wider text-[#6f7872]">
+                        <span className="block text-[11px] font-semibold uppercase tracking-wider text-[#6E6A60]">
                           Next · {targetNext.number}
                         </span>
-                        <span className="block font-serif text-lg font-semibold text-[#18221e] truncate">
+                        <span className="block text-lg font-bold text-[#121212] truncate">
                           {targetNext.shortTitle}
                         </span>
                       </div>
-                      <div className="w-10 h-10 rounded-full bg-[#edf4f0] text-[#144a35] flex items-center justify-center shrink-0">
+                      <div className="w-10 h-10 rounded-full bg-[#FCEEEB] text-[#D24B3E] flex items-center justify-center shrink-0">
                         <ArrowRight className="w-4 h-4" />
                       </div>
                     </div>
@@ -338,7 +338,7 @@ export default function HerHealthLiquidNav({
             </div>
           </div>
 
-          {/* Layered specular crest + emerald meniscus sheen */}
+          {/* Layered specular crest + coral / forest / cream meniscus sheen */}
           <svg
             viewBox="0 0 1 1"
             preserveAspectRatio="none"
@@ -349,7 +349,7 @@ export default function HerHealthLiquidNav({
               ref={tintPathRef}
               d=""
               fill="none"
-              stroke="#144a35"
+              stroke="#121212"
               strokeOpacity="0"
               strokeWidth="0.022"
             />
@@ -357,7 +357,7 @@ export default function HerHealthLiquidNav({
               ref={glintSubRef}
               d=""
               fill="none"
-              stroke="#d7ede2"
+              stroke="#D24B3E"
               strokeOpacity="0"
               strokeWidth="0.006"
             />
@@ -365,7 +365,7 @@ export default function HerHealthLiquidNav({
               ref={glintMainRef}
               d=""
               fill="none"
-              stroke="#ffffff"
+              stroke="#F8F6F1"
               strokeOpacity="0"
               strokeWidth="0.0045"
             />
