@@ -138,7 +138,7 @@ export default function AgeWellNavbar() {
                 PhysioPhy
               </Link>
               <Link
-                href={isLanding ? "#book" : "/contact-us"}
+                href={isLanding ? "#book" : "/agewell-50#book"}
                 className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#294D3A] text-[#FAF7F0] text-[14.5px] font-semibold hover:bg-[#1F3C2C] transition-all duration-200 shadow-[0_8px_20px_-10px_rgba(41,77,58,0.5)]"
               >
                 <Calendar className="w-4 h-4 text-[#D6AE70]" />
@@ -205,7 +205,7 @@ export default function AgeWellNavbar() {
 
             <div className="space-y-3 pt-6">
               <Link
-                href={isLanding ? "#book" : "/contact-us"}
+                href={isLanding ? "#book" : "/agewell-50#book"}
                 onClick={() => setMobileOpen(false)}
                 className="flex items-center justify-center gap-2.5 w-full py-4 rounded-full bg-[#294D3A] text-[#FAF7F0] text-base font-semibold hover:bg-[#1F3C2C] transition-colors"
               >

@@ -147,7 +147,7 @@ export default function VerticalBrandsEditorial() {
                   {/* Aligned Equal-Height Action Buttons */}
                   <div className="mt-auto grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-3.5 border-t border-[#efeae2]">
                     <Link
-                      href={brand.bookHref}
+                      href={isHerr ? "/herr-health#book" : "/agewell-50#book"}
                       className="min-h-[42px] w-full inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl text-[13px] font-medium text-white bg-[#16a34a] hover:bg-[#15803d] transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#16a34a] focus-visible:ring-offset-2"
                     >
                       <Calendar aria-hidden="true" className="w-3.5 h-3.5" />

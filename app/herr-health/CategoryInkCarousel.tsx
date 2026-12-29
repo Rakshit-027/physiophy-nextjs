@@ -135,7 +135,7 @@ export default function CategoryInkCarousel({
 
         <div className="flex flex-wrap gap-3 pt-2">
           <Link
-            href="/contact-us"
+            href="/herr-health#book"
             className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#D24B3E] text-white text-sm font-semibold hover:bg-[#B93F33] transition-colors shadow-sm"
           >
             <Calendar className="w-4 h-4" />

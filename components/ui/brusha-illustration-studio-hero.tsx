@@ -922,7 +922,9 @@ const useCursorGaze = (anchorRef: RefObject< HTMLElement | null >) => {
 
   useEffect(() => {
     const hero = anchorRef.current?.closest('section')
-    if (!hero || reduce || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return
+    if (!hero || reduce) return
+
+    const supportsHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches
     let r = hero.getBoundingClientRect()
     let stale = false
     const markStale = () => { stale = true }
@@ -930,21 +932,110 @@ const useCursorGaze = (anchorRef: RefObject< HTMLElement | null >) => {
     resizeObserver.observe(hero)
     window.addEventListener('scroll', markStale, { passive: true })
     window.addEventListener('resize', markStale)
-    const handlePointerMove = (e: PointerEvent) => {
-      if (e.pointerType !== 'mouse') return
+
+    const updateFromClient = (clientX: number, clientY: number) => {
       if (stale) { r = hero.getBoundingClientRect(); stale = false }
-      nx.set(clamp(((e.clientX - r.left) / r.width) * 2 - 1))
-      ny.set(clamp(((e.clientY - r.top) / r.height) * 2 - 1))
+      nx.set(clamp(((clientX - r.left) / r.width) * 2 - 1))
+      ny.set(clamp(((clientY - r.top) / r.height) * 2 - 1))
     }
-    const handlePointerLeave = () => { nx.set(0); ny.set(0) }
-    hero.addEventListener('pointermove', handlePointerMove)
-    hero.addEventListener('pointerleave', handlePointerLeave)
+
+    // Desktop mouse cursor tracking
+    const handleMouseMove = (e: PointerEvent) => {
+      if (e.pointerType !== 'mouse') return
+      updateFromClient(e.clientX, e.clientY)
+    }
+    const handleMouseLeave = (e: PointerEvent) => {
+      if (e.pointerType !== 'mouse') return
+      nx.set(0)
+      ny.set(0)
+    }
+
+    // Mobile/tablet tap & drag tracking + gentle idle look-around
+    const idlePoses: Array<{ x: number; y: number; hold: number }> = [
+      { x: 0, y: 0, hold: 2600 },
+      { x: -0.22, y: -0.45, hold: 3000 },
+      { x: 0.52, y: -0.18, hold: 3200 },
+      { x: 0, y: 0, hold: 2400 },
+      { x: -0.55, y: 0.12, hold: 3100 },
+      { x: 0.08, y: 0.34, hold: 2800 }
+    ]
+    let poseIndex = 0
+    let idleTimer: number | undefined
+    let releaseTimer: number | undefined
+    let touching = false
+
+    const clearTimers = () => {
+      if (idleTimer !== undefined) { window.clearTimeout(idleTimer); idleTimer = undefined }
+      if (releaseTimer !== undefined) { window.clearTimeout(releaseTimer); releaseTimer = undefined }
+    }
+
+    const scheduleIdle = (delay: number) => {
+      if (supportsHover || document.hidden || touching) return
+      if (idleTimer !== undefined) window.clearTimeout(idleTimer)
+      idleTimer = window.setTimeout(() => {
+        if (touching || document.hidden) return
+        poseIndex = (poseIndex + 1) % idlePoses.length
+        const next = idlePoses[poseIndex]
+        nx.set(next.x)
+        ny.set(next.y)
+        scheduleIdle(next.hold)
+      }, delay)
+    }
+
+    const handleTouchDown = (e: PointerEvent) => {
+      if (e.pointerType === 'mouse') return
+      touching = true
+      clearTimers()
+      updateFromClient(e.clientX, e.clientY)
+    }
+    const handleTouchMove = (e: PointerEvent) => {
+      if (e.pointerType === 'mouse' || !touching) return
+      updateFromClient(e.clientX, e.clientY)
+    }
+    const handleTouchEnd = (e: PointerEvent) => {
+      if (e.pointerType === 'mouse') return
+      touching = false
+      if (releaseTimer !== undefined) window.clearTimeout(releaseTimer)
+      // Hold glance briefly, then smoothly relax back to center and resume idle look-around
+      releaseTimer = window.setTimeout(() => {
+        if (touching) return
+        nx.set(0)
+        ny.set(0)
+        scheduleIdle(2400)
+      }, 900)
+    }
+    const handleVisibility = () => {
+      if (document.hidden) {
+        clearTimers()
+      } else if (!supportsHover && !touching) {
+        scheduleIdle(1800)
+      }
+    }
+
+    if (supportsHover) {
+      hero.addEventListener('pointermove', handleMouseMove)
+      hero.addEventListener('pointerleave', handleMouseLeave)
+    } else {
+      hero.addEventListener('pointerdown', handleTouchDown, { passive: true })
+      hero.addEventListener('pointermove', handleTouchMove, { passive: true })
+      hero.addEventListener('pointerup', handleTouchEnd, { passive: true })
+      hero.addEventListener('pointercancel', handleTouchEnd, { passive: true })
+      document.addEventListener('visibilitychange', handleVisibility)
+      scheduleIdle(1800)
+    }
+
     return () => {
+      clearTimers()
       resizeObserver.disconnect()
       window.removeEventListener('scroll', markStale)
       window.removeEventListener('resize', markStale)
-      hero.removeEventListener('pointermove', handlePointerMove)
-      hero.removeEventListener('pointerleave', handlePointerLeave)
+      hero.removeEventListener('pointermove', handleMouseMove)
+      hero.removeEventListener('pointerleave', handleMouseLeave)
+      hero.removeEventListener('pointerdown', handleTouchDown)
+      hero.removeEventListener('pointermove', handleTouchMove)
+      hero.removeEventListener('pointerup', handleTouchEnd)
+      hero.removeEventListener('pointercancel', handleTouchEnd)
+      document.removeEventListener('visibilitychange', handleVisibility)
     }
   }, [anchorRef, reduce, nx, ny])
 

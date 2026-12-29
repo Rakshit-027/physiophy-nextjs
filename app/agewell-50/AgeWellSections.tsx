@@ -303,13 +303,13 @@ export function AboutAgeWellSection() {
             transition={{ duration: 0.7 }}
             className="lg:col-span-5"
           >
-            <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[28px] bg-[#F0EBDD] border border-[#E5DEC9] shadow-[0_20px_44px_-24px_rgba(41,77,58,0.22)]">
+            <div className="relative aspect-[4/4.2] w-full overflow-hidden rounded-[28px] bg-[#F0EBDD] border border-[#E5DEC9] shadow-[0_20px_44px_-24px_rgba(41,77,58,0.22)]">
               <Image
                 src={ABOUT_IMAGE}
                 alt="Healthy ageing mobility and joint care session in natural light"
                 fill
                 sizes="(max-width: 1024px) 95vw, 40vw"
-                className="object-cover"
+                className="object-cover object-top"
               />
             </div>
           </motion.div>

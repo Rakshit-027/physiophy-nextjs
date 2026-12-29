@@ -90,7 +90,7 @@ export default function HerHealthNavbar() {
                 PhysioPhy
               </Link>
               <Link
-                href="/contact-us"
+                href="/herr-health#book"
                 className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#D24B3E] text-white text-[13.5px] font-semibold hover:bg-[#B93F33] transition-colors shadow-[0_8px_20px_-10px_rgba(210,75,62,0.55)]"
               >
                 <Calendar className="w-3.5 h-3.5" />
@@ -142,7 +142,7 @@ export default function HerHealthNavbar() {
 
             <div className="space-y-3">
               <Link
-                href="/contact-us"
+                href="/herr-health#book"
                 onClick={() => setMobileOpen(false)}
                 className="flex items-center justify-center gap-2 w-full py-3.5 rounded-full bg-[#D24B3E] text-white text-sm font-semibold"
               >

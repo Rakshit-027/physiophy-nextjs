@@ -78,7 +78,7 @@ export default function AgeWellCarousel({ category }: AgeWellCarouselProps) {
 
         <div className="flex flex-wrap gap-3.5 pt-2">
           <Link
-            href="/contact-us"
+            href="/agewell-50#book"
             className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-[#294D3A] text-[#FAF7F0] text-[15px] font-semibold hover:bg-[#1E3B2B] transition-colors shadow-sm"
           >
             <Calendar className="w-4 h-4 text-[#D6AE70]" />
