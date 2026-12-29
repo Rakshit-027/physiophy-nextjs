@@ -897,6 +897,28 @@ const useCursorGaze = (anchorRef: RefObject< HTMLElement | null >) => {
   const ny = useMotionValue(0)
   const x = useSpring(useTransform(nx, v => v * GAZE.sunEyeX), GAZE.eyeSpring)
   const y = useSpring(useTransform(ny, v => v * GAZE.sunEyeY), GAZE.eyeSpring)
+  // Full directional eye gaze + eyelid/brow expression (up, down, left, right) in 570x796 SVG units
+  const girlEyeX = useSpring(useTransform(nx, v => v * 6.2), GAZE.eyeSpring)
+  const girlEyeY = useSpring(useTransform(ny, v => v * 3.0), GAZE.eyeSpring)
+  // Upper eyelid & lashes follow vertical gaze: lift when looking up, droop softly when looking down
+  const girlLidY = useSpring(useTransform(ny, v => (v < 0 ? v * 2.2 : v * 3.4)), { stiffness: 150, damping: 24, mass: 0.7 })
+  // Subtle eye opening squeeze when looking down vs slightly wider when looking up
+  const girlEyeScaleY = useSpring(useTransform(ny, [-1, 0, 1], [1.08, 1, 0.86]), { stiffness: 140, damping: 24, mass: 0.7 })
+  const girlLidX = useSpring(useTransform(nx, v => v * 1.4), { stiffness: 140, damping: 24, mass: 0.7 })
+  const girlHeadRotate = useSpring(useTransform(nx, v => v * 2.2), { stiffness: 90, damping: 24, mass: 0.9 })
+  const girlHeadX = useSpring(useTransform(nx, v => v * 4.2), { stiffness: 90, damping: 24, mass: 0.9 })
+  const girlHeadY = useSpring(useTransform(ny, v => v * 2.4), { stiffness: 90, damping: 24, mass: 0.9 })
+  const girlBrowY = useSpring(useTransform(ny, v => (v < 0 ? v * 5.2 : v * 2.8)), { stiffness: 130, damping: 22, mass: 0.7 })
+  const girlBrowX = useSpring(useTransform(nx, v => v * 2.4), { stiffness: 120, damping: 22, mass: 0.7 })
+  const girlBrowLeftRotate = useSpring(useTransform(nx, v => v * -2.8), { stiffness: 120, damping: 22, mass: 0.7 })
+  const girlBrowRightRotate = useSpring(useTransform(nx, v => v * 2.2), { stiffness: 120, damping: 22, mass: 0.7 })
+  const girlBlush = useSpring(
+    useTransform([nx, ny], ([lx, ly]: number[]) => {
+      const dist = Math.hypot(lx, ly)
+      return Math.max(0.04, Math.min(0.28, (1 - dist * 0.7) * 0.28))
+    }),
+    { stiffness: 80, damping: 20 }
+  )
 
   useEffect(() => {
     const hero = anchorRef.current?.closest('section')
@@ -926,7 +948,17 @@ const useCursorGaze = (anchorRef: RefObject< HTMLElement | null >) => {
     }
   }, [anchorRef, reduce, nx, ny])
 
-  return { sunEyesStyle: { x, y } }
+  return {
+    sunEyesStyle: { x, y },
+    girlEyesStyle: { x: girlEyeX, y: girlEyeY },
+    girlLidStyle: { x: girlLidX, y: girlLidY },
+    girlEyeOpenStyle: { scaleY: girlEyeScaleY },
+    girlHeadStyle: { x: girlHeadX, y: girlHeadY, rotate: girlHeadRotate },
+    girlBrowStyle: { x: girlBrowX, y: girlBrowY },
+    girlBrowLeftStyle: { rotate: girlBrowLeftRotate },
+    girlBrowRightStyle: { rotate: girlBrowRightRotate },
+    girlBlushStyle: { opacity: girlBlush }
+  }
 }
 
 const LETTERS = ['b', 'r', 'u', 's', 'h', 'a']
@@ -1171,7 +1203,7 @@ const HeroIllustration = () => {
   const offset = LOGO.src ? 0 : INTRO_START
   const [loopsRun, setLoopsRun] = useState(true)
   const ref = useRef< HTMLDivElement >(null)
-  const { sunEyesStyle } = useCursorGaze(ref)
+  const { sunEyesStyle, girlEyesStyle, girlLidStyle, girlEyeOpenStyle, girlHeadStyle, girlBrowStyle, girlBrowLeftStyle, girlBrowRightStyle, girlBlushStyle } = useCursorGaze(ref)
   const reduce = useReduce()
 
   useEffect(() => {
@@ -1220,7 +1252,10 @@ const HeroIllustration = () => {
               }}
             >
               {name === 'girl' ? !GIRL.src ? null : (
-                <div className='lm-girl-breathe group pointer-events-auto relative'>
+                <m.div
+                  className='lm-girl-breathe group pointer-events-auto relative'
+                  style={girlHeadStyle}
+                >
                   <img src={GIRL.src} alt={GIRL.alt} width={GIRL.width} height={GIRL.height} decoding='async' className='block h-auto w-full select-none' />
                   {/* Subtle wind-blown hair layer: masked copy of her back bun only (safely clear of her face & eyes) */}
                   <img
@@ -1232,12 +1267,186 @@ const HeroIllustration = () => {
                     decoding='async'
                     className='lm-hair-bun pointer-events-none absolute inset-0 block h-auto w-full select-none'
                   />
-                  {/* Delicate flowing vector wisps matching her dark espresso hair colour */}
+                  {/* Painterly cursor-tracking eyes (with soft eyelid shadow, two-tone iris & gentle blink) + micro-expression + flowing hair wisps */}
                   <svg
                     aria-hidden
                     viewBox='0 0 570 796'
                     className='pointer-events-none absolute inset-0 h-full w-full overflow-visible'
                   >
+                    <defs>
+                      <clipPath id='lm-girl-eye-left'>
+                        <path d='M254 128 C261 120.5, 278 120.5, 286 128 C280 135.5, 261 135.5, 254 128 Z' />
+                      </clipPath>
+                      <clipPath id='lm-girl-eye-right'>
+                        <path d='M320 128.5 C326 120.5, 341 120.5, 347 128 C341 135.5, 326 135.5, 320 128.5 Z' />
+                      </clipPath>
+                      {/* Realistic soft warm sclera with subtle upper-lid shadow */}
+                      <linearGradient id='lm-sclera-shade' x1='0' y1='0' x2='0' y2='1'>
+                        <stop offset='0%' stopColor='#C6B7A0' />
+                        <stop offset='34%' stopColor='#E9E0CF' />
+                        <stop offset='100%' stopColor='#F1EAE0' />
+                      </linearGradient>
+                      {/* Two-tone warm espresso/chestnut iris */}
+                      <radialGradient id='lm-iris-warm' cx='46%' cy='42%' r='56%'>
+                        <stop offset='0%' stopColor='#523426' />
+                        <stop offset='58%' stopColor='#311F17' />
+                        <stop offset='100%' stopColor='#1D120D' />
+                      </radialGradient>
+                      {/* Soft feathered cheek blush */}
+                      <radialGradient id='lm-cheek-blush' cx='50%' cy='50%' r='50%'>
+                        <stop offset='0%' stopColor='#DF7360' stopOpacity='0.85' />
+                        <stop offset='100%' stopColor='#DF7360' stopOpacity='0' />
+                      </radialGradient>
+                      {/* Seamless warm skin gradient for natural blinking eyelids */}
+                      <linearGradient id='lm-eyelid-skin' x1='0' y1='0' x2='0' y2='1'>
+                        <stop offset='0%' stopColor='#C2845B' />
+                        <stop offset='55%' stopColor='#CB8D63' />
+                        <stop offset='100%' stopColor='#BA7C54' />
+                      </linearGradient>
+                      {/* Generous blink clip masks that fully cover both SVG and painted eyes */}
+                      <clipPath id='lm-blink-clip-left'>
+                        <path d='M247 128 C255 117.5, 283 117.5, 292 128 C283 137.8, 256 137.8, 247 128 Z' />
+                      </clipPath>
+                      <clipPath id='lm-blink-clip-right'>
+                        <path d='M315 128 C322 117.5, 344 117.5, 352 128 C344 137.8, 322 137.8, 315 128 Z' />
+                      </clipPath>
+                    </defs>
+
+                    {/* Gentle warm blush brightening as cursor approaches her */}
+                    <m.g style={girlBlushStyle}>
+                      <ellipse cx='252' cy='154' rx='22' ry='12' fill='url(#lm-cheek-blush)' />
+                      <ellipse cx='348' cy='152' rx='18' ry='11' fill='url(#lm-cheek-blush)' />
+                    </m.g>
+
+                    {/* Mask static painted eyebrows with matched forehead skin tone so real brows animate cleanly */}
+                    <g>
+                      <path
+                        d='M248.5 111.5 C253.5 100.5, 267.5 97.5, 289.5 99 C296 99.5, 297.5 109.5, 292 111.5 C282 112.8, 262 111.5, 250.5 113.5 Z'
+                        fill='#C98659'
+                      />
+                      <path
+                        d='M319 108.5 C319.5 99, 328 97.8, 345.5 99.5 C349.5 100, 350.5 108.8, 348.5 110.5 C340 111, 326 111, 319.5 110.5 Z'
+                        fill='#C78757'
+                      />
+                    </g>
+
+                    {/* Animated gouache-matched eyebrows tracking cursor up/down/sideways with subtle tilt */}
+                    <m.g style={girlBrowStyle} fill='#2E2019'>
+                      <m.path
+                        style={{ ...girlBrowLeftStyle, transformOrigin: '272px 104px' }}
+                        d='M249.5 109.2 C255.5 101.2, 269 98.4, 287.5 100.6 C291.8 101.1, 294 104.2, 292.8 107 C291.2 109.5, 286 108.5, 279.5 106.8 C270 104.5, 259.5 105.6, 251.5 110.8 C249.8 111.8, 248.5 110.6, 249.5 109.2 Z'
+                      />
+                      <m.path
+                        style={{ ...girlBrowRightStyle, transformOrigin: '335px 104px' }}
+                        d='M321 106.8 C320.8 103.2, 323.8 100.4, 328.8 99.8 C337.2 99, 344.5 101.2, 348.8 105 C350 106.2, 349.2 108.8, 347 108.2 C341 106, 332.5 105.2, 325.5 108 C322.8 109.2, 321.2 108.2, 321 106.8 Z'
+                      />
+                    </m.g>
+
+                    {/* Left eye (viewer left): eye opening, moving iris, dynamic upper lid & lashes + full eyelid blink */}
+                    <g>
+                      <m.g style={{ ...girlEyeOpenStyle, transformOrigin: '270px 128px' }}>
+                        <g clipPath='url(#lm-girl-eye-left)'>
+                          <path d='M250 118 H292 V140 H250 Z' fill='url(#lm-sclera-shade)' />
+                          <m.g style={girlEyesStyle}>
+                            <circle cx='271.5' cy='128.5' r='8.2' fill='url(#lm-iris-warm)' />
+                            <circle cx='271.5' cy='128.5' r='4.0' fill='#150E0A' />
+                            <circle cx='274.2' cy='125.6' r='1.5' fill='#FAF5EB' opacity='0.9' />
+                            <circle cx='268.8' cy='130.8' r='0.8' fill='#FAF5EB' opacity='0.45' />
+                          </m.g>
+                          {/* Upper eyelid skin-tone veil descending smoothly when looking down */}
+                          <m.path
+                            style={girlLidStyle}
+                            d='M248 112 H292 V124 C281 119.5, 260 119.5, 248 124 Z'
+                            fill='#C98A5F'
+                          />
+                        </g>
+                        <m.g style={girlLidStyle} className='lm-girl-open-lash'>
+                          <path
+                            d='M252 128 C260 119.5, 279 119.5, 287 128'
+                            fill='none'
+                            stroke='#281C16'
+                            strokeWidth='2.8'
+                            strokeLinecap='round'
+                          />
+                          <g fill='none' stroke='#281C16' strokeWidth='1.35' strokeLinecap='round' opacity='0.88'>
+                            <path d='M254.5 126.2 C251 124.2, 248.8 122, 247.5 120.8' />
+                            <path d='M259 123.2 C256.8 120.5, 255.6 118.4, 254.8 117.2' />
+                            <path d='M265 121 C264 118.5, 263.5 117, 263.2 116' />
+                          </g>
+                        </m.g>
+                      </m.g>
+                      {/* Blinking skin-tone upper eyelid + subtle closed-lash line */}
+                      <g clipPath='url(#lm-blink-clip-left)'>
+                        <g className='lm-girl-blink-lid'>
+                          <path
+                            d='M245 114 H295 V132 C282 137.5, 258 137.5, 245 132 Z'
+                            fill='url(#lm-eyelid-skin)'
+                          />
+                          <path
+                            d='M252 129.5 C261 134, 277.5 133.8, 286.5 129'
+                            fill='none'
+                            stroke='#281C16'
+                            strokeWidth='1.8'
+                            strokeLinecap='round'
+                            opacity='0.72'
+                          />
+                        </g>
+                      </g>
+                    </g>
+
+                    {/* Right eye (viewer right): eye opening, moving iris, dynamic upper lid & lashes + full eyelid blink */}
+                    <g>
+                      <m.g style={{ ...girlEyeOpenStyle, transformOrigin: '334px 128px' }}>
+                        <g clipPath='url(#lm-girl-eye-right)'>
+                          <path d='M316 118 H352 V140 H316 Z' fill='url(#lm-sclera-shade)' />
+                          <m.g style={girlEyesStyle}>
+                            <circle cx='333.5' cy='128.5' r='7.8' fill='url(#lm-iris-warm)' />
+                            <circle cx='333.5' cy='128.5' r='3.8' fill='#150E0A' />
+                            <circle cx='336.0' cy='125.6' r='1.4' fill='#FAF5EB' opacity='0.9' />
+                            <circle cx='331.0' cy='130.8' r='0.75' fill='#FAF5EB' opacity='0.45' />
+                          </m.g>
+                          {/* Upper eyelid skin-tone veil descending smoothly when looking down */}
+                          <m.path
+                            style={girlLidStyle}
+                            d='M314 112 H354 V124 C343 119.5, 325 119.5, 314 124 Z'
+                            fill='#C98A5F'
+                          />
+                        </g>
+                        <m.g style={girlLidStyle} className='lm-girl-open-lash'>
+                          <path
+                            d='M319 128.5 C325.5 119.5, 342 119.5, 348 128'
+                            fill='none'
+                            stroke='#281C16'
+                            strokeWidth='2.6'
+                            strokeLinecap='round'
+                          />
+                          <g fill='none' stroke='#281C16' strokeWidth='1.3' strokeLinecap='round' opacity='0.88'>
+                            <path d='M337 121 C337.8 118.6, 338.8 117, 339.5 116' />
+                            <path d='M342 122.8 C344 120.5, 345.6 118.8, 347 117.8' />
+                            <path d='M346.2 126 C348.8 124.2, 350.6 122.6, 352 121.4' />
+                          </g>
+                        </m.g>
+                      </m.g>
+                      {/* Blinking skin-tone upper eyelid + subtle closed-lash line */}
+                      <g clipPath='url(#lm-blink-clip-right)'>
+                        <g className='lm-girl-blink-lid'>
+                          <path
+                            d='M313 114 H355 V132 C343 137.5, 324 137.5, 313 132 Z'
+                            fill='url(#lm-eyelid-skin)'
+                          />
+                          <path
+                            d='M319.5 129.5 C327 134, 340 133.8, 347.5 129'
+                            fill='none'
+                            stroke='#281C16'
+                            strokeWidth='1.75'
+                            strokeLinecap='round'
+                            opacity='0.72'
+                          />
+                        </g>
+                      </g>
+                    </g>
+
+                    {/* Gentle wind-swept hair wisps */}
                     <path
                       d='M178 168 C154 176, 144 196, 134 214'
                       fill='none'
@@ -1266,7 +1475,7 @@ const HeroIllustration = () => {
                   {GIRL.hoverSrc ? (
                     <img src={GIRL.hoverSrc} alt='' width={GIRL.width} height={GIRL.height} decoding='async' className='absolute inset-0 block h-auto w-full opacity-0 transition-opacity duration-500 ease-out group-hover:opacity-100' />
                   ) : null}
-                </div>
+                </m.div>
               ) : name === 'sun' ? (
                 <div className='lm-piece lm-touchable'>
                   <LumoraSunCharacter className='block h-auto w-full overflow-visible' eyesStyle={sunEyesStyle} />
@@ -1378,8 +1587,41 @@ const BLOCK_CSS = `
   0%, 100% { transform: rotate(0deg); }
   50% { transform: rotate(-8deg) translate(2px, -1px); }
 }
+.lm-girl-blink-lid {
+  transform: translateY(-24px);
+  opacity: 0;
+  animation: lm-eyelid-blink 9.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+.lm-girl-open-lash {
+  animation: lm-open-lash-blink 9.2s ease-in-out infinite;
+}
+@keyframes lm-eyelid-blink {
+  0%, 95.8%, 100% {
+    transform: translateY(-24px);
+    opacity: 0;
+  }
+  96.6% {
+    opacity: 0.92;
+  }
+  97.3% {
+    transform: translateY(-2px);
+    opacity: 0.92;
+  }
+  98.6% {
+    transform: translateY(-24px);
+    opacity: 0;
+  }
+}
+@keyframes lm-open-lash-blink {
+  0%, 96.1%, 98.4%, 100% {
+    opacity: 1;
+  }
+  97%, 97.6% {
+    opacity: 0.15;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
-  .lm-girl-breathe, .lm-hair-bun, .lm-wisp-1, .lm-wisp-2, .lm-wisp-3 { animation: none !important; }
+  .lm-girl-breathe, .lm-hair-bun, .lm-wisp-1, .lm-wisp-2, .lm-wisp-3, .lm-girl-blink-lid, .lm-girl-open-lash { animation: none !important; }
 }
 @media (min-width: 480px) { .lm-illustration { width: 190%; margin-left: -36.6%; } }
 @media (min-width: 640px) { .lm-illustration { width: 165%; margin-left: -25.2%; } }
