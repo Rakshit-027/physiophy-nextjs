@@ -24,6 +24,8 @@ import {
   ShieldCheck,
   Star,
 } from "lucide-react";
+import { AGEWELL_CATEGORIES } from "./ageWellData";
+import VerticalContactForm from "@/app/components/VerticalContactForm/VerticalContactForm";
 
 const HERO_IMAGE =
   "https://pub-a7f45f6876d940e886d6fcc8881a4610.r2.dev/her-health/womens-fitness-active-ageing.jpg";
@@ -606,63 +608,89 @@ export function AgeWellBookingSection() {
     <section id="book" className="w-full bg-[#FAF7F0] py-20 sm:py-24">
       <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
         <div className="rounded-[32px] bg-white border border-[#E4DCC7] overflow-hidden grid grid-cols-1 lg:grid-cols-12 shadow-[0_22px_50px_-30px_rgba(41,77,58,0.22)]">
-          {/* Left: Warm Clinic Info */}
-          <div className="lg:col-span-7 p-8 sm:p-10 lg:p-12 space-y-6">
-            <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#718B72] mb-2">
-                Visit or Request a Home Visit
-              </p>
-              <h2 className="font-lora text-3xl sm:text-4xl font-semibold text-[#294D3A]">
-                Two welcoming clinics across Nagpur
-              </h2>
+          {/* Left: Warm Clinic Info + Quick Actions */}
+          <div className="lg:col-span-6 p-8 sm:p-10 lg:p-12 space-y-6 flex flex-col justify-between">
+            <div className="space-y-6">
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#718B72] mb-2">
+                  Visit or Request a Home Visit
+                </p>
+                <h2 className="font-lora text-3xl sm:text-4xl font-semibold text-[#294D3A]">
+                  Two welcoming clinics across Nagpur
+                </h2>
+                <p className="text-[15.5px] text-[#4A594F] mt-3 leading-relaxed">
+                  Leave your details for a calm, unhurried callback — or reach
+                  our Dhantoli or Kharbi team directly.
+                </p>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div className="rounded-2xl bg-[#FAF7F0] border border-[#E6DFCE] p-5 space-y-2.5">
+                  <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#718B72]">
+                    <MapPin className="w-4 h-4" />
+                    Dhantoli Branch
+                  </div>
+                  <p className="text-[14.5px] text-[#3E4C43] leading-relaxed">
+                    Ground Floor, Hyatt Medicare, Besides Get Wel Hospital,
+                    Dhantoli, Nagpur 440012
+                  </p>
+                  <a
+                    href="tel:+919970127614"
+                    className="inline-flex items-center gap-2 text-[15px] font-semibold text-[#294D3A] hover:text-[#718B72] pt-1"
+                  >
+                    <Phone className="w-4 h-4 text-[#718B72]" />
+                    +91 99701 27614
+                  </a>
+                </div>
+
+                <div className="rounded-2xl bg-[#FAF7F0] border border-[#E6DFCE] p-5 space-y-2.5">
+                  <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#718B72]">
+                    <MapPin className="w-4 h-4" />
+                    Kharbi Branch
+                  </div>
+                  <p className="text-[14.5px] text-[#3E4C43] leading-relaxed">
+                    Plot No 83, Beside Bhavan&apos;s School Gate No 1, Shrikrishna
+                    Nagar, Kharbi, Nagpur 440024
+                  </p>
+                  <a
+                    href="tel:+917020427614"
+                    className="inline-flex items-center gap-2 text-[15px] font-semibold text-[#294D3A] hover:text-[#718B72] pt-1"
+                  >
+                    <Phone className="w-4 h-4 text-[#718B72]" />
+                    +91 70204 27614
+                  </a>
+                </div>
+              </div>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div className="rounded-2xl bg-[#FAF7F0] border border-[#E6DFCE] p-5 space-y-2.5">
-                <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#718B72]">
-                  <MapPin className="w-4 h-4" />
-                  Dhantoli Branch
-                </div>
-                <p className="text-[14.5px] text-[#3E4C43] leading-relaxed">
-                  Ground Floor, Hyatt Medicare, Besides Get Wel Hospital,
-                  Dhantoli, Nagpur 440012
-                </p>
+            <div className="space-y-4 pt-2">
+              <div className="flex items-center gap-2 text-[15px] text-[#4A594F]">
+                <Clock className="w-4.5 h-4.5 text-[#718B72] shrink-0" />
+                <span>Monday – Saturday · 9:00 AM – 6:00 PM</span>
+              </div>
+              <div className="flex flex-wrap gap-3">
                 <a
                   href="tel:+919970127614"
-                  className="inline-flex items-center gap-2 text-[15px] font-semibold text-[#294D3A] hover:text-[#718B72] pt-1"
+                  className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full border-2 border-[#294D3A]/20 bg-[#FAF7F0] text-[#294D3A] text-[14.5px] font-semibold hover:border-[#294D3A] transition-colors"
                 >
                   <Phone className="w-4 h-4 text-[#718B72]" />
-                  +91 99701 27614
+                  Call Us
                 </a>
-              </div>
-
-              <div className="rounded-2xl bg-[#FAF7F0] border border-[#E6DFCE] p-5 space-y-2.5">
-                <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#718B72]">
-                  <MapPin className="w-4 h-4" />
-                  Kharbi Branch
-                </div>
-                <p className="text-[14.5px] text-[#3E4C43] leading-relaxed">
-                  Plot No 83, Beside Bhavan&apos;s School Gate No 1, Shrikrishna
-                  Nagar, Kharbi, Nagpur 440024
-                </p>
                 <a
-                  href="tel:+917020427614"
-                  className="inline-flex items-center gap-2 text-[15px] font-semibold text-[#294D3A] hover:text-[#718B72] pt-1"
+                  href="https://wa.me/919970127614"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-[#EBF1EB] border border-[#CBD8CB] text-[#294D3A] text-[14.5px] font-semibold hover:bg-[#DCE7DC] transition-colors"
                 >
-                  <Phone className="w-4 h-4 text-[#718B72]" />
-                  +91 70204 27614
+                  <MessageCircle className="w-4 h-4 text-[#294D3A]" />
+                  WhatsApp
                 </a>
               </div>
-            </div>
-
-            <div className="flex items-center gap-2 text-[15px] text-[#4A594F]">
-              <Clock className="w-4.5 h-4.5 text-[#718B72] shrink-0" />
-              <span>Monday – Saturday · 9:00 AM – 6:00 PM</span>
             </div>
           </div>
 
-          {/* Right: Forest Green Booking Panel */}
-          <div className="lg:col-span-5 bg-[#294D3A] text-[#FAF7F0] p-8 sm:p-10 lg:p-12 flex flex-col justify-between gap-8 relative overflow-hidden">
+          {/* Right: Forest Green Contact Form Panel */}
+          <div className="lg:col-span-6 bg-[#294D3A] text-[#FAF7F0] p-8 sm:p-10 lg:p-12 flex flex-col justify-center gap-6 relative overflow-hidden">
             <div
               aria-hidden="true"
               className="pointer-events-none absolute -top-20 -right-20 w-64 h-64 rounded-full"
@@ -672,45 +700,25 @@ export function AgeWellBookingSection() {
               }}
             />
 
-            <div className="relative space-y-3">
+            <div className="relative space-y-2">
               <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#D6AE70]">
                 Book an Appointment
               </p>
               <h3 className="font-lora text-2xl sm:text-3xl font-semibold leading-snug text-white">
-                Help yourself or a loved one move with comfort
+                Arrange a gentle 1-on-1 assessment
               </h3>
-              <p className="text-[15.5px] text-[#DCE6DC] leading-relaxed">
-                Arrange a calm, unhurried 1-on-1 assessment at our clinic or
-                request a certified physiotherapist at home.
-              </p>
             </div>
 
-            <div className="relative space-y-3">
-              <Link
-                href="/contact-us"
-                className="flex items-center justify-center gap-2.5 w-full py-4 rounded-full bg-[#D6AE70] text-[#294D3A] text-[15.5px] font-bold hover:bg-[#E2BE84] transition-colors"
-              >
-                <Calendar className="w-4.5 h-4.5" />
-                Book an Appointment
-              </Link>
-              <div className="grid grid-cols-2 gap-3">
-                <a
-                  href="tel:+919970127614"
-                  className="flex items-center justify-center gap-2 py-3.5 rounded-full border border-white/25 text-white text-[14.5px] font-semibold hover:bg-white/10 transition-colors"
-                >
-                  <Phone className="w-4 h-4" />
-                  Call Us
-                </a>
-                <a
-                  href="https://wa.me/919970127614"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center justify-center gap-2 py-3.5 rounded-full border border-[#D6AE70]/50 text-[#F2DFB8] text-[14.5px] font-semibold hover:bg-[#D6AE70]/15 transition-colors"
-                >
-                  <MessageCircle className="w-4 h-4" />
-                  WhatsApp
-                </a>
-              </div>
+            <div className="relative">
+              <VerticalContactForm
+                theme="agewell"
+                brandName="AgeWell 50+"
+                showVisitType
+                options={AGEWELL_CATEGORIES.map((cat) => ({
+                  label: `${cat.number}. ${cat.shortTitle}`,
+                  value: cat.title,
+                }))}
+              />
             </div>
           </div>
         </div>

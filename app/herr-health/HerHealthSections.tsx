@@ -25,6 +25,7 @@ import {
   Users,
 } from "lucide-react";
 import { HER_HEALTH_CATEGORIES } from "./herHealthData";
+import VerticalContactForm from "@/app/components/VerticalContactForm/VerticalContactForm";
 
 const CONDITION_TABS = [
   {
@@ -533,97 +534,70 @@ export function BookingSection() {
     <section id="book" className="w-full bg-white py-20 sm:py-24">
       <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
         <div className="rounded-[28px] bg-[#F8F6F1] border border-[#E4DDD0] overflow-hidden grid grid-cols-1 lg:grid-cols-12">
-          {/* Left: Real Nagpur Clinics */}
-          <div className="lg:col-span-7 p-8 sm:p-10 lg:p-12 space-y-6">
-            <div>
-              <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#D24B3E] mb-2">
-                Visit Herr Health by PhysioPhy
-              </p>
-              <h2 className="font-hh-display text-3xl sm:text-4xl font-extrabold uppercase tracking-[-0.02em] text-[#121212]">
-                Two clinics in Nagpur, ready for you
-              </h2>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div className="rounded-2xl bg-white border border-[#E4DDD0] p-5 space-y-2.5">
-                <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#28633C]">
-                  <MapPin className="w-3.5 h-3.5" />
-                  Dhantoli Branch
-                </div>
-                <p className="text-xs sm:text-[13px] text-[#4A4A48] leading-relaxed">
-                  Ground Floor, Hyatt Medicare, Besides Get Wel Hospital,
-                  Dhantoli, Nagpur 440012
+          {/* Left: Real Nagpur Clinics + Quick Actions */}
+          <div className="lg:col-span-6 p-8 sm:p-10 lg:p-12 space-y-6 flex flex-col justify-between">
+            <div className="space-y-6">
+              <div>
+                <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#D24B3E] mb-2">
+                  Visit Herr Health by PhysioPhy
                 </p>
-                <a
-                  href="tel:+919970127614"
-                  className="inline-flex items-center gap-1.5 text-sm font-bold text-[#121212] hover:text-[#D24B3E] transition-colors pt-1"
-                >
-                  <Phone className="w-3.5 h-3.5 text-[#D24B3E]" />
-                  +91 99701 27614
-                </a>
+                <h2 className="font-hh-display text-3xl sm:text-4xl font-extrabold uppercase tracking-[-0.02em] text-[#121212]">
+                  Two clinics in Nagpur, ready for you
+                </h2>
+                <p className="text-sm sm:text-base text-[#4A4A48] mt-3 leading-relaxed">
+                  Fill out the private callback form or reach out directly to our
+                  women&apos;s health physiotherapists at Dhantoli or Kharbi.
+                </p>
               </div>
 
-              <div className="rounded-2xl bg-white border border-[#E4DDD0] p-5 space-y-2.5">
-                <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#28633C]">
-                  <MapPin className="w-3.5 h-3.5" />
-                  Kharbi Branch
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div className="rounded-2xl bg-white border border-[#E4DDD0] p-5 space-y-2.5">
+                  <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#28633C]">
+                    <MapPin className="w-3.5 h-3.5" />
+                    Dhantoli Branch
+                  </div>
+                  <p className="text-xs sm:text-[13px] text-[#4A4A48] leading-relaxed">
+                    Ground Floor, Hyatt Medicare, Besides Get Wel Hospital,
+                    Dhantoli, Nagpur 440012
+                  </p>
+                  <a
+                    href="tel:+919970127614"
+                    className="inline-flex items-center gap-1.5 text-sm font-bold text-[#121212] hover:text-[#D24B3E] transition-colors pt-1"
+                  >
+                    <Phone className="w-3.5 h-3.5 text-[#D24B3E]" />
+                    +91 99701 27614
+                  </a>
                 </div>
-                <p className="text-xs sm:text-[13px] text-[#4A4A48] leading-relaxed">
-                  Plot No 83, Beside Bhavan&apos;s School Gate No 1, Shrikrishna
-                  Nagar, Kharbi, Nagpur 440024
-                </p>
-                <a
-                  href="tel:+917020427614"
-                  className="inline-flex items-center gap-1.5 text-sm font-bold text-[#121212] hover:text-[#D24B3E] transition-colors pt-1"
-                >
-                  <Phone className="w-3.5 h-3.5 text-[#D24B3E]" />
-                  +91 70204 27614
-                </a>
+
+                <div className="rounded-2xl bg-white border border-[#E4DDD0] p-5 space-y-2.5">
+                  <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#28633C]">
+                    <MapPin className="w-3.5 h-3.5" />
+                    Kharbi Branch
+                  </div>
+                  <p className="text-xs sm:text-[13px] text-[#4A4A48] leading-relaxed">
+                    Plot No 83, Beside Bhavan&apos;s School Gate No 1, Shrikrishna
+                    Nagar, Kharbi, Nagpur 440024
+                  </p>
+                  <a
+                    href="tel:+917020427614"
+                    className="inline-flex items-center gap-1.5 text-sm font-bold text-[#121212] hover:text-[#D24B3E] transition-colors pt-1"
+                  >
+                    <Phone className="w-3.5 h-3.5 text-[#D24B3E]" />
+                    +91 70204 27614
+                  </a>
+                </div>
               </div>
             </div>
 
-            <div className="flex items-center gap-2 text-xs sm:text-sm text-[#4A4A48] pt-1">
-              <Clock className="w-4 h-4 text-[#28633C] shrink-0" />
-              <span>Monday – Saturday · 9:00 AM – 6:00 PM</span>
-            </div>
-          </div>
-
-          {/* Right: Ink Action Card with Coral Primary CTA */}
-          <div className="lg:col-span-5 bg-[#121212] text-white p-8 sm:p-10 lg:p-12 flex flex-col justify-between gap-8 relative overflow-hidden">
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute -top-16 -right-16 w-60 h-60 rounded-full"
-              style={{
-                background:
-                  "radial-gradient(circle, rgba(210,75,62,0.28) 0%, rgba(18,18,18,0) 70%)",
-              }}
-            />
-
-            <div className="relative space-y-3">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#FD9D82]">
-                Book Appointment
-              </p>
-              <h3 className="font-hh-display text-2xl sm:text-3xl font-extrabold uppercase leading-snug">
-                Start your private Herr Health consultation
-              </h3>
-              <p className="text-sm text-[#CFC9BC] leading-relaxed">
-                Speak directly with our women&apos;s health physiotherapists to
-                choose the right vertical or personalised care plan.
-              </p>
-            </div>
-
-            <div className="relative space-y-3">
-              <Link
-                href="/contact-us"
-                className="flex items-center justify-center gap-2 w-full py-3.5 rounded-full bg-[#D24B3E] text-white text-sm font-semibold hover:bg-[#B93F33] transition-colors shadow-[0_12px_28px_-12px_rgba(210,75,62,0.8)]"
-              >
-                <Calendar className="w-4 h-4" />
-                Book Consultation Online
-              </Link>
-              <div className="grid grid-cols-2 gap-3">
+            <div className="space-y-4 pt-2">
+              <div className="flex items-center gap-2 text-xs sm:text-sm text-[#4A4A48]">
+                <Clock className="w-4 h-4 text-[#28633C] shrink-0" />
+                <span>Monday – Saturday · 9:00 AM – 6:00 PM</span>
+              </div>
+              <div className="flex flex-wrap gap-3">
                 <a
                   href="tel:+919970127614"
-                  className="flex items-center justify-center gap-1.5 py-3 rounded-full border border-white/20 text-white text-xs sm:text-sm font-semibold hover:border-[#FD9D82] hover:text-[#FD9D82] transition-colors"
+                  className="inline-flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-full border border-[#D8CFC0] bg-white text-[#121212] text-xs sm:text-sm font-semibold hover:border-[#D24B3E] hover:text-[#D24B3E] transition-colors"
                 >
                   <Phone className="w-4 h-4" />
                   Call Clinic
@@ -632,12 +606,44 @@ export function BookingSection() {
                   href="https://wa.me/919970127614"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center justify-center gap-1.5 py-3 rounded-full border border-[#28633C] bg-[#28633C]/25 text-[#D8EDE0] text-xs sm:text-sm font-semibold hover:bg-[#28633C]/45 transition-colors"
+                  className="inline-flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-full bg-[#28633C] text-white text-xs sm:text-sm font-semibold hover:bg-[#1F4F30] transition-colors"
                 >
                   <MessageCircle className="w-4 h-4" />
                   WhatsApp
                 </a>
               </div>
+            </div>
+          </div>
+
+          {/* Right: Ink Contact Form Panel with Coral Accents */}
+          <div className="lg:col-span-6 bg-[#121212] text-white p-8 sm:p-10 lg:p-12 flex flex-col justify-center gap-6 relative overflow-hidden">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -top-16 -right-16 w-60 h-60 rounded-full"
+              style={{
+                background:
+                  "radial-gradient(circle, rgba(210,75,62,0.24) 0%, rgba(18,18,18,0) 70%)",
+              }}
+            />
+
+            <div className="relative space-y-2">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#FD9D82]">
+                Private Inquiry
+              </p>
+              <h3 className="font-hh-display text-2xl sm:text-3xl font-extrabold uppercase leading-snug">
+                Request a Herr Health callback
+              </h3>
+            </div>
+
+            <div className="relative">
+              <VerticalContactForm
+                theme="herr-health"
+                brandName="Herr Health"
+                options={HER_HEALTH_CATEGORIES.map((cat) => ({
+                  label: `${cat.number}. ${cat.shortTitle}`,
+                  value: cat.title,
+                }))}
+              />
             </div>
           </div>
         </div>
