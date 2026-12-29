@@ -140,15 +140,15 @@ const reviewsData: Review[] = [
 
 const sliderImages = [
   {
-    url: 'https://zlmsmdibvnnhxthvdhhf.supabase.co/storage/v1/object/public/media/slider/image-3-3-3-3.jpeg',
+    url: 'https://pub-a7f45f6876d940e886d6fcc8881a4610.r2.dev/supabase/media/slider/image-3-3-3-3.jpeg',
     slogan: "Expert Physical Therapy Care",
   },
   {
-    url: "https://zlmsmdibvnnhxthvdhhf.supabase.co/storage/v1/object/public/media/slider/sc2.jpeg",
+    url: "https://pub-a7f45f6876d940e886d6fcc8881a4610.r2.dev/supabase/media/slider/sc2.jpeg",
     slogan: "State-of-the-Art Facilities",
   },
   {
-    url: "https://zlmsmdibvnnhxthvdhhf.supabase.co/storage/v1/object/public/media/slider/sc3.jpeg",
+    url: "https://pub-a7f45f6876d940e886d6fcc8881a4610.r2.dev/supabase/media/slider/sc3.jpeg",
     slogan: "Advanced Rehabilitation Solutions",
   },
 ];
@@ -211,7 +211,7 @@ const Home = () => {
         <meta name="robots" content="index, follow" />
         <meta property="og:title" content="Physiophy - Your Bridge Between Disability and Ability" />
         <meta property="og:description" content="Personalized physiotherapy treatments to help you move better, feel stronger, and live pain-free." />
-        <meta property="og:image" content="https://zlmsmdibvnnhxthvdhhf.supabase.co/storage/v1/object/public/ScrollSlider/Hero/WhatsApp%20Image%202025-02-24%20at%207.37.45%20PM%20(1).jpeg" />
+        <meta property="og:image" content="https://pub-a7f45f6876d940e886d6fcc8881a4610.r2.dev/supabase/scrollslider/hero/whatsapp-image-2025-02-24-at-7-37-45-pm-1.jpeg" />
         <meta property="og:url" content="https://www.physiophy.com/" />
         <meta property="og:type" content="website" />
         <link rel="canonical" href="https://www.physiophy.com/" />

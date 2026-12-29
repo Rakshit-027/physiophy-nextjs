@@ -173,7 +173,7 @@ export default function PatientVideos() {
       accentColor: "#6c68dd",
       src: "https://zlmsmdibvnnhxthvdhhf.supabase.co/storage/v1/object/public/media/reels/Patientsix.mp4",
       poster:
-        "https://zlmsmdibvnnhxthvdhhf.supabase.co/storage/v1/object/public/ScrollSlider/thumb/Siddharth%20(Spinal%20Cord%20Injury).jpg",
+        "https://pub-a7f45f6876d940e886d6fcc8881a4610.r2.dev/supabase/scrollslider/thumb/siddharth-spinal-cord-injury.jpg",
     },
     {
       id: 2,
@@ -182,7 +182,7 @@ export default function PatientVideos() {
       accentColor: "#0284c7",
       src: "https://zlmsmdibvnnhxthvdhhf.supabase.co/storage/v1/object/public/media/reels/VID-20250207-WA0001.mp4",
       poster:
-        "https://zlmsmdibvnnhxthvdhhf.supabase.co/storage/v1/object/public/ScrollSlider/thumb/Rakshit%20(GBS).jpg",
+        "https://pub-a7f45f6876d940e886d6fcc8881a4610.r2.dev/supabase/scrollslider/thumb/rakshit-gbs.jpg",
     },
     {
       id: 3,
@@ -191,7 +191,7 @@ export default function PatientVideos() {
       accentColor: "#d97706",
       src: "https://zlmsmdibvnnhxthvdhhf.supabase.co/storage/v1/object/public/media/reels/Patientseven.mp4",
       poster:
-        "https://zlmsmdibvnnhxthvdhhf.supabase.co/storage/v1/object/public/ScrollSlider/thumb/Bhavika%20(Developmental%20Delay).jpg",
+        "https://pub-a7f45f6876d940e886d6fcc8881a4610.r2.dev/supabase/scrollslider/thumb/bhavika-developmental-delay.jpg",
     },
   ];
 

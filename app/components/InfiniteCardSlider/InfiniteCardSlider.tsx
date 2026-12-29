@@ -12,14 +12,14 @@ interface Card {
 }
 
 const sampleCards: Card[] = [
-  { id: 1, image: "https://zlmsmdibvnnhxthvdhhf.supabase.co/storage/v1/object/public/ScrollSlider//DSC05364.JPG" },
-  { id: 3, image: "https://zlmsmdibvnnhxthvdhhf.supabase.co/storage/v1/object/public/ScrollSlider//Photos%203.jpg" },
-  { id: 4, image: "https://zlmsmdibvnnhxthvdhhf.supabase.co/storage/v1/object/public/ScrollSlider//Photos%209.jpg" },
-  { id: 5, image: "https://zlmsmdibvnnhxthvdhhf.supabase.co/storage/v1/object/public/ScrollSlider//WhatsApp%20Image%202024-05-17%20at%203.26.45%20PM%20(1).jpeg" },
-  { id: 6, image: "https://zlmsmdibvnnhxthvdhhf.supabase.co/storage/v1/object/public/ScrollSlider//WhatsApp%20Image%202024-05-17%20at%204.34.13%20PM%20(1).jpeg" },
-  { id: 8, image: "https://zlmsmdibvnnhxthvdhhf.supabase.co/storage/v1/object/public/ScrollSlider//WhatsApp%20Image%202024-05-17%20at%204.36.46%20PM.jpeg" },
-  { id: 9, image: "https://zlmsmdibvnnhxthvdhhf.supabase.co/storage/v1/object/public/ScrollSlider//WhatsApp%20Image%202024-05-17%20at%205.23.50%20PM.jpeg" },
-  { id: 10, image: "https://zlmsmdibvnnhxthvdhhf.supabase.co/storage/v1/object/public/ScrollSlider//WhatsApp%20Image%202024-06-06%20at%2012.16.48%20AM.jpeg" },
+  { id: 1, image: "https://pub-a7f45f6876d940e886d6fcc8881a4610.r2.dev/supabase/scrollslider/dsc05364.jpg" },
+  { id: 3, image: "https://pub-a7f45f6876d940e886d6fcc8881a4610.r2.dev/supabase/scrollslider/photos-3.jpg" },
+  { id: 4, image: "https://pub-a7f45f6876d940e886d6fcc8881a4610.r2.dev/supabase/scrollslider/photos-9.jpg" },
+  { id: 5, image: "https://pub-a7f45f6876d940e886d6fcc8881a4610.r2.dev/supabase/scrollslider/whatsapp-image-2024-05-17-at-3-26-45-pm-1.jpeg" },
+  { id: 6, image: "https://pub-a7f45f6876d940e886d6fcc8881a4610.r2.dev/supabase/scrollslider/whatsapp-image-2024-05-17-at-4-34-13-pm-1.jpeg" },
+  { id: 8, image: "https://pub-a7f45f6876d940e886d6fcc8881a4610.r2.dev/supabase/scrollslider/whatsapp-image-2024-05-17-at-4-36-46-pm.jpeg" },
+  { id: 9, image: "https://pub-a7f45f6876d940e886d6fcc8881a4610.r2.dev/supabase/scrollslider/whatsapp-image-2024-05-17-at-5-23-50-pm.jpeg" },
+  { id: 10, image: "https://pub-a7f45f6876d940e886d6fcc8881a4610.r2.dev/supabase/scrollslider/whatsapp-image-2024-06-06-at-12-16-48-am.jpeg" },
 ];
 
 const InfiniteCardSlider = () => {

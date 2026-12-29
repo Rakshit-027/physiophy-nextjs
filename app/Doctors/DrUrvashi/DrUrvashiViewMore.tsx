@@ -48,7 +48,7 @@ const DrUrvashiViewMore = () => {
           <div className="tanvi-profile-image-container">
             <div className="tanvi-profile-image-wrapper">
               <Image
-                src="https://zlmsmdibvnnhxthvdhhf.supabase.co/storage/v1/object/public/ScrollSlider/docs/cropped_image%20(2).png"
+                src="https://pub-a7f45f6876d940e886d6fcc8881a4610.r2.dev/supabase/scrollslider/docs/cropped-image-2.png"
                 alt="Dr. Urvashi"
                 width={200}
                 height={200}

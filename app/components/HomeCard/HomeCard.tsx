@@ -90,10 +90,10 @@ const HomeCard = () => {
   };
 
   const images: SlideImage[] = [
-    { src: "https://zlmsmdibvnnhxthvdhhf.supabase.co/storage/v1/object/public/media/celeb/With%20Dr.%20Ali%20Irani%20(1).jpg", alt: "Slide 1" },
-    { src: "https://zlmsmdibvnnhxthvdhhf.supabase.co/storage/v1/object/public/media/celeb/With%20Paresh%20Rawal%20(1).jpg", alt: "Slide 2" },
-    { src: "https://zlmsmdibvnnhxthvdhhf.supabase.co/storage/v1/object/public/media/celeb/Dr.%20Tanu%20Jain%20(1).jpg", alt: "Slide 3" },
-    { src: "https://zlmsmdibvnnhxthvdhhf.supabase.co/storage/v1/object/public/media/celeb/With%20Dr.%20Velumani%20sir%20(1).jpg", alt: "Slide 4" },
+    { src: "https://pub-a7f45f6876d940e886d6fcc8881a4610.r2.dev/supabase/media/celeb/with-dr-ali-irani-1.jpg", alt: "Slide 1" },
+    { src: "https://pub-a7f45f6876d940e886d6fcc8881a4610.r2.dev/supabase/media/celeb/with-paresh-rawal-1.jpg", alt: "Slide 2" },
+    { src: "https://pub-a7f45f6876d940e886d6fcc8881a4610.r2.dev/supabase/media/celeb/dr-tanu-jain-1.jpg", alt: "Slide 3" },
+    { src: "https://pub-a7f45f6876d940e886d6fcc8881a4610.r2.dev/supabase/media/celeb/with-dr-velumani-sir-1.jpg", alt: "Slide 4" },
   ];
 
   return (

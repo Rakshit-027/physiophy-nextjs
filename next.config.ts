@@ -6,7 +6,8 @@ const nextConfig = {
       { protocol: 'https', hostname: 'lh3.googleusercontent.com' },
       { protocol: 'https', hostname: 'via.placeholder.com' },
       { protocol: 'https', hostname: 'ui-avatars.com' },
-      { protocol: 'https', hostname: 'images.unsplash.com' }
+      { protocol: 'https', hostname: 'images.unsplash.com' },
+      { protocol: 'https', hostname: 'pub-a7f45f6876d940e886d6fcc8881a4610.r2.dev' }
     ],
     formats: ['image/webp', 'image/avif'],
     dangerouslyAllowLocalIP: true,

@@ -54,7 +54,7 @@ const DrGeetViewMore = () => {
           <div className="tanvi-profile-image-container">
             <div className="tanvi-profile-image-wrapper">
               <img 
-                src="https://zlmsmdibvnnhxthvdhhf.supabase.co/storage/v1/object/public/ScrollSlider/docs/cropped_image%20(3).png" 
+                src="https://pub-a7f45f6876d940e886d6fcc8881a4610.r2.dev/supabase/scrollslider/docs/cropped-image-3.png" 
                 alt="Dr. Tanvi Geet Kataria" 
                 className="tanvi-profile-image"
               />

@@ -194,7 +194,7 @@ export default function Founder() {
             <div className="relative mx-auto w-full max-w-sm lg:max-w-none overflow-hidden rounded-2xl border border-[#dcdaff] shadow-[0_20px_40px_-16px_rgba(108,104,221,0.4)]">
               <div className="relative aspect-[16/11] sm:aspect-[16/9] lg:aspect-[4/4.6] w-full bg-[#f0f0ff]">
                 <Image
-                  src="https://zlmsmdibvnnhxthvdhhf.supabase.co/storage/v1/object/public/ScrollSlider/docs/IMG_2805%20(1).JPG"
+                  src="https://pub-a7f45f6876d940e886d6fcc8881a4610.r2.dev/supabase/scrollslider/docs/img-2805-1.jpg"
                   alt="Dr. Tanvi Katariya - Founder of Physiophy"
                   fill
                   sizes="(max-width: 1024px) 100vw, 400px"

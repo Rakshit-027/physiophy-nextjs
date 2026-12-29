@@ -27,7 +27,7 @@ export const AGEWELL_CATEGORIES: AgeWellCategory[] = [
     subtitle: "Knee · Hip · Arthritis · Replacements",
     summary:
       "Targeted physiotherapy to reduce joint pain, restore smooth mobility, ease stiffness, and guide confident recovery before and after joint replacement surgery.",
-    image: "/her-health/womens-bone-joint-health.jpg",
+    image: "https://pub-a7f45f6876d940e886d6fcc8881a4610.r2.dev/her-health/womens-bone-joint-health.jpg",
     imageAlt: "Mature adult performing gentle knee and joint mobility exercises in soft light",
     highlights: ["Arthritis Relief", "Joint Mobility", "Pre & Post-Op Care"],
     items: [
@@ -52,7 +52,7 @@ export const AGEWELL_CATEGORIES: AgeWellCategory[] = [
     subtitle: "Sarcopenia · Strength · Stamina",
     summary:
       "Safe, progressive resistance and functional fitness programmes designed to rebuild muscle mass, boost everyday energy, and keep stairs, chairs, and daily tasks effortless.",
-    image: "https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1200&q=80",
+    image: "https://pub-a7f45f6876d940e886d6fcc8881a4610.r2.dev/stock/strength-gym.jpg",
     imageAlt: "Strength training and functional fitness equipment representing healthy ageing strength",
     highlights: ["Sarcopenia Care", "Functional Strength", "Age-Safe Training"],
     items: [
@@ -78,7 +78,7 @@ export const AGEWELL_CATEGORIES: AgeWellCategory[] = [
     subtitle: "Balance · Vertigo · Gait confidence",
     summary:
       "Comprehensive balance screening, vestibular rehabilitation, gait training, and practical home safety education to prevent falls and restore fearless walking.",
-    image: "/her-health/womens-fitness-active-ageing.jpg",
+    image: "https://pub-a7f45f6876d940e886d6fcc8881a4610.r2.dev/her-health/womens-fitness-active-ageing.jpg",
     imageAlt: "Senior adult performing calm standing balance stretch in sunlit garden studio",
     highlights: ["Fall Risk Screening", "Vestibular Rehab", "Gait Confidence"],
     items: [
@@ -104,7 +104,7 @@ export const AGEWELL_CATEGORIES: AgeWellCategory[] = [
     subtitle: "Back · Neck · Sciatica · Posture",
     summary:
       "Root-cause spine physiotherapy addressing spondylosis, sciatica, stiffness, and age-related postural changes so you can stand taller and live with lasting comfort.",
-    image: "/her-health/womens-pain-management.jpg",
+    image: "https://pub-a7f45f6876d940e886d6fcc8881a4610.r2.dev/her-health/womens-pain-management.jpg",
     imageAlt: "Gentle neck and shoulder stretching session in serene sunlit room",
     highlights: ["Spondylosis Care", "Sciatica Relief", "Posture Alignment"],
     items: [
@@ -131,7 +131,7 @@ export const AGEWELL_CATEGORIES: AgeWellCategory[] = [
     subtitle: "Osteoporosis · Osteopenia · Fractures",
     summary:
       "Spine-safe weight-bearing exercise, fracture recovery, and preventive bone-health education designed to protect bone density and keep you active and resilient.",
-    image: "/her-health/menopause-perimenopause-care.jpg",
+    image: "https://pub-a7f45f6876d940e886d6fcc8881a4610.r2.dev/her-health/menopause-perimenopause-care.jpg",
     imageAlt: "Graceful mature adult smiling in sunlit linen room representing lifelong bone wellness",
     highlights: ["Spine-Safe Loading", "Fracture Rehab", "Bone Education"],
     items: [
@@ -156,7 +156,7 @@ export const AGEWELL_CATEGORIES: AgeWellCategory[] = [
     subtitle: "Floor-sitting · Stairs · Daily living",
     summary:
       "One of our strongest differentiating services tailored for Indian families — training floor-sitting, getting up, stair climbing, hand grip, transfers, and caregiver confidence.",
-    image: "/care-modes/home-visit.jpg",
+    image: "https://pub-a7f45f6876d940e886d6fcc8881a4610.r2.dev/care-modes/home-visit.jpg",
     imageAlt: "Physiotherapist supporting functional independence and daily movement at home",
     highlights: ["Floor-Sitting Training", "Indian Family Focus", "Caregiver Support"],
     items: [
@@ -183,7 +183,7 @@ export const AGEWELL_CATEGORIES: AgeWellCategory[] = [
     subtitle: "Cardiac · Pulmonary · Endurance",
     summary:
       "Medically cleared cardiac and pulmonary rehabilitation, breathing retraining, and gentle aerobic conditioning to rebuild endurance, ease breathlessness, and support recovery after illness.",
-    image: "https://images.unsplash.com/photo-1513351974182-1f36b4d965d8?auto=format&fit=crop&w=1200&q=80",
+    image: "https://pub-a7f45f6876d940e886d6fcc8881a4610.r2.dev/stock/active-life.jpg",
     imageAlt: "Active outdoor breathing and walking fitness representing heart and lung stamina",
     highlights: ["Cardiac & Pulmonary", "Breathing Therapy", "Post-Hospital Recovery"],
     items: [
@@ -208,7 +208,7 @@ export const AGEWELL_CATEGORIES: AgeWellCategory[] = [
     subtitle: "Stroke · Parkinson's · Robotic & AI",
     summary:
       "Advanced neuro-physiotherapy blending compassionate hands-on care with robotic and AI-assisted technologies to restore movement, coordination, hand function, and independence.",
-    image: "/her-health/womens-neurological-rehabilitation.jpg",
+    image: "https://pub-a7f45f6876d940e886d6fcc8881a4610.r2.dev/her-health/womens-neurological-rehabilitation.jpg",
     imageAlt: "Physiotherapist assisting balance and gait neurological rehabilitation in clinic",
     highlights: ["Stroke & Parkinson's", "Cognitive-Motor", "Robotic & AI Rehab"],
     items: [
@@ -234,7 +234,7 @@ export const AGEWELL_CATEGORIES: AgeWellCategory[] = [
     subtitle: "Metabolic health · Yoga · Sleep · Diet",
     summary:
       "Holistic healthy-ageing guidance uniting exercise programmes for diabetes and blood pressure, qualified nutrition counselling, therapeutic yoga, sleep hygiene, and mental well-being.",
-    image: "/her-health/lifestyle-nutrition-preventive-health.jpg",
+    image: "https://pub-a7f45f6876d940e886d6fcc8881a4610.r2.dev/her-health/lifestyle-nutrition-preventive-health.jpg",
     imageAlt: "Wholesome Indian vegetarian wellness bowl in morning light representing healthy ageing",
     highlights: ["Metabolic Wellness", "Yoga & Sleep", "Preventive Care"],
     items: [
@@ -262,10 +262,10 @@ export function getAgeWellSlugs(): string[] {
 }
 
 export const AGEWELL_POOL: string[] = AGEWELL_CATEGORIES.map((c) => c.image).concat([
-  "/care-modes/in-clinic.jpg",
-  "/care-modes/tele-rehab.jpg",
-  "/her-health/personalised-womens-health-programs.jpg",
-  "https://images.unsplash.com/photo-1575052814074-c05122e0a17a?auto=format&fit=crop&w=1200&q=80",
+  "https://pub-a7f45f6876d940e886d6fcc8881a4610.r2.dev/care-modes/in-clinic.jpg",
+  "https://pub-a7f45f6876d940e886d6fcc8881a4610.r2.dev/care-modes/tele-rehab.jpg",
+  "https://pub-a7f45f6876d940e886d6fcc8881a4610.r2.dev/her-health/personalised-womens-health-programs.jpg",
+  "https://pub-a7f45f6876d940e886d6fcc8881a4610.r2.dev/stock/flexibility.jpg",
 ]);
 
 export function pickAgeWellSlideImage(

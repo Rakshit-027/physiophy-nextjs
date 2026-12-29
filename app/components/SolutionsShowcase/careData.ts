@@ -31,7 +31,7 @@ export const coreServicesData: CoreServiceItem[] = [
     location: "Dhantoli & Shri Krishna Nagar",
     description:
       "Comprehensive in-clinic physiotherapy across our two Nagpur branches, featuring modern electrotherapy, robotic modalities, and private recovery suites.",
-    image: "/care-modes/in-clinic.jpg",
+    image: "https://pub-a7f45f6876d940e886d6fcc8881a4610.r2.dev/care-modes/in-clinic.jpg",
     icon: Building2,
     badge: "2 Nagpur Branches",
     href: "#bookappoitment",
@@ -43,7 +43,7 @@ export const coreServicesData: CoreServiceItem[] = [
     location: "Rehabilitation at home",
     description:
       "Personalized, one-on-one physiotherapy delivered directly to your doorstep. Ideal for post-surgery patients, elderly care, and acute pain management.",
-    image: "/care-modes/home-visit.jpg",
+    image: "https://pub-a7f45f6876d940e886d6fcc8881a4610.r2.dev/care-modes/home-visit.jpg",
     icon: HomeIcon,
     badge: "Doorstep Service",
     href: "#home-visit",
@@ -55,7 +55,7 @@ export const coreServicesData: CoreServiceItem[] = [
     location: "Online rehabilitation",
     description:
       "Interactive live video sessions and digital rehabilitation programs guided by senior physiotherapists, bringing expert care wherever you are.",
-    image: "/care-modes/tele-rehab.jpg",
+    image: "https://pub-a7f45f6876d940e886d6fcc8881a4610.r2.dev/care-modes/tele-rehab.jpg",
     icon: Video,
     badge: "Online Anywhere",
     href: "#bookappoitment",
@@ -77,7 +77,7 @@ export const clinicalSpecialitiesData: ClinicalSpecialityItem[] = [
     longDescription:
       "At Physiophy, our Pediatric Rehabilitation vertical focuses on early intervention and evidence-based neuro-developmental therapy (NDT) to assist infants, toddlers, and adolescents in building motor milestones, sensory integration, and self-confidence in daily life.",
     heroImage:
-      "https://images.unsplash.com/photo-1502086223501-7ea6ecd79368?auto=format&fit=crop&w=1200&q=80",
+      "https://pub-a7f45f6876d940e886d6fcc8881a4610.r2.dev/stock/pediatric.jpg",
     conditions: [
       {
         name: "Developmental Delay",
@@ -342,7 +342,7 @@ export const clinicalSpecialitiesData: ClinicalSpecialityItem[] = [
     longDescription:
       "PhysioPhy's Neuro Rehabilitation program harnesses neuroplasticity—the brain’s ability to rewire and form new neural pathways. Guided by Dr. Tanvi Katariya, our neurophysiotherapists deliver intensive protocols for stroke survivors, paralysis patients, and neuromuscular disorders.",
     heroImage:
-      "https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=1200&q=80",
+      "https://pub-a7f45f6876d940e886d6fcc8881a4610.r2.dev/stock/neuro-rehab.jpg",
     conditions: [
       {
         name: "Stroke & Hemiplegia",
@@ -505,7 +505,7 @@ export const clinicalSpecialitiesData: ClinicalSpecialityItem[] = [
     longDescription:
       "Our Orthopaedic Rehabilitation vertical treats injuries and degenerative conditions of bones, joints, ligaments, and tendons. We combine hands-on joint mobilization, targeted strengthening, and advanced electrotherapy for swift recovery.",
     heroImage:
-      "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1200&q=80",
+      "https://pub-a7f45f6876d940e886d6fcc8881a4610.r2.dev/stock/ortho-rehab.jpg",
     conditions: [
       {
         name: "Osteoarthritis",
@@ -643,7 +643,7 @@ export const clinicalSpecialitiesData: ClinicalSpecialityItem[] = [
     longDescription:
       "Our Spine Rehabilitation program delivers non-surgical solutions for disc herniations, sciatica, and chronic back pain. Using scientific biomechanics and core decompression, we help patients avoid invasive spinal surgery.",
     heroImage:
-      "https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=1200&q=80",
+      "https://pub-a7f45f6876d940e886d6fcc8881a4610.r2.dev/stock/spine-yoga.jpg",
     conditions: [
       {
         name: "Slipped Disc & Disc Bulge",
@@ -733,7 +733,7 @@ export const clinicalSpecialitiesData: ClinicalSpecialityItem[] = [
     longDescription:
       "Herr Health by PhysioPhy is a confidential, specialized space led by certified female physiotherapists. We address the unique musculoskeletal demands of pregnancy, childbirth, hormonal transitions, and pelvic floor conditioning.",
     heroImage:
-      "https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=1200&q=80",
+      "https://pub-a7f45f6876d940e886d6fcc8881a4610.r2.dev/stock/womens-wellness.jpg",
     conditions: [
       {
         name: "ANC / PNC Rehabilitation",
@@ -823,7 +823,7 @@ export const clinicalSpecialitiesData: ClinicalSpecialityItem[] = [
     longDescription:
       "Agewell 50+ is our specialized geriatric program helping seniors move without fear of falling. Through gentle, evidence-based strength and balance training, we help older adults preserve freedom and independent living.",
     heroImage:
-      "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=1200&q=80",
+      "https://pub-a7f45f6876d940e886d6fcc8881a4610.r2.dev/stock/geriatric-active.jpg",
     conditions: [
       {
         name: "Geriatric Fall Prevention",
@@ -961,7 +961,7 @@ export const verticalBrandsData: VerticalBrandItem[] = [
     category: "Women's Health & Rehabilitation",
     summary:
       "A dedicated clinical vertical engineered around women's health needs, prenatal and postpartum wellness, and pelvic floor care.",
-    image: "/her-health/post-pregnancy-postpartum-recovery.jpg",
+    image: "https://pub-a7f45f6876d940e886d6fcc8881a4610.r2.dev/her-health/post-pregnancy-postpartum-recovery.jpg",
     tags: ["Pregnancy", "PCOS", "Menopause", "Pelvic Health"],
     icon: Heart,
     theme: {
@@ -1005,7 +1005,7 @@ export const verticalBrandsData: VerticalBrandItem[] = [
     category: "Active Ageing & Independence",
     summary:
       "Dedicated geriatric and functional mobility care designed to help older adults move pain-free, preserve balance, and live independently.",
-    image: "/her-health/womens-fitness-active-ageing.jpg",
+    image: "https://pub-a7f45f6876d940e886d6fcc8881a4610.r2.dev/her-health/womens-fitness-active-ageing.jpg",
     tags: ["Strength", "Balance", "Mobility", "Healthy Ageing"],
     icon: Users,
     theme: {

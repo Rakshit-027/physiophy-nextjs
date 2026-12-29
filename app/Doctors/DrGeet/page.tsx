@@ -6,7 +6,7 @@ export const metadata = {
   description: "MBBS, MD Radiology | Chairperson, PhysioPhy",
   openGraph: {
     images: [
-      "https://zlmsmdibvnnhxthvdhhf.supabase.co/storage/v1/object/public/ScrollSlider/docs/cropped_image%20(3).png",
+      "https://pub-a7f45f6876d940e886d6fcc8881a4610.r2.dev/supabase/scrollslider/docs/cropped-image-3.png",
     ],
   },
   icons: {

@@ -267,7 +267,7 @@ export default function HerHealthLiquidNav({
 
           {/* Exact rendered destination page over the global PhysioPhy background */}
           <div
-            className="fixed inset-0 z-[1900] bg-[#dcd8ff] bg-[url('/background/bg7.jpg')] md:bg-fixed max-md:bg-[url('/background/mobile-bg.png')] max-md:bg-center bg-cover bg-top bg-no-repeat text-[#18221e] overflow-hidden will-change-[clip-path]"
+            className="fixed inset-0 z-[1900] bg-[#dcd8ff] bg-[url('https://pub-a7f45f6876d940e886d6fcc8881a4610.r2.dev/background/bg7.jpg')] md:bg-fixed max-md:bg-[url('https://pub-a7f45f6876d940e886d6fcc8881a4610.r2.dev/background/mobile-bg.png')] max-md:bg-center bg-cover bg-top bg-no-repeat text-[#18221e] overflow-hidden will-change-[clip-path]"
             style={{ clipPath: `url(#${clipId})` }}
             aria-live="polite"
             aria-label={`Switching to ${transition.target.title}`}

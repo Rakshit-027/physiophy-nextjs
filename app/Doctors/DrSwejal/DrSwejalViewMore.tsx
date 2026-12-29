@@ -32,7 +32,7 @@ const DrSwejalViewMore = () => {
           <div className="tanvi-profile-image-container">
             <div className="tanvi-profile-image-wrapper">
               <Image
-                src="/doctors/dr-swejal-wankhade.png"
+                src="https://pub-a7f45f6876d940e886d6fcc8881a4610.r2.dev/doctors/dr-swejal-wankhade.png"
                 alt="Dr. Swejal Wankhade"
                 width={200}
                 height={200}

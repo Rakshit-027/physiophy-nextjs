@@ -236,7 +236,7 @@ export default async function SpecialityDetailPage({ params }: PageProps) {
                   <Image
                     src={
                       speciality.heroImage ||
-                      "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1200&q=80"
+                      "https://pub-a7f45f6876d940e886d6fcc8881a4610.r2.dev/stock/ortho-rehab.jpg"
                     }
                     alt={`${speciality.title} at PhysioPhy Nagpur`}
                     fill

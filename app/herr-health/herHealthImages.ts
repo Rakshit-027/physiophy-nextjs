@@ -1,36 +1,36 @@
 // Verified stock photos (Unsplash) paired with our local AI-generated & clinic assets
 const STOCK = {
   yogaStudio:
-    "https://images.unsplash.com/photo-1485727749690-d091e8284ef3?auto=format&fit=crop&w=1400&q=80",
+    "https://pub-a7f45f6876d940e886d6fcc8881a4610.r2.dev/stock/yoga-studio.jpg",
   flexibility:
-    "https://images.unsplash.com/photo-1575052814074-c05122e0a17a?auto=format&fit=crop&w=1400&q=80",
+    "https://pub-a7f45f6876d940e886d6fcc8881a4610.r2.dev/stock/flexibility.jpg",
   maternity:
-    "https://images.unsplash.com/photo-1494564930640-264a970b5241?auto=format&fit=crop&w=1400&q=80",
+    "https://pub-a7f45f6876d940e886d6fcc8881a4610.r2.dev/stock/maternity.jpg",
   strengthGym:
-    "https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1400&q=80",
+    "https://pub-a7f45f6876d940e886d6fcc8881a4610.r2.dev/stock/strength-gym.jpg",
   activeLife:
-    "https://images.unsplash.com/photo-1513351974182-1f36b4d965d8?auto=format&fit=crop&w=1400&q=80",
+    "https://pub-a7f45f6876d940e886d6fcc8881a4610.r2.dev/stock/active-life.jpg",
   training:
-    "https://images.unsplash.com/photo-1558611848-73f7eb4001a1?auto=format&fit=crop&w=1400&q=80",
+    "https://pub-a7f45f6876d940e886d6fcc8881a4610.r2.dev/stock/training.jpg",
 } as const;
 
 const LOCAL = {
-  pregnancy: "/her-health/pre-pregnancy-antenatal-care.jpg",
-  postpartum: "/her-health/post-pregnancy-postpartum-recovery.jpg",
-  pelvic: "/her-health/pelvic-floor-intimate-health.svg",
-  menopause: "/her-health/menopause-perimenopause-care.jpg",
-  pain: "/her-health/womens-pain-management.jpg",
-  weight: "/her-health/weight-management-body-transformation.jpg",
-  youth: "/her-health/adolescent-young-womens-health.jpg",
-  bones: "/her-health/womens-bone-joint-health.jpg",
-  mental: "/her-health/womens-mental-emotional-wellness.jpg",
-  nutrition: "/her-health/lifestyle-nutrition-preventive-health.jpg",
-  neuro: "/her-health/womens-neurological-rehabilitation.jpg",
-  activeAgeing: "/her-health/womens-fitness-active-ageing.jpg",
-  programs: "/her-health/personalised-womens-health-programs.jpg",
-  inClinic: "/care-modes/in-clinic.jpg",
-  homeVisit: "/care-modes/home-visit.jpg",
-  teleRehab: "/care-modes/tele-rehab.jpg",
+  pregnancy: "https://pub-a7f45f6876d940e886d6fcc8881a4610.r2.dev/her-health/pre-pregnancy-antenatal-care.jpg",
+  postpartum: "https://pub-a7f45f6876d940e886d6fcc8881a4610.r2.dev/her-health/post-pregnancy-postpartum-recovery.jpg",
+  pelvic: "https://pub-a7f45f6876d940e886d6fcc8881a4610.r2.dev/her-health/pelvic-floor-intimate-health.svg",
+  menopause: "https://pub-a7f45f6876d940e886d6fcc8881a4610.r2.dev/her-health/menopause-perimenopause-care.jpg",
+  pain: "https://pub-a7f45f6876d940e886d6fcc8881a4610.r2.dev/her-health/womens-pain-management.jpg",
+  weight: "https://pub-a7f45f6876d940e886d6fcc8881a4610.r2.dev/her-health/weight-management-body-transformation.jpg",
+  youth: "https://pub-a7f45f6876d940e886d6fcc8881a4610.r2.dev/her-health/adolescent-young-womens-health.jpg",
+  bones: "https://pub-a7f45f6876d940e886d6fcc8881a4610.r2.dev/her-health/womens-bone-joint-health.jpg",
+  mental: "https://pub-a7f45f6876d940e886d6fcc8881a4610.r2.dev/her-health/womens-mental-emotional-wellness.jpg",
+  nutrition: "https://pub-a7f45f6876d940e886d6fcc8881a4610.r2.dev/her-health/lifestyle-nutrition-preventive-health.jpg",
+  neuro: "https://pub-a7f45f6876d940e886d6fcc8881a4610.r2.dev/her-health/womens-neurological-rehabilitation.jpg",
+  activeAgeing: "https://pub-a7f45f6876d940e886d6fcc8881a4610.r2.dev/her-health/womens-fitness-active-ageing.jpg",
+  programs: "https://pub-a7f45f6876d940e886d6fcc8881a4610.r2.dev/her-health/personalised-womens-health-programs.jpg",
+  inClinic: "https://pub-a7f45f6876d940e886d6fcc8881a4610.r2.dev/care-modes/in-clinic.jpg",
+  homeVisit: "https://pub-a7f45f6876d940e886d6fcc8881a4610.r2.dev/care-modes/home-visit.jpg",
+  teleRehab: "https://pub-a7f45f6876d940e886d6fcc8881a4610.r2.dev/care-modes/tele-rehab.jpg",
 } as const;
 
 // Covers for categories whose AI JPGs hit quota use verified related photos

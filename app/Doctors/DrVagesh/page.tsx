@@ -6,10 +6,10 @@ export const metadata = {
   title: "Dr. Vagesh Katariya",
   description: "Pediatrician | Director, PhysioPhy",
   openGraph: {
-    images: ["https://zlmsmdibvnnhxthvdhhf.supabase.co/storage/v1/object/public/ScrollSlider/docs/cropped_image%20(4).png"],
+    images: ["https://pub-a7f45f6876d940e886d6fcc8881a4610.r2.dev/supabase/scrollslider/docs/cropped-image-4.png"],
   },
   icons: {
-    icon: 'https://zlmsmdibvnnhxthvdhhf.supabase.co/storage/v1/object/public/ScrollSlider/docs/cropped_image%20(4).png', // Path to your favicon in the public folder
+    icon: 'https://pub-a7f45f6876d940e886d6fcc8881a4610.r2.dev/supabase/scrollslider/docs/cropped-image-4.png', // Path to your favicon in the public folder
   },
   alternates: {
     canonical: "https://www.physiophy.com/Doctors/DrVagesh",

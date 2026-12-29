@@ -41,7 +41,7 @@ export const HER_HEALTH_CATEGORIES: HerHealthCategory[] = [
     subtitle: "PCOS · Periods · Hormonal changes",
     summary:
       "Evidence-based physiotherapy and lifestyle care designed to support menstrual comfort, endocrine balance, fertility wellness, and hormonal transitions at every stage.",
-    image: "/her-health/hormonal-reproductive-health.jpg",
+    image: "https://pub-a7f45f6876d940e886d6fcc8881a4610.r2.dev/her-health/hormonal-reproductive-health.jpg",
     imageAlt: "Woman stretching joyfully in warm sunlit studio representing hormonal and reproductive wellness",
     accent: "#1f4e3d",
     highlights: ["PCOS & PCOD Support", "Cycle Comfort", "Fertility Wellness"],
@@ -101,7 +101,7 @@ export const HER_HEALTH_CATEGORIES: HerHealthCategory[] = [
     subtitle: "Preconception · Antenatal care",
     summary:
       "Safe, trimester-specific physiotherapy to help you stay strong, comfortable, mobile, and confidently prepared for birth from preconception through delivery.",
-    image: "/her-health/pre-pregnancy-antenatal-care.jpg",
+    image: "https://pub-a7f45f6876d940e886d6fcc8881a4610.r2.dev/her-health/pre-pregnancy-antenatal-care.jpg",
     imageAlt: "Expectant mother in serene sunlit room representing pre-pregnancy and antenatal care",
     accent: "#2d5a47",
     highlights: ["Trimester-Safe Fitness", "Birth Prep", "Back & Pelvic Relief"],
@@ -185,7 +185,7 @@ export const HER_HEALTH_CATEGORIES: HerHealthCategory[] = [
     subtitle: "Motherhood · Recovery",
     summary:
       "One of the strongest verticals of Herr Health — dedicated physical recovery, emotional wellness, and practical motherhood ergonomics to help new mothers heal deeply and thrive.",
-    image: "/her-health/post-pregnancy-postpartum-recovery.jpg",
+    image: "https://pub-a7f45f6876d940e886d6fcc8881a4610.r2.dev/her-health/post-pregnancy-postpartum-recovery.jpg",
     imageAlt: "Mother gently holding her newborn baby in warm soft light representing postpartum recovery",
     accent: "#1b4332",
     highlights: ["Physical Recovery", "Emotional Wellness", "Motherhood & Lifestyle"],
@@ -255,7 +255,7 @@ export const HER_HEALTH_CATEGORIES: HerHealthCategory[] = [
     subtitle: "Bladder · Intimate wellness",
     summary:
       "Private, respectful, and specialised pelvic floor rehabilitation to restore bladder and bowel control, relieve pelvic pain, and support intimate well-being at every age.",
-    image: "/her-health/pelvic-floor-intimate-health.svg",
+    image: "https://pub-a7f45f6876d940e886d6fcc8881a4610.r2.dev/her-health/pelvic-floor-intimate-health.svg",
     imageAlt: "Minimalist warm botanical wellness art representing pelvic floor and intimate health",
     accent: "#3a5a40",
     highlights: ["Discreet 1-on-1 Care", "Bladder Control", "Biofeedback Training"],
@@ -296,7 +296,7 @@ export const HER_HEALTH_CATEGORIES: HerHealthCategory[] = [
     subtitle: "Transition · Strength · Vitality",
     summary:
       "Empowering care for midlife transitions — preserving bone density, muscle strength, joint comfort, pelvic health, sleep quality, and emotional resilience.",
-    image: "/her-health/menopause-perimenopause-care.jpg",
+    image: "https://pub-a7f45f6876d940e886d6fcc8881a4610.r2.dev/her-health/menopause-perimenopause-care.jpg",
     imageAlt: "Confident mature woman smiling in soft natural light representing menopause wellness",
     accent: "#2f5244",
     highlights: ["Bone & Muscle Health", "Joint Relief", "Healthy Midlife"],
@@ -334,7 +334,7 @@ export const HER_HEALTH_CATEGORIES: HerHealthCategory[] = [
     subtitle: "Neck · Back · Joints · Chronic pain",
     summary:
       "Root-cause physiotherapy combining manual therapy, posture correction, movement retraining, and modern modalities to bring lasting relief from everyday and chronic pain.",
-    image: "/her-health/womens-pain-management.jpg",
+    image: "https://pub-a7f45f6876d940e886d6fcc8881a4610.r2.dev/her-health/womens-pain-management.jpg",
     imageAlt: "Woman relaxing peacefully in warm studio lighting representing pain relief physiotherapy",
     accent: "#285943",
     highlights: ["Manual Therapy", "Chronic Pain Care", "Postural Relief"],
@@ -374,7 +374,7 @@ export const HER_HEALTH_CATEGORIES: HerHealthCategory[] = [
     subtitle: "Strength · Fat loss · Core",
     summary:
       "Physiotherapist-led, sustainable body transformation built around women's physiology — combining safe strength training, core restoration, and qualified nutrition guidance.",
-    image: "/her-health/weight-management-body-transformation.jpg",
+    image: "https://pub-a7f45f6876d940e886d6fcc8881a4610.r2.dev/her-health/weight-management-body-transformation.jpg",
     imageAlt: "Woman doing functional strength training in bright natural light representing body transformation",
     accent: "#1f4e3d",
     highlights: ["Sustainable Fat Loss", "Body Composition", "Strength & Core"],
@@ -409,7 +409,7 @@ export const HER_HEALTH_CATEGORIES: HerHealthCategory[] = [
     subtitle: "Teens · Posture · Sports · Periods",
     summary:
       "Supportive, educational physiotherapy for teenage girls and young women — covering menstrual comfort, healthy posture, scoliosis care, sports safety, and body confidence.",
-    image: "/her-health/adolescent-young-womens-health.jpg",
+    image: "https://pub-a7f45f6876d940e886d6fcc8881a4610.r2.dev/her-health/adolescent-young-womens-health.jpg",
     imageAlt: "Young woman smiling outdoors in soft sunlight representing adolescent and young women's health",
     accent: "#326451",
     highlights: ["Teen Wellness", "Posture & Scoliosis", "Sports Safety"],
@@ -444,7 +444,7 @@ export const HER_HEALTH_CATEGORIES: HerHealthCategory[] = [
     subtitle: "Osteoporosis · Arthritis · Mobility",
     summary:
       "Targeted strengthening, balance training, and joint rehabilitation to protect bone density, reduce stiffness, and keep women strong and independent at every decade.",
-    image: "/her-health/womens-bone-joint-health.jpg",
+    image: "https://pub-a7f45f6876d940e886d6fcc8881a4610.r2.dev/her-health/womens-bone-joint-health.jpg",
     imageAlt: "Woman walking steadily with grace in sunlit wellness studio representing bone and joint health",
     accent: "#1f4e3d",
     highlights: ["Osteoporosis Care", "Joint Strengthening", "Fall Prevention"],
@@ -477,7 +477,7 @@ export const HER_HEALTH_CATEGORIES: HerHealthCategory[] = [
     subtitle: "Mindfulness · Sleep · Stress relief",
     summary:
       "Mind-body wellness programs pairing breathwork, therapeutic yoga, sleep hygiene, and relaxation therapy with trusted counselling referrals for holistic emotional balance.",
-    image: "/her-health/womens-mental-emotional-wellness.jpg",
+    image: "https://pub-a7f45f6876d940e886d6fcc8881a4610.r2.dev/her-health/womens-mental-emotional-wellness.jpg",
     imageAlt: "Woman meditating peacefully by a bright window representing mental and emotional wellness",
     accent: "#3d6b58",
     highlights: ["Mind-Body Care", "Sleep Hygiene", "Stress Relief"],
@@ -509,7 +509,7 @@ export const HER_HEALTH_CATEGORIES: HerHealthCategory[] = [
     subtitle: "Nutrition · Preventive care · Healthy ageing",
     summary:
       "Whole-person preventive guidance bringing together personalised health assessments, culturally relevant nutrition education (including Vegetarian and Jain diets), and sustainable habits.",
-    image: "/her-health/lifestyle-nutrition-preventive-health.jpg",
+    image: "https://pub-a7f45f6876d940e886d6fcc8881a4610.r2.dev/her-health/lifestyle-nutrition-preventive-health.jpg",
     imageAlt: "Nourishing wholesome Indian vegetarian meal bowl in warm natural light representing preventive nutrition",
     accent: "#2d5a47",
     highlights: ["Vegetarian & Jain Plans", "Preventive Care", "Healthy Ageing"],
@@ -545,7 +545,7 @@ export const HER_HEALTH_CATEGORIES: HerHealthCategory[] = [
     subtitle: "Post-op · Scar care · Lymphedema",
     summary:
       "Gentle, staged post-surgical physiotherapy designed to protect healing tissues, restore scar mobility, manage swelling, and help you return confidently to everyday life.",
-    image: "/her-health/womens-surgical-rehabilitation.jpg",
+    image: "https://pub-a7f45f6876d940e886d6fcc8881a4610.r2.dev/her-health/womens-surgical-rehabilitation.jpg",
     imageAlt: "Calm supportive physiotherapy rehabilitation setting in soft light representing surgical recovery",
     accent: "#1b4332",
     highlights: ["Post-Op Rehab", "Scar Mobility", "Lymphedema Care"],
@@ -575,7 +575,7 @@ export const HER_HEALTH_CATEGORIES: HerHealthCategory[] = [
     subtitle: "Stroke · Gait · Robotic & AI rehab",
     summary:
       "Compassionate, technology-assisted neuro-physiotherapy combining gait training, balance therapy, and modern robotic/AI-assisted modalities to maximise independence.",
-    image: "/her-health/womens-neurological-rehabilitation.jpg",
+    image: "https://pub-a7f45f6876d940e886d6fcc8881a4610.r2.dev/her-health/womens-neurological-rehabilitation.jpg",
     imageAlt: "Warm empathetic physiotherapy assisted balance session in bright clinic representing neuro rehab",
     accent: "#285943",
     highlights: ["Gait & Balance", "Robotic-Assisted", "Independence"],
@@ -605,7 +605,7 @@ export const HER_HEALTH_CATEGORIES: HerHealthCategory[] = [
     subtitle: "50+ · 60+ · Mobility · Strength",
     summary:
       "Joyful, joint-smart fitness programs that keep women moving strongly through their 50s, 60s, and beyond — from stair climbing to confident floor-sitting and balance.",
-    image: "/her-health/womens-fitness-active-ageing.jpg",
+    image: "https://pub-a7f45f6876d940e886d6fcc8881a4610.r2.dev/her-health/womens-fitness-active-ageing.jpg",
     imageAlt: "Graceful senior Indian woman doing gentle stretching in sunlit garden representing active ageing",
     accent: "#2f5244",
     highlights: ["50+ & 60+ Fitness", "Pilates & Yoga", "Mobility & Balance"],
@@ -639,7 +639,7 @@ export const HER_HEALTH_CATEGORIES: HerHealthCategory[] = [
     subtitle: "15 curated branded care packages",
     summary:
       "Explore our signature branded care packages under Herr Health — each thoughtfully curated around a specific phase, goal, and milestone in a woman's life.",
-    image: "/her-health/personalised-womens-health-programs.jpg",
+    image: "https://pub-a7f45f6876d940e886d6fcc8881a4610.r2.dev/her-health/personalised-womens-health-programs.jpg",
     imageAlt: "Curated holistic women's wellness essentials in warm sage and cream tones representing personalised programs",
     accent: "#1f4e3d",
     highlights: ["15 Signature Programs", "Phase-Specific", "1-on-1 Tailored"],
